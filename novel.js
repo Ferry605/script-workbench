@@ -3,7 +3,10 @@
  * 分层流程：设定 → 世界观/人物 → 分卷大纲 → 章节剧情规划 →
  *           逐章扩写 → 全书润色优化 → 导出交稿
  * 纯前端、可独立运行（Node 下亦可 require 做测试）。
- * 无外部 API；采用"素材池 + 槽位组合 + 伏笔线索 + 去重"的确定性生成。
+ * 本地模式："素材池 + 槽位组合 + 伏笔线索 + 去重"的确定性生成，无外部 API，保留作备用。
+ * AI 模式：generateWith({engine:'ai'}) 转发给独立模块 ai-novel-engine.js，
+ *          由它做结构级重新构思、人物决策、动态剧情与历史语义去重；
+ *          原有 generate() 一行未改，行为完全向下兼容。
  * ============================================================ */
 (function (root, factory) {
   const api = factory();
@@ -3273,6 +3276,28 @@
         return { key: k, count: CRAFT[k].length };
       });
     },
-    loreCatalog: function () { return LORE; }
+    loreCatalog: function () { return LORE; },
+
+    /* ---- AI 引擎升级：纯新增接口，原有 generate() 行为零改变 ---- */
+    __internals: {
+      buildWorld: buildWorld, buildCharacters: buildCharacters,
+      buildOutline: buildOutline, planChapter: planChapter,
+      writeChapter: writeChapter, polish: polish, assemble: assemble,
+      countChars: countChars, pickMasters: pickMasters,
+      hashSeed: hashSeed, mulberry32: mulberry32
+    },
+    /** 引擎路由：engine==='ai' 走独立 AI 创作引擎；否则走本地规则引擎（备用） */
+    generateWith: function (cfg, progress) {
+      var ai = null;
+      if (typeof window !== 'undefined' && window.AIEngine) ai = window.AIEngine;
+      else if (typeof globalThis !== 'undefined' && globalThis.AIEngine) ai = globalThis.AIEngine;
+      if (!ai && typeof require === 'function') {
+        try { ai = require('./ai-novel-engine.js'); } catch (e) { ai = null; }
+      }
+      if (cfg && cfg.engine === 'ai' && ai && typeof ai.generate === 'function') {
+        return ai.generate(cfg, progress);
+      }
+      return generate(cfg, progress);
+    }
   };
 });

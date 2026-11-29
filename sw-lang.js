@@ -48,7 +48,18 @@
     pdfScope: { zh: '导出范围', en: 'Scope', ja: '書き出し範囲' },
     backBtn: { zh: '← 返回上一页', en: '← Back', ja: '← 前のページへ' },
     styleCheck: { zh: '📝 文笔体检', en: '📝 Style Check', ja: '📝 文体検査' },
-    planCard: { zh: '🎴 开场 / 收束卡', en: '🎴 Opening / Ending Cards', ja: '🎴 導入 / 結末カード' }
+    planCard: { zh: '🎴 开场 / 收束卡', en: '🎴 Opening / Ending Cards', ja: '🎴 導入 / 結末カード' },
+    engineLabel: { zh: '创作引擎', en: 'Creation Engine', ja: '創作エンジン' },
+    engineOptAi: { zh: 'AI 创作引擎（重新构思故事，推荐）', en: 'AI Engine (re-conceives the story, recommended)', ja: 'AI 創作エンジン（物語を再構想・推奨）' },
+    engineOptLocal: { zh: '本地规则引擎（原版备用）', en: 'Local Rule Engine (legacy fallback)', ja: 'ローカル規則エンジン（旧版・予備）' },
+    aiProxyTitle: { zh: 'AI 后端代理 · 可选（接入真正的大模型）', en: 'AI Backend Proxy · optional (real LLM)', ja: 'AI バックエンド代理 · 任意（本物の LLM）' },
+    aiDossierTitle: { zh: 'AI 创作档案 · 本次构思', en: 'AI Dossier · this conception', ja: 'AI 創作記録 · 本次の構想' },
+    aiEndpoint: { zh: '代理地址（/api/ai）', en: 'Proxy URL (/api/ai)', ja: '代理アドレス（/api/ai）' },
+    aiEnable: { zh: '启用后端大模型代理', en: 'Enable backend LLM proxy', ja: 'バックエンド LLM 代理を有効にする' },
+    aiSave: { zh: '保存设置', en: 'Save settings', ja: '設定を保存' },
+    aiProbe: { zh: '测试连接', en: 'Test connection', ja: '接続をテスト' },
+    resumeBtn: { zh: '⟳ 断点续写', en: '⟳ Resume', ja: '⟳ 続きから再開' },
+    aiBookTitle: { zh: '🧠 本次故事圣经', en: '🧠 Story Bible', ja: '🧠 本次の物語聖書' }
   };
 
   /* 中文原文 → EN / 日本語（自动扫描界面文本，前缀的 emoji / 符号会保留） */
