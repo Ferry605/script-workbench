@@ -407,6 +407,24 @@ body.lang-en .topbar h1{letter-spacing:1px}
 .btn-dice{font-size:16px!important;padding:8px 12px!important;transition:transform 0.2s}
 .btn-dice:hover{transform:rotate(15deg) scale(1.1)}
 .btn-dice:active{transform:rotate(-30deg) scale(0.95)}
+/* 营造进度 · 可收缩看板 */
+.pj{padding:14px 16px}
+.pj>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.pj>summary::-webkit-details-marker{display:none}
+.pj>summary::after{content:'▾';margin-left:auto;color:var(--ink-mute);font-size:14px;transition:transform .2s}
+.pj[open]>summary::after{transform:rotate(180deg)}
+.pj-tag{font-size:11px;font-weight:400;color:var(--vermilion);border:1px solid var(--vermilion);border-radius:99px;padding:1px 9px;letter-spacing:.5px}
+.pj-bar{height:8px;border-radius:99px;background:var(--paper-dark);overflow:hidden;margin:14px 0 10px}
+.pj-bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--vermilion),#c8703c);border-radius:99px}
+.pj-step{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--border-light)}
+.pj-step:last-of-type{border-bottom:0}
+.pj-mark{flex:0 0 auto;width:20px;height:20px;border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.pj-ok{background:rgba(168,42,42,.12);color:var(--vermilion)}
+.pj-todo{background:var(--paper-dark);color:var(--ink-mute)}
+.pj-body{min-width:0;flex:1}
+.pj-t{font-size:13px;font-weight:600;line-height:1.6}
+.pj-d{font-size:12px;color:var(--ink-mute);line-height:1.8}
+.pj-foot{font-size:11px;color:var(--ink-mute);margin-top:10px;text-align:right;letter-spacing:.5px}
 </style>
 </head>
 <body>
@@ -432,6 +450,57 @@ body.lang-en .topbar h1{letter-spacing:1px}
 <span data-i18n="syncOk">☁ 已连接云端</span>
 <button onclick="switchToLocal()" data-i18n="localOnly">转本地</button>
 </div>
+
+<details class="card pj" id="progressPanel">
+<summary>
+  <span>🗂 古风·剧本工作台 · 营造进度</span>
+  <span class="pj-tag">五程已就 · 第六程待启</span>
+</summary>
+<div class="pj-bar"><i style="width:83%"></i></div>
+<div class="pj-step">
+  <span class="pj-mark pj-ok">✓</span>
+  <div class="pj-body">
+    <div class="pj-t">一 · 立基：工作台本体</div>
+    <div class="pj-d">卷帙管理（剧本 / 人物列传 / 场景分镜）、衍生片段、成文工坊、文稿检查与新旧两版编辑器、备份导入导出、机号、中英日三语。</div>
+  </div>
+</div>
+<div class="pj-step">
+  <span class="pj-mark pj-ok">✓</span>
+  <div class="pj-body">
+    <div class="pj-t">二 · 鸿篇：长篇小说引擎</div>
+    <div class="pj-d">分卷大纲 → 剧情规划 → 自主扩写 → 润色 → 交稿；目标字数可达几十万字，含人物弧光、伏笔线索与分章正文。</div>
+  </div>
+</div>
+<div class="pj-step">
+  <span class="pj-mark pj-ok">✓</span>
+  <div class="pj-body">
+    <div class="pj-t">三 · 文笔：文学表现力</div>
+    <div class="pj-d">场景镜头、人物具体化、剧情由简入繁、小人物高光、五大网文笔法、《龙族》式情感内核与金句情理。</div>
+  </div>
+</div>
+<div class="pj-step">
+  <span class="pj-mark pj-ok">✓</span>
+  <div class="pj-body">
+    <div class="pj-t">四 · 养分：五百部参考库</div>
+    <div class="pj-d">500 部不重复高分作品，按笔法 / 情感 / 思想 / 设定 / 人物原型 / 剧情框架六维吸收；A–Z 首字母索引、按名排序、精挑最多 8 部笔法；参考库与生成说明两栏改为可收缩。</div>
+  </div>
+</div>
+<div class="pj-step">
+  <span class="pj-mark pj-ok">✓</span>
+  <div class="pj-body">
+    <div class="pj-t">五 · 工程：交付闭环与上线</div>
+    <div class="pj-d">提示词包 / story_bible schema / runner（状态回写、断点续跑、双闸门校验）；GitHub Actions 自动部署，Pages 线上随时可开。</div>
+  </div>
+</div>
+<div class="pj-step">
+  <span class="pj-mark pj-todo">○</span>
+  <div class="pj-body">
+    <div class="pj-t">六 · 下一程（待启）</div>
+    <div class="pj-d">古风专项素材（礼制、服化道、器物、节令）、分卷导出 EPUB / PDF、全书人名与伏笔一致性自检。</div>
+  </div>
+</div>
+<div class="pj-foot">最近更新：2026-11-30 · 每次提交后自动同步到线上</div>
+</details>
 
 <div class="card" style="position:relative">
 <div class="seal-stamp" data-i18n="sealChar">剧</div>
