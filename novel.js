@@ -1728,7 +1728,7 @@
     const rnd = mulberry32(hashSeed('masters' + cfg.title + cfg.genre + (cfg.theme || '')));
     const mode = cfg.masterStyle || 'on';
     if (mode === 'off') return [];
-    const n = mode === 'deep' ? 4 : 2;
+    const n = mode === 'deep' ? 8 : 5; // 自动挑选：标准 5 部，深度 8 部
     const same = MASTERWORKS.filter(function (m) { return m.genre === cfg.genre; });
     const rest = MASTERWORKS.filter(function (m) { return m.genre !== cfg.genre; });
     const picked = [];

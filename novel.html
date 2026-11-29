@@ -37,6 +37,13 @@ input:focus,textarea:focus,select:focus{border-color:var(--vermilion);background
 textarea{resize:vertical;min-height:64px;line-height:1.7}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .hint{font-size:11px;color:var(--ink-mute);line-height:1.7;letter-spacing:.5px}
+.refbox{border:1px dashed var(--border-light);border-radius:2px;margin-top:14px;background:rgba(168,142,105,.05)}
+.refbox>summary{cursor:pointer;list-style:none;padding:10px 12px;font-size:12px;color:var(--ink-light);letter-spacing:1px;display:flex;align-items:center;justify-content:space-between;user-select:none}
+.refbox>summary::-webkit-details-marker{display:none}
+.refbox>summary::after{content:"展开 ▾";font-size:11px;color:var(--vermilion);border:1px solid var(--border);padding:2px 9px;border-radius:2px;white-space:nowrap}
+.refbox[open]>summary::after{content:"收起 ▴"}
+.refbox>summary:hover{background:rgba(168,142,105,.1)}
+.refbox .refbody{padding:2px 12px 12px;border-top:1px dashed var(--border-light)}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .prog-wrap{margin-top:14px;display:none}
 .prog-bar{height:8px;background:rgba(43,33,23,.1);border-radius:2px;overflow:hidden;border:1px solid var(--border-light)}
@@ -91,6 +98,9 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
     <div><label>每卷章数</label><input id="fChap" type="number" value="12" min="2" max="60"></div>
     <div><label>每章场景数</label><input id="fScene" type="number" value="4" min="2" max="8"></div>
   </div>
+  <details class="refbox" id="refBox">
+    <summary>参考库 · 笔法／作品／设定／技法／细节（点此展开收起）</summary>
+    <div class="refbody">
   <label>笔法风格（吸收高分网文手法）</label>
   <select id="fPen">
     <option value="auto">自动匹配（按题材选笔法，推荐）</option>
@@ -104,8 +114,8 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
   </select>
   <label>一百一十三部高分网文吸收</label>
   <select id="fMaster">
-    <option value="on">标准（按题材吸收 2 部：设定／人物／剧情／笔法／情感／思想）</option>
-    <option value="deep">深度（跨题材吸收 4 部，句子更密）</option>
+    <option value="on">自动（按题材挑选 5 部：设定／人物／剧情／笔法／情感／思想）</option>
+    <option value="deep">深度（跨题材挑选 8 部，句子更密）</option>
     <option value="off">关闭（只留笔法风格）</option>
   </select>
   <div class="hint" id="masterList" style="margin-top:6px"></div>
@@ -136,6 +146,8 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
     <option value="light">轻修（保留原味）</option>
   </select>
   <div class="hint" style="margin-top:10px">设定后点「起笔成书」。字数越多耗时越久，20 万字约数秒。「笔法风格」吸收多部高分网文的描写手法（时间苍凉／细腻情感／牺牲蜕变／少年意气／体态气质／龙族情感）。「一百一十三部高分网文吸收」从诡秘之主、凡人修仙传、遮天、全职高手、雪中悍刀行、诛仙、庆余年、琅琊榜、大主宰、剑来、回到明朝当王爷等一百一十三部作品中按题材挑选，融入设定、人物原型、剧情框架、笔法、情感与思想六个维度；镜头留白、情节点、伏笔线索、暖色微光与小人物素材池同步加厚，让每一章可调用的养料更充足。「原著设定吸收」与「原著技法吸收」来自全网公开百科、剧情梗概、设定集与创作谈的整理：前者提炼境界体系、势力格局、地理—哲学映射等设定骨架，后者提炼冰山叙事、意象复调、去光环化、榜单式境界、历史原型化用、三重蜕变、认知颠覆钩子等整本书的结构级手法。全部为原创句子，只借鉴情感、结构与技法、不照搬任何原文片段。生成全程在本机完成，不联网、不调用任何 AI 接口。</div>
+    </div>
+  </details>
   <div class="row" style="margin-top:14px">
     <button class="btn" id="genBtn" onclick="startGen()">🖋 起笔成书</button>
     <button class="btn ghost" onclick="clearAll()">🗑 重置</button>
@@ -216,7 +228,7 @@ function renderMasterList(){
   var mode=($('fMaster')&&$('fMaster').value)||'on';
   if(mode==='off'){box.textContent='已关闭：本次只使用笔法风格，不吸收一百一十三部作品。';return;}
   var list=Novel.masterCatalog();
-  box.textContent='参考库（'+list.length+' 部）：'+list.map(function(m){return m.name;}).join('、')+'。生成时按题材自动挑选'+(mode==='deep'?'4':'2')+'部。';
+  box.textContent='参考库（'+list.length+' 部）：'+list.map(function(m){return m.name;}).join('、')+'。生成时按题材自动挑选'+(mode==='deep'?'8':'5')+'部。';
 }
 function fmt(n){return (n||0).toLocaleString('zh-CN');}
 
