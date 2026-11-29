@@ -461,7 +461,7 @@ body.lang-en .topbar h1{letter-spacing:1px}
   <span class="pj-mark pj-ok">✓</span>
   <div class="pj-body">
     <div class="pj-t">一 · 立基：工作台本体</div>
-    <div class="pj-d">卷帙管理（剧本 / 人物列传 / 场景分镜）、衍生片段、成文工坊、文稿检查与新旧两版编辑器、备份导入导出、机号、中英日三语。</div>
+    <div class="pj-d">作品存储（剧本 / 人物列传 / 场景分镜）、短剧、成文工坊、文稿检查与新旧两版编辑器、备份导入导出、机号、中英日三语；底部导航为「作品存储／短剧／长篇与编辑」。</div>
   </div>
 </div>
 <div class="pj-step">
@@ -482,7 +482,7 @@ body.lang-en .topbar h1{letter-spacing:1px}
   <span class="pj-mark pj-ok">✓</span>
   <div class="pj-body">
     <div class="pj-t">四 · 养分：504 部参考库与精妙检索</div>
-    <div class="pj-d">500 部不重复高分网文 + 4 部笔法专项（笔法风格下拉里的 6 部作品已全部收录），六维吸收；A–Z 按名排序、全名首字母缩写反查（SMFS → 神秘复苏）、设定与妙笔关键词全文检索、精挑最多 8 部；匹配方式精简为三档：自动匹配（按题材随机 1–5 部）、自选匹配（只用点选）、半自动匹配（点选打底＋系统补齐）；两个长栏可收缩。</div>
+    <div class="pj-d">500 部不重复高分网文 + 4 部笔法专项（笔法风格下拉里的 6 部作品已全部收录），六维吸收；A–Z 按名排序、全名首字母缩写反查（SMFS → 神秘复苏）、设定与妙笔关键词全文检索、精挑最多 8 部；匹配方式四档：自动匹配（依题材随机 1–5 部，同题材优先）、随机匹配（加回：不按题材、全库纯随机抽 1–5 部，每次起笔换一批）、自选匹配（只用点选）、半自动匹配（点选打底＋系统补齐）；两个长栏可收缩。</div>
   </div>
 </div>
 <div class="pj-step">
@@ -598,9 +598,9 @@ body.lang-en .topbar h1{letter-spacing:1px}
 </div>
 
 <div class="card">
-<div class="card-title" data-i18n="deriveFromScript">衍生内容</div>
-<div style="font-size:12px;color:var(--ink-mute);margin-bottom:12px;line-height:1.7;letter-spacing:.5px" data-i18n="deriveHint">基于此篇的题材/人物，自动衍生故事/剧本片段。</div>
-<button class="btn full" onclick="openGenerator()" data-i18n="deriveBtn">⚒ 由此篇衍生</button>
+<div class="card-title" data-i18n="deriveFromScript">短剧内容</div>
+<div style="font-size:12px;color:var(--ink-mute);margin-bottom:12px;line-height:1.7;letter-spacing:.5px" data-i18n="deriveHint">基于此篇的题材/人物，自动生成短剧故事/剧本片段。</div>
+<button class="btn full" onclick="openGenerator()" data-i18n="deriveBtn">⚒ 由此篇生成短剧</button>
 </div>
 </div>
 
@@ -626,14 +626,14 @@ body.lang-en .topbar h1{letter-spacing:1px}
 
 </div>
 
-<button class="btn full" onclick="generate()" data-i18n="genBtn">✨ 衍生片段</button>
+<button class="btn full" onclick="generate()" data-i18n="genBtn">✨ 短剧片段</button>
 <div style="height:8px"></div>
 <button class="btn ghost full" onclick="loadExample()" data-i18n="genExBtn">🎲 换个示例</button>
 <div style="font-size:11px;color:var(--ink-mute);margin-top:6px;text-align:center;letter-spacing:.5px" data-i18n="noRepeatHint">示例即时新造，绝不与之前重复</div>
 
 <div class="card">
-<div class="card-title" data-i18n="genTitle">范例片段</div>
-<div style="font-size:12px;color:var(--ink-mute);margin-bottom:10px;line-height:1.7;letter-spacing:.5px" data-i18n="genHint">按所选文体衍生 / 随机切换示例。可直接抄录改写。</div>
+<div class="card-title" data-i18n="genTitle">短剧范例</div>
+<div style="font-size:12px;color:var(--ink-mute);margin-bottom:10px;line-height:1.7;letter-spacing:.5px" data-i18n="genHint">按所选文体生成短剧 / 随机切换示例。可直接抄录改写。</div>
 <div id="gOutput" class="output" style="min-height:100px"></div>
 <div style="display:flex;gap:10px;margin-top:12px">
 <button class="btn" style="flex:1" onclick="copyGen()" data-i18n="copyGen">📋 抄录</button>
@@ -767,13 +767,13 @@ body.lang-en .topbar h1{letter-spacing:1px}
 
 <div class="tabbar">
 <button class="tab-item active" data-page="list" onclick="switchTab('list')">
-<span class="icon">📜</span><span data-i18n="tabScripts">卷帙</span>
+<span class="icon">📜</span><span data-i18n="tabScripts">作品存储</span>
 </button>
 <button class="tab-item" data-page="gen" onclick="switchTab('gen')">
-<span class="icon">🖋</span><span data-i18n="tabGen">衍生</span>
+<span class="icon">🎬</span><span data-i18n="tabGen">短剧</span>
 </button>
 <button class="tab-item" data-page="cmd" onclick="switchTab('cmd')">
-<span class="icon">🪄</span><span data-i18n="tabCmd">编辑</span>
+<span class="icon">🪄</span><span data-i18n="tabCmd">长篇与编辑</span>
 </button>
 </div>
 

@@ -2207,8 +2207,9 @@
     return expandWork(r, EXTRA_WORKS.length + k);
   }));
 
-  /* 三种匹配方式：
-   * auto   自动匹配 —— 忽略点选，依题材随机匹配 1~5 部
+  /* 四种匹配方式：
+   * auto   自动匹配 —— 忽略点选，依题材随机匹配 1~5 部（同题材优先）
+   * random 随机匹配 —— 加回的旧档：不按题材，从 504 部全库纯随机抽 1~5 部，每次起笔都不同
    * manual 自选匹配 —— 只用用户在 A–Z 里点选的作品，一部不多
    * semi   半自动匹配 —— 点选的几部打底，剩下由系统依题材补齐到 1~5 部
    * 旧的 on/deep/off 仍作兼容：固定 2/4 部或关闭。 */
@@ -2226,6 +2227,12 @@
     const rnd = mulberry32(hashSeed('masters' + cfg.title + cfg.genre + (cfg.theme || '') + salt));
     const fixed = legacy === 'on' ? 2 : legacy === 'deep' ? 4 : 0;
     const n = fixed || 1 + Math.floor(rnd() * 5);
+    // 随机匹配：完全不看题材，全库洗牌抽 n 部，跨题材混搭，每次起笔换一批
+    if (mode === 'random') {
+      const all = MASTERWORKS.slice(), picked = [];
+      while (picked.length < n && all.length) picked.push(all.splice(Math.floor(rnd() * all.length), 1)[0]);
+      return picked;
+    }
     // 自动匹配完全交给系统；半自动以点选作品打底
     const out = mode === 'semi' ? byUser.slice() : [];
     const used = {};
@@ -2915,7 +2922,7 @@
     cfg.tone = cfg.tone || '写实';
     cfg.vignette = cfg.vignette || 'on';   // on 常规 / few 少量 / off 关闭
     cfg.penStyle = cfg.penStyle || 'auto'; // 笔法：按题材自动匹配，专项笔法由 A–Z 点选体现
-    cfg.matchMode = cfg.matchMode || 'auto'; // auto 自动 / manual 自选 / semi 半自动
+    cfg.matchMode = cfg.matchMode || 'auto'; // auto 自动 / random 随机 / manual 自选 / semi 半自动
     cfg.masterStyle = cfg.masterStyle || 'random'; // 兼容旧档位：random 1~5 / on 2 / deep 4 / off
     cfg.loreStyle = cfg.loreStyle || 'on';   // on 吸收原著设定骨架 / off 关闭
     cfg.craftStyle = cfg.craftStyle || 'on'; // on 吸收原著结构级技法 / off 关闭

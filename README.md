@@ -13,7 +13,7 @@ AI 辅助剧本/故事/文案生成工具
 - **鸿篇工坊（长篇小说）**：设定题材/主题/目标字数，一键生成几十万字长篇，含分卷大纲、人物弧光、伏笔线索、场景级剧情规划、逐章正文自动扩写与全书润色；支持 TXT / Markdown / 大纲 MD / JSON 存档四种导出。（[novel.html](novel.html)）
 
 ## 鸿篇工坊 · 长篇小说
-入口：工作台 →「编辑」页 →「打开鸿篇工坊」，或直接访问 https://Ferry605.github.io/script-workbench/novel.html
+入口：工作台 →「长篇与编辑」页 →「打开鸿篇工坊」，或直接访问 https://Ferry605.github.io/script-workbench/novel.html
 
 流程：设定 → 构纲（分卷大纲） → 剧情规划（场景级目标/阻碍/伏笔） → 自动扩写（逐章正文） → 全书润色 → 交稿导出。
 
