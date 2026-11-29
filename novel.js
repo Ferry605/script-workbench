@@ -2207,38 +2207,38 @@
     return expandWork(r, EXTRA_WORKS.length + k);
   }));
 
-  /* 按题材匹配作品：random 每次随机 1~5 部且优先同题材；on/deep 固定 2/4 部 */
+  /* 三种匹配方式：
+   * auto   自动匹配 —— 忽略点选，依题材随机匹配 1~5 部
+   * manual 自选匹配 —— 只用用户在 A–Z 里点选的作品，一部不多
+   * semi   半自动匹配 —— 点选的几部打底，剩下由系统依题材补齐到 1~5 部
+   * 旧的 on/deep/off 仍作兼容：固定 2/4 部或关闭。 */
   function pickMasters(cfg) {
-    // 精妙笔法：用户在 A–Z 索引里点选的作品，优先作为本次生成的笔法基调
-    if (cfg.pickedMasters && cfg.pickedMasters.length) {
-      const wanted = cfg.pickedMasters.slice(0, 8);
-      const found = [];
-      wanted.forEach(function (name) {
-        const hit = MASTERWORKS.filter(function (m) { return m.name === name; })[0];
-        if (hit && found.indexOf(hit) < 0) found.push(hit);
-      });
-      if (found.length) return found;
-    }
-    const mode = cfg.masterStyle || 'on';
-    if (mode === 'off') return [];
-    // randomSalt 由页面每次起笔时注入，仅随机档位使用，保证「每次随机」；固定档位仍可复现
-    const salt = mode === 'random' ? (cfg.randomSalt || '') : '';
+    const mode = cfg.matchMode || 'auto';
+    const byUser = [];
+    (cfg.pickedMasters || []).slice(0, 8).forEach(function (name) {
+      const hit = MASTERWORKS.filter(function (m) { return m.name === name; })[0];
+      if (hit && byUser.indexOf(hit) < 0) byUser.push(hit);
+    });
+    if (mode === 'manual') return byUser;
+    const legacy = cfg.masterStyle || 'random';
+    if (legacy === 'off') return [];
+    const salt = legacy === 'random' ? (cfg.randomSalt || '') : '';
     const rnd = mulberry32(hashSeed('masters' + cfg.title + cfg.genre + (cfg.theme || '') + salt));
-    const n = mode === 'random' ? 1 + Math.floor(rnd() * 5) : (mode === 'deep' ? 4 : 2);
-    const same = MASTERWORKS.filter(function (m) { return m.genre === cfg.genre; });
-    const rest = MASTERWORKS.filter(function (m) { return m.genre !== cfg.genre; });
+    const fixed = legacy === 'on' ? 2 : legacy === 'deep' ? 4 : 0;
+    const n = fixed || 1 + Math.floor(rnd() * 5);
+    // 自动匹配完全交给系统；半自动以点选作品打底
+    const out = mode === 'semi' ? byUser.slice() : [];
+    const used = {};
+    out.forEach(function (m) { used[m.name] = 1; });
+    const same = MASTERWORKS.filter(function (m) { return m.genre === cfg.genre && !used[m.name]; });
+    const rest = MASTERWORKS.filter(function (m) { return m.genre !== cfg.genre && !used[m.name]; });
     const poolSame = same.slice(), poolRest = rest.slice();
     const take = function (pool) { return pool.splice(Math.floor(rnd() * pool.length), 1)[0]; };
-    const picked = [];
-    if (mode === 'random') {
-      // 依所选题材匹配：同题材能取几部就取几部，不足再跨题材补足
-      const wantSame = Math.min(n, poolSame.length);
-      for (let i = 0; i < wantSame; i++) picked.push(take(poolSame));
-    } else if (poolSame.length) {
-      picked.push(take(poolSame));
-    }
-    while (picked.length < n && poolRest.length) picked.push(take(poolRest));
-    return picked;
+    // 依所选题材匹配：同题材能取几部就取几部，不足再跨题材补足
+    const wantSame = Math.min(Math.max(0, n - out.length), poolSame.length);
+    for (let i = 0; i < wantSame; i++) out.push(take(poolSame));
+    while (out.length < n && poolRest.length) out.push(take(poolRest));
+    return out;
   }
   function masterLinesFor(masters) {
     const out = [];
@@ -2914,8 +2914,9 @@
     cfg.scenesPerChapter = Math.max(2, Math.min(8, parseInt(cfg.scenesPerChapter, 10) || 4));
     cfg.tone = cfg.tone || '写实';
     cfg.vignette = cfg.vignette || 'on';   // on 常规 / few 少量 / off 关闭
-    cfg.penStyle = cfg.penStyle || 'auto'; // auto/time/emotion/sacrifice/youth/physique/dragon/off
-    cfg.masterStyle = cfg.masterStyle || 'on'; // random 按题材随机 1~5 / on 固定 2 / deep 固定 4 / off 关闭
+    cfg.penStyle = cfg.penStyle || 'auto'; // 笔法：按题材自动匹配，专项笔法由 A–Z 点选体现
+    cfg.matchMode = cfg.matchMode || 'auto'; // auto 自动 / manual 自选 / semi 半自动
+    cfg.masterStyle = cfg.masterStyle || 'random'; // 兼容旧档位：random 1~5 / on 2 / deep 4 / off
     cfg.loreStyle = cfg.loreStyle || 'on';   // on 吸收原著设定骨架 / off 关闭
     cfg.craftStyle = cfg.craftStyle || 'on'; // on 吸收原著结构级技法 / off 关闭
     cfg._masters = pickMasters(cfg);      // 六维吸收：按题材挑选作品
@@ -2967,7 +2968,7 @@
         author: cfg.author || '', created: Date.now(),
         words: countChars(fullText), chapters: total, volumes: cfg.volumes,
         targetWords: cfg.targetWords, penStyle: cfg.penStyle,
-        masterStyle: cfg.masterStyle, masters: world.masters || [],
+        masterStyle: cfg.masterStyle, matchMode: cfg.matchMode, masters: world.masters || [],
         pickedMasters: cfg.pickedMasters || [],
         loreStyle: cfg.loreStyle, craftStyle: cfg.craftStyle
       },
