@@ -61,6 +61,66 @@
   const WEATHER = ['晴', '阴', '细雨', '大风', '薄雾', '落雪', '闷热', '霜寒'];
   const MOODS = ['平静', '压抑', '焦灼', '微醺', '悲凉', '松快', '紧绷', '怅然'];
 
+  /* ---- 人物具体化素材：外貌 / 习惯动作 / 声音 / 随身物 / 印记 ---- */
+  const APPEARANCE = ['身形瘦削，肩背微微前倾', '个子不高却站得笔直，眉眼清亮', '面颊微丰，脸色总是偏白', '鬓角提早斑白，眼角有细密的纹', '身量高挑，走路时步子很大', '生得敦实，手掌宽厚有力', '眉目柔和，看着比实际年岁年轻', '颧骨略高，下颌线绷得很紧', '一头短发剪得利落，眼神沉静', '皮肤是常年在外奔波晒出的深褐'];
+  const CLOTHES = ['一件洗得发白的旧长衫', '深色对襟，袖口磨出了毛边', '熨得平整却已过时的西装', '半旧的夹克，拉链坏了一半', '素色布衣，腰间系一根旧带', '一身不合身的深色制服', '领口很紧的衬衣，扣到最上一颗', '鞋面沾着洗不掉的旧泥'];
+  const HABIT = ['说话时总用指节轻叩桌面', '紧张时会不自觉地摩挲袖口', '思考时把一枚硬币在指间翻转', '听人说话时微微侧着头', '沉默时会低头看自己的手', '习惯把东西摆得横平竖直', '走路时数着步子走，步伐极匀', '笑之前先轻轻吸一口气', '逢人先欠身半寸，礼数周全', '把要说的话在唇边先过一遍'];
+  const VOICE = ['声音低沉，话不多', '语调平缓，听不出起伏', '嗓音有些沙哑', '说话快，尾音却总拖着', '开口前先笑一声', '声音清亮，落地有声', '语气温和，字句却不肯让', '嗓门不大，字字清楚'];
+  const CARRY = ['一块磨得发亮的旧怀表', '一串钥匙，其中一把已经锈住', '一支笔帽咬扁了的旧笔', '一张边角卷起的照片', '半块没吃完的干粮', '一只修补过的皮夹', '一方叠得整齐的手帕', '一本写满批注的旧册子'];
+  const MARK = ['左手虎口有一道旧疤', '食指第一节因常年握笔微微变形', '左眉尾断了一小截', '走路时右腿比左腿慢半拍', '耳后有一颗黑痣', '指甲修得极短，掌心有薄茧', '后颈有一片被晒褪的肤色', '一笑起来眼角那道疤就跟着动'];
+
+  /* ---- 镜头意象池：远景 + 留白，暗示事件走向，给读者遐想 ---- */
+  const VISTA = {
+    '玄幻': [
+      '远远望去，山门上空那道常年不散的云，今日忽然散了',
+      '后山的古树上，最后一片叶子落尽，枝头空空',
+      '山脚下的溪流一夜之间浅了半尺，露出淤黑的泥',
+      '天边那颗最亮的星，被云吞了进去，久久没有再出来'
+    ],
+    '都市': [
+      '在城市的另一头，一缕乌黑的烟缓缓升起，渐渐漫过楼顶',
+      '写字楼的灯一层层熄灭，只剩最顶那一间还亮着',
+      '高架桥上的车流凝住了，红灯连成一条不动的线',
+      '街角那家开了十几年的铺子，今夜第一次拉下了卷帘门'
+    ],
+    '悬疑': [
+      '在城的另一头，一缕黑烟从废弃的楼顶升起，无声无息',
+      '雨停了，屋檐的水还在滴，一滴一滴落进黑里',
+      '远处传来警笛，由远及近，又在某个路口骤然停住',
+      '那条街的路灯坏了一盏，正好在拐角的位置'
+    ],
+    '科幻': [
+      '空间站的舷窗外，那颗恒星的光忽然暗了一个刻度',
+      '城市的穹顶上，一道细微的裂痕正缓缓愈合',
+      '深空里，那艘失联的船重新亮起了导航灯',
+      '数据屏上的曲线归了零，绿色的一行字静静闪着'
+    ],
+    '历史': [
+      '城头那面旗，在风里卷了又卷，始终没有落下来',
+      '驿道的尽头，一匹快马去得急，尘土久久不散',
+      '宫墙的影子一寸寸移过台阶，天就要黑了',
+      '边关的烽火台上，烟升起又熄，像在报着什么'
+    ],
+    '言情': [
+      '海边的灯一盏盏灭了，只剩潮水还在一遍遍上来',
+      '那扇窗的灯亮了一夜，天快亮时才暗下去',
+      '街对面的店里，放着那首他们都很熟的旧歌',
+      '雨后的台阶上，两串脚印并着，到门口就断了'
+    ],
+    '武侠': [
+      '古道尽头的那家客栈，招牌在风里轻轻晃着',
+      '远处的山道上，一骑绝尘，转眼没了影子',
+      '竹林里最后一片叶子落下来，四下静得发空',
+      '客栈的灯熄了大半，只剩柜台那一盏还亮着'
+    ],
+    '默认': [
+      '在城的另一头，一缕乌黑的烟缓缓升起，谁也说不清那是什么',
+      '江面上的雾散了又聚，对岸的灯火忽明忽暗',
+      '老街尽头那盏路灯，今夜似乎比往常暗了些',
+      '火车站的钟摆照旧走着，站台却空了大半'
+    ]
+  };
+
   const BEATS = {
     opening: ['铺陈环境，交代时间地点', '以一个不寻常的细节开场', '人物独处，心事浮现', '用一段对话直接切入矛盾'],
     develop: ['推进线索，人物各怀心思', '一次试探与反试探', '旧事被提起，气氛骤变', '做出一个艰难的决定', '意外来客打乱计划', '两个目标发生冲突'],
@@ -85,7 +145,27 @@
       c => '这一带的' + c.place + '，来来去去就那么些人，谁跟谁有过节，闭着眼都数得清。',
       c => c.weather + '天里，' + c.place + '显得比平日更冷清些。' + c.hero + '踩着石阶走进去，脚步声在空荡的屋里回响。',
       c => '有人把' + c.object + '落在了' + c.place + '，一连几日没人来取，像是在等一个特定的人。',
-      c => c.time + '时分，' + c.place + '的灯一盏盏亮起来。' + c.hero + '抬头看了一眼，心里数着还剩几盏没亮。'
+      c => c.time + '时分，' + c.place + '的灯一盏盏亮起来。' + c.hero + '抬头看了一眼，心里数着还剩几盏没亮。',
+      c => c.place + '靠着一条窄巷，墙皮剥落，露出里头发黑的砖。雨一停，墙根就渗出一片深色的水印。',
+      c => '进了' + c.place + '，先闻到一股潮气。窗是朝北开的，光斜斜地进来，把桌上的灰照得一清二楚。',
+      c => '这一带的屋檐压得很低，抬头只见窄窄一条天。' + c.time + '的风穿过巷子，卷起地上的几张废纸。',
+      c => c.place + '外头停着几辆车，车身蒙了层薄灰。看门的人靠在椅背上打盹，听见脚步，也只抬了抬眼。'
+    ],
+    /* 人物特写：用角色专属的外貌/衣着/习惯/声音/持物，让每个角色具体可辨 */
+    portrait: [
+      c => c.focus + '穿' + c.focusCloth + '，' + c.focusAppearance + '。' + c.focus + c.focusHabit + '，像是在等的不是人，是一个说法。',
+      c => c.focus + '把' + c.focusCarry + '握在手里，指节因为用力微微发白。这物件跟了' + c.focus + '许多年，边角早被磨得发亮。',
+      c => c.focusMark + '。' + c.focus + '说话时' + c.focusVoice + '，句与句之间总留着一点空，好像后半句要留给对方自己补。',
+      c => '若只看' + c.focus + '站在那里的样子，' + c.focusAppearance + '，穿' + c.focusCloth + '，与旁人并无两样。可' + c.focus + c.focusHabit + '时，那点不同就藏不住了。',
+      c => c.focus + '抬眼时，' + c.focusAppearance + '在半明半暗里显出来。' + c.focusVoice + '地开口，先叫了一声对方的名字。'
+    ],
+    /* 镜头式空镜：远景 + 留白暗示，不把话说满，给读者遐想空间 */
+    cinematic: [
+      c => c.vista + '。没有人说这算什么预兆，可看见的人，心里都沉了一下。',
+      c => '把目光从' + c.place + '移开，望向远处——' + c.vista + '。这一幕无人提起，却像是把整件事的结局先摆了出来。',
+      c => c.vista + '。城里的人照旧赶路、讨价、关门，谁也没有多看一眼。',
+      c => '很多年以后再回想，人们记得的不是那天说过的话，而是' + c.vista + '。',
+      c => '同一时刻，' + c.vista + '。这里的人还不知道，那边的事已经成了定局。'
     ],
     action: [
       c => c.hero + '把' + c.object + '放到桌上，手指在桌沿敲了两下。',
@@ -103,12 +183,12 @@
       c => c.hero + '心里清楚，这一步走出去，就没有回头的余地了。',
       c => '有些话在嗓子眼里转了三转，最后还是咽了回去。',
       c => c.hero + '忽然想起很多年前，也是这样的' + c.time + '，有人对' + c.hero + '说过一句话。',
-      c => '说不清是从什么时候起，' + c.thread + '在心里生了根，拔不掉，也碰不得。',
+      c => c.thread + '这件事，' + c.hero + '早就留意到了，只是一直没找到能拿出来说的凭据。',
       c => c.hero + '知道自己不是怕，只是有些账，到了该算的时候，反而下不了手。',
-      c => '越想越觉得不对劲。那件事，从头到尾都透着一股说不上来的怪。',
+      c => c.hero + '把那天的情形在心里过了一遍：谁先开的口，谁最后离开，谁多余问了一句。三处都对不上，偏偏当时谁都没觉得。',
       c => c.hero + '想起' + c.other + '说过的那句话，当时没在意，如今却越琢磨越觉得有深意。',
-      c => '这些日子，' + c.hero + '把' + c.thread + '翻来覆去想了许多遍，越想越觉得蹊跷。',
-      c => '心里有个声音一直在提醒：别急，事情远没有看上去那么简单。',
+      c => '这些日子，' + c.hero + '把' + c.thread + '翻来覆去想了许多遍，每一遍都卡在同一个地方——那件事的时间，对不上。',
+      c => c.hero + '按住了性子：眼下这点线索还不够，贸然动手，只会打草惊蛇。',
       c => c.hero + '想起自己的软肋——' + c.pickFlaw + '，这一关，怕是躲不过去了。'
     ],
     dialogue: [
@@ -155,7 +235,7 @@
       c => c.hero + '知道，这件事还远没有完。',
       c => '门合上的一刻，屋子里只剩下一盏灯还亮着。',
       c => c.other + '走后，' + c.hero + '在原地站了很久。',
-      c => '这一章的末尾，' + c.thread + '又被轻轻带过一笔。'
+      c => '临走前，' + c.thread + '又被谁轻轻提了一句，听的人都没有接。'
     ]
   };
 
@@ -197,7 +277,10 @@
         id: 'c' + i, name: makeName(rnd, used),
         role: isHero ? '主角' : pick(ROLES, rnd),
         trait: pick(TRAITS, rnd), desire: pick(DESIRES, rnd), flaw: pick(FLAWS, rnd),
-        secret: pick(SECRETS, rnd), arc: pick(ARCS, rnd), isHero: isHero
+        secret: pick(SECRETS, rnd), arc: pick(ARCS, rnd), isHero: isHero,
+        appearance: pick(APPEARANCE, rnd), cloth: pick(CLOTHES, rnd),
+        habit: pick(HABIT, rnd), voice: pick(VOICE, rnd),
+        carry: pick(CARRY, rnd), mark: pick(MARK, rnd)
       });
     }
     return list;
@@ -248,23 +331,39 @@
     const obj = pick(world.objects, rnd);
     const place = pick(world.places, rnd);
     const sceneCount = cfg.scenesPerChapter;
+    const vistaPool = VISTA[cfg.genre] || VISTA['默认'];
+    // 把某个角色的细节展开成 portrait 句所需的字段
+    function focusFields(who) {
+      return {
+        focus: who.name, focusAppearance: who.appearance, focusCloth: who.cloth,
+        focusHabit: who.habit, focusVoice: who.voice, focusCarry: who.carry,
+        focusMark: who.mark
+      };
+    }
     const baseCtx = {
       hero: hero.name, other: other.name, object: obj, place: place,
       time: pick(TIMES, rnd), weather: pick(WEATHER, rnd), mood: pick(MOODS, rnd),
       faction: pick(world.factions, rnd), power: pick(world.power, rnd),
       thread: ch.thread, theme: world.theme, pickFlaw: hero.flaw,
+      vista: pick(vistaPool, rnd),
       pick: pick
     };
     const scenes = [];
     for (let s = 0; s < sceneCount; s++) {
       let role = s === 0 ? 'opening' : (s === sceneCount - 1 ? 'close' : (s === Math.ceil(sceneCount / 2) && ch.phase >= 2 ? 'climax' : 'develop'));
       if (role === 'develop' && rnd() < 0.25 && ch.phase >= 1) role = 'turn';
+      // 特写对象交替：偶数场给主角，奇数场给配角，让两名角色都被写具体
+      const focusWho = s % 2 === 0 ? hero : other;
       scenes.push({
         idx: s + 1, role: role, beat: pick(BEATS[role], rnd),
         goal: pick([hero.desire, other.desire, '查清' + ch.thread, '守住' + obj, '按期赴约'], rnd),
         obstacle: pick([hero.flaw, other.flaw, '对方的阻拦', '时间紧迫', '误会加深', '突如其来的变故'], rnd),
         setting: place,
-        ctx: Object.assign({}, baseCtx, { time: s === 0 ? baseCtx.time : pick(TIMES, rnd), mood: pick(MOODS, rnd) })
+        ctx: Object.assign({}, baseCtx, focusFields(focusWho), {
+          time: s === 0 ? baseCtx.time : pick(TIMES, rnd),
+          mood: pick(MOODS, rnd),
+          vista: pick(vistaPool, rnd)
+        })
       });
     }
     return { chapter: ch, scenes: scenes, base: baseCtx };
@@ -283,26 +382,34 @@
       while (seen[txt] && guard < 20);
       seen[txt] = 1; return txt;
     }
-    // 场景开头铺陈
+    // 场景开头：先铺陈环境，再给一段人物特写，让角色具体可辨
     paras.push(sentence('scene'));
-    // 主体：按功能轮换生成句子，凑够目标字数
-    const order = ['action', 'inner', 'dialogue', 'detail', 'action', 'turn'];
+    paras.push(sentence('portrait'));
+    // 主体：场景/镜头/细节占比明显提高，配合动作、心理、对话推进
+    const order = [
+      'scene', 'detail', 'action', 'cinematic', 'inner', 'detail',
+      'dialogue', 'scene', 'cinematic', 'action', 'detail', 'turn'
+    ];
     let i = 0, guard = 0;
-    while (countChars(paras.join('')) < target && guard < 400) {
+    let cinematics = 0;
+    while (countChars(paras.join('')) < target && guard < 500) {
       let kind = order[i % order.length];
       if (kind === 'turn') kind = rnd() < 0.5 ? 'transition' : 'dialogue';
+      // 控制密度：每场空镜不超过 2 段，避免堆砌；特写只在开头给一段
+      if (kind === 'cinematic' && cinematics >= 2) kind = 'detail';
       let s = sentence(kind);
+      if (kind === 'cinematic') cinematics++;
       // 组段：把 1-3 句拼成一段
       let para = s;
       if (rnd() < 0.55) {
-        const extraKind = pick(['action', 'inner', 'detail', 'dialogue'], rnd);
+        const extraKind = pick(['action', 'inner', 'detail', 'dialogue', 'scene'], rnd);
         para += rnd() < 0.5 ? sentence(extraKind) : ' ' + sentence(extraKind);
       }
       if (!seenLocal[para]) { seenLocal[para] = 1; paras.push(para); }
       i++; guard++;
     }
-    // 场景收束
-    paras.push(sentence('close'));
+    // 场景收束：以镜头空镜留白收尾，给读者遐想
+    paras.push(rnd() < 0.6 && cinematics < 2 ? sentence('cinematic') : sentence('close'));
     return paras.join('\n\n');
   }
 
@@ -429,6 +536,7 @@
     md += '## 人物\n\n';
     project.characters.forEach(function (c) {
       md += '- **' + c.name + '**（' + c.role + '）：' + c.trait + '；想要' + c.desire + '；软肋是' + c.flaw + '；秘密：' + c.secret + '；弧光：' + c.arc + '\n';
+      md += '  - 形貌：' + c.appearance + '，着' + c.cloth + '，' + c.mark + '；习性：' + c.habit + '；声口：' + c.voice + '；随身：' + c.carry + '\n';
     });
     md += '\n## 伏笔线\n\n';
     project.outline.threads.forEach(function (t, i) { md += (i + 1) + '. ' + t + '\n'; });
