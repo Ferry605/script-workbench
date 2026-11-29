@@ -1069,6 +1069,27 @@ function edDownload(){
 }
 
 
+// 复制机号（剪贴板 API + 旧浏览器 execCommand 回退）
+function copyUserId(){
+  const txt=document.getElementById('userIdDisplay').textContent.trim();
+  if(!txt)return;
+  function ok(){toast(t('copyUidOk'));}
+  function fail(){toast(t('copyUidFail'));}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(ok).catch(function(){
+      const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy')?ok():fail();}catch(e){fail();}
+      document.body.removeChild(ta);
+    });
+  }else{
+    const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')?ok():fail();}catch(e){fail();}
+    document.body.removeChild(ta);
+  }
+}
+
 // 启动
 CLOUD=loadCloudCfg();
 document.getElementById('userIdDisplay').textContent=getUserId();

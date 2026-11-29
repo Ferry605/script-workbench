@@ -163,6 +163,45 @@ body::before{
 .btn.danger{background:var(--vermilion);color:var(--paper);border-color:var(--vermilion)}
 .btn.cloud{background:#3a4d3a;color:var(--paper);border-color:#3a4d3a}
 
+/* ==== 按键层级样式（主 / 次 / 危险 / 复制）==== */
+/* 统一最小点击区 44×44，SVG 图标内联无网络依赖 */
+.btn-primary,.btn-ghost,.btn-danger-ghost,.btn-copy{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;min-width:44px;cursor:pointer;
+  border-radius:5px;font-family:inherit;font-size:14px;font-weight:500;
+  letter-spacing:.1em;transition:all .2s;
+}
+/* 主按钮：落笔新作 */
+.btn-primary{
+  background:var(--vermilion);color:#fff9ec;border:1px solid var(--vermilion);
+  padding:12px 30px;
+}
+.btn-primary:hover{background:#8c2323;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.btn-primary:active{transform:translateY(1px)}
+/* 次级幽灵按钮：配置云端 / 导出备份 / 导入备份 */
+.btn-ghost{
+  background:transparent;color:var(--ink);border:1.4px solid var(--border);
+  padding:11px 22px;
+}
+.btn-ghost:hover{background:rgba(90,74,54,.08)}
+.btn-ghost:active{transform:translateY(1px)}
+/* 危险幽灵按钮：清空 */
+.btn-danger-ghost{
+  background:transparent;color:var(--vermilion);border:1.4px solid var(--vermilion);
+  padding:11px 22px;
+}
+.btn-danger-ghost:hover{background:rgba(168,42,42,.07)}
+.btn-danger-ghost:active{transform:translateY(1px)}
+/* 机号复制小按钮 */
+.btn-copy{
+  background:var(--paper-dark);color:var(--ink-light);border:1px solid var(--border);
+  padding:6px 14px;font-size:12px;letter-spacing:.5px;
+}
+.btn-copy:hover{background:#d8c49c}
+.btn-copy:active{transform:translateY(1px)}
+/* 按钮组内图标 + 文字的通用排版 */
+.btn svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
 label{
   display:block;font-size:12px;color:var(--ink-light);
   margin:14px 0 5px;letter-spacing:1px;
@@ -402,26 +441,33 @@ body.lang-en .topbar h1{letter-spacing:1px}
 </div>
 <div id="scriptList" class="item-list"></div>
 <div style="margin-top:14px">
-<button class="btn full" onclick="newScript()" data-i18n="newScript">＋ 落笔新作</button>
+<button class="btn btn-primary full" onclick="newScript()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span data-i18n="newScript">落笔新作</span></button>
 </div>
 </div>
 
 <div class="card">
 <div class="card-title" data-i18n="cloud">云端存储</div>
 <div id="cloudStatus" style="font-size:13px;color:var(--ink-light);line-height:1.8" data-i18n="cloudOff">未启用</div>
-<div style="height:10px"></div>
-<button class="btn full cloud" onclick="setupCloud()" data-i18n="cloudCfg">☁ 配置云端</button>
-<div style="height:8px"></div>
-<button class="btn ghost full" onclick="exportData()" data-i18n="exportBk">📜 导出备份</button>
-<div style="height:8px"></div>
-<button class="btn ghost full" onclick="importData()" data-i18n="importBk">📥 导入备份</button>
-<div style="height:8px"></div>
-<button class="btn ghost full" onclick="resetAll()" style="color:var(--vermilion);border-color:var(--vermilion)" data-i18n="clear">🗑 清空</button>
+<div style="height:14px"></div>
+<button class="btn btn-ghost full" onclick="setupCloud()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .5-8.98A6 6 0 0 0 6.2 9.5 4 4 0 0 0 6.5 19Z"/></svg><span data-i18n="cloudCfg">配置云端</span></button>
+</div>
+
+<div class="card">
+<div class="card-title" data-i18n="dataTitle">卷宗数据管理</div>
+<div class="btn-group" style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn btn-ghost" style="flex:1;min-width:120px" onclick="exportData()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><span data-i18n="exportBk">导出备份</span></button>
+<button class="btn btn-ghost" style="flex:1;min-width:120px" onclick="importData()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 17v3h16v-3"/></svg><span data-i18n="importBk">导入备份</span></button>
+</div>
+<div style="height:12px"></div>
+<button class="btn btn-danger-ghost full" onclick="resetAll()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg><span data-i18n="clear">清空</span></button>
 </div>
 
 <div class="card">
 <div class="card-title" data-i18n="userId">机号</div>
-<div class="code" id="userIdDisplay"></div>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<div class="code" id="userIdDisplay" style="flex:1;min-width:0"></div>
+<button class="btn-copy" onclick="copyUserId()" title="复制机号" aria-label="复制机号"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span data-i18n="copyBtn">复制</span></button>
+</div>
 <div style="font-size:12px;color:var(--ink-mute);margin-top:8px;letter-spacing:1px" data-i18n="userIdHint">每机一号。云端启用后可于诸设备通览。</div>
 </div>
 </div>
