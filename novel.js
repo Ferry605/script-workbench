@@ -211,7 +211,10 @@
     epitaph: [
       c => '可她死了。为了那场注定消逝的憧憬，为了那点她以为会成真的光。她本不该卷进来的——因为你太卑微了，所以想要幸福，你要付出十倍的代价，乃至生命。',
       c => '她死了，为了那份不属于她的期待。她本可以好好活着' + c.promise + '，可她把手伸得太长，头也伸到了死神的镰刀下。太卑微的人，想要幸福，总要付出十倍的代价。',
-      c => '一个普通女孩，想靠近那颗明亮的星，就得把手伸得长长的。她够到了，也把命搭了进去。你太卑微了，所以想要幸福，要付出十倍的代价，乃至生命。'
+      c => '一个普通女孩，想靠近那颗明亮的星，就得把手伸得长长的。她够到了，也把命搭了进去。你太卑微了，所以想要幸福，要付出十倍的代价，乃至生命。',
+      c => '她想要的从来不多，只是想靠近一点光。可光太亮，亮到把她整个人都烧没了。',
+      c => '他后来才懂：这世界对卑微的人从不宽容，想要一点点暖，就得拿命去换。' + c.promise + '这件事，再也没人替她做了。',
+      c => '没有人会记得一个普通女孩的愿望。可他记得，记了一辈子——记得她最后还在说谢谢。'
     ]
   };
 
@@ -254,7 +257,7 @@
   const SOFT_GESTURES = ['把外套解下来搭在对方肩上', '把碗里的热汤推过去', '伸手把被角掖好', '默默多买了一人的份', '把伞往对方那边倾了倾'];
   const PEN_EMOTION = [
     c => c.other + '低着头，声音小得像蚊子叫，只应了一声"嗯"。',
-    c => c.hero + '嘴上数落着，手却' + pick(SOFT_GESTURES, c.pick) + '，动作快得像怕人看见。',
+    c => c.hero + '嘴上数落着，手却' + pick(SOFT_GESTURES) + '，动作快得像怕人看见。',
     c => c.other + '撇了撇嘴，嘴上说不要，转身却把那样东西悄悄收进了口袋。',
     c => c.other + '的眼眶一下红了，肩膀微微发抖，偏倔着不肯哭出声，只把脸别向一边。',
     c => '话到一半，' + c.other + '忽然停住，转头看窗外，过了好一会儿才说："没什么。"',
@@ -301,10 +304,46 @@
     c => c.focusAppearance + '，配着' + c.focusCloth + '，走在人群里本该不起眼。可' + c.focusHabit + '那一下，所有人都看了过来。'
   ];
 
+  /* ---- ⑥ 龙族情感（孤独／命运／温柔／遗憾／追光）——
+   * 手法：格言式短句、自嘲与热血并置、以物代人、留白不说破、
+   *      把道理藏进具体动作。仅为原创重写，不照搬任何原句。 */
+  const PEN_DRAGON = [
+    c => '真正孤独的人从不提孤独。' + c.hero + '只是把话说得更轻，好像轻一点，就没人发现他身边空着。',
+    c => '人这一辈子能躲开很多东西，唯独躲不开自己。' + c.hero + '在夜里对镜子里那人点过头，第二天又当没见过。',
+    c => '他不是不害怕。他只是把害怕折起来，压在口袋最里层，走路时把手插得深了些。',
+    c => '那扇门本来会为他开。' + c.hero + '在门外站了很久，最后自己伸手推开——推开了才发现，里面并没有人等。',
+    c => '命运这东西，生来就是给人踩的。踩不动的时候，' + c.hero + '就先站着，不跪。',
+    c => '第一次撞上命运，谁都措手不及。第二次，' + c.hero + '把该带的都带上了，连退路都没留。',
+    c => '想改写结局，就得跑得比时间更快。' + c.hero + '不知道能不能赢，只知道停下就一定输。',
+    c => '他握紧了手里那把东西。握紧了，就该上场了。',
+    c => '等他回来那天，那些曾把他踩在脚下的人，一个个都站不直了。',
+    c => '他们笑称自己是路边的小怪兽，早晚会被什么正义的大人物收掉。笑完，还是把刀磨得更亮了。',
+    c => '这世界没对他好过。可他还是愿意替它留一盏灯——万一有人夜里路过呢。',
+    c => '如果整个世界都不站' + c.other + '那边，那' + c.hero + '就站到世界的对面去。',
+    c => '分开那天他们说好，谁也不丢下谁，谁也不卖谁。' + c.hero + '把这句话记了很多年，比记自己的生日还牢。',
+    c => '有人会为你难过，就说明你来过。' + c.hero + '以前不信，后来在雨里站了一夜，信了。',
+    c => '世界很安静。安静到' + c.hero + '终于听见，有人一直在很轻地对他好。',
+    c => '有些路口错过一次，往后就全是绕路。' + c.hero + '后来才知道，那不是绕路，是一生。',
+    c => '他找到她的时候，她已经不认得他了。等她想起来，他早已不在原地。',
+    c => '那句"对不起"在喉咙里滚了几年。等终于能说出口，听的人已经不在了。',
+    c => '他一直以为还有下次。后来"下次"这两个字，成了他最不敢碰的东西。',
+    c => '死没那么可怕，只是一场很长的睡。' + c.hero + '合眼前这么想着，手还攥着那件旧东西。',
+    c => '他信一种说法：有些告别不是为了结束，是为了回来。所以走的时候，他把门虚掩着。',
+    c => '欠下的，总要还。' + c.hero + '拿最疼的那一样去还，还的时候连眉头都没皱。',
+    c => '他没说自己撑不住。撑不住的那部分，被他锁进了那句"我没事"里。',
+    c => '一辈子没见过光的人，看见火就会往前扑。' + c.hero + '不是不怕烧，是太想要那点亮。',
+    c => '明知不可能，他还是留着那点指望。说不清指望什么，就是不肯把它丢掉。',
+    c => '他把整条命都押上了，连下注的理由都没写。' + c.hero + '只是觉得，这一次值得。',
+    c => '在深渊边上站久了，人会很平静。那种平静，别人看成了勇敢。',
+    c => '他在本子上记：今天风很好，她笑了一次。' + c.hero + '的字很丑，可那一行写得格外认真。',
+    c => '她随口说想去的地方，' + c.hero + '记了下来。三年后，他一个人去了。',
+    c => '最暖的事往往很小：一杯热水，一句"我在"，一盏没关的灯。'
+  ];
+
   /* ---- 笔法选择映射：auto 按题材自动匹配，也可手动指定 ---- */
   const PEN_STYLE = {
     time: 'penTime', emotion: 'penEmotion', sacrifice: 'penSacrifice',
-    youth: 'penYouth', physique: 'penPhysique'
+    youth: 'penYouth', physique: 'penPhysique', dragon: 'penDragon'
   };
   const PEN_BY_GENRE = {
     '历史': ['penTime', 'penYouth'], '默认': ['penTime', 'penEmotion'],
@@ -482,12 +521,13 @@
     ],
     /* 暖色微光：低谷里的善意与希望，让结构明亮、不压抑 */
     glimmer: GLIMMER.map(function (s) { return function () { return s; }; }),
-    /* 五大笔法句池（原创，吸收高分网文手法） */
-    penTime: PEN_TIME.map(function (s) { return function () { return s; }; }),
-    penEmotion: PEN_EMOTION.map(function (s) { return function () { return s; }; }),
-    penSacrifice: PEN_SACRIFICE.map(function (s) { return function () { return s; }; }),
-    penYouth: PEN_YOUTH.map(function (s) { return function () { return s; }; }),
-    penPhysique: PEN_PHYSIQUE.map(function (s) { return function () { return s; }; }),
+    /* 笔法句池（原创，吸收高分网文手法）：都是 (ctx)=>句子 的函数 */
+    penTime: PEN_TIME,
+    penEmotion: PEN_EMOTION,
+    penSacrifice: PEN_SACRIFICE,
+    penYouth: PEN_YOUTH,
+    penPhysique: PEN_PHYSIQUE,
+    penDragon: PEN_DRAGON,
     close: [
       c => c.hero + '望着' + c.object + '，心里那点犹豫，终于落了地。',
       c => '这一场忙乱下来，天色已经不早了。',
@@ -652,14 +692,13 @@
     const vistaPool = VISTA[cfg.genre] || VISTA['默认'];
     // 笔法：auto 按题材匹配，手动指定则主用一套 + 一套辅助
     const ps = cfg.penStyle || 'auto';
+    // 龙族情感（penDragon）作为默认底色参与所有档位，off 时才完全关闭
+    const genreMain = (PEN_BY_GENRE[cfg.genre] || ['penTime'])[0] || 'penTime';
     let activePens;
     if (ps === 'off') activePens = [];
-    else if (ps === 'auto' || !PEN_STYLE[ps]) activePens = (PEN_BY_GENRE[cfg.genre] || ['penTime', 'penEmotion']).slice();
-    else {
-      const mainPen = PEN_STYLE[ps];
-      const aux = (PEN_BY_GENRE[cfg.genre] || []).filter(function (x) { return x !== mainPen; })[0] || 'penTime';
-      activePens = [mainPen, aux];
-    }
+    else if (ps === 'dragon') activePens = ['penDragon', genreMain];
+    else if (ps === 'auto' || !PEN_STYLE[ps]) activePens = [genreMain, 'penDragon'];
+    else activePens = [PEN_STYLE[ps], 'penDragon'];
     // 把某个角色的细节展开成 portrait 句所需的字段
     function focusFields(who) {
       return {
@@ -738,7 +777,7 @@
     }
     let i = 0, guard = 0;
     let cinematics = 0, souls = 0, glimmers = 0;
-    const isPen = function (k) { return k === 'penTime' || k === 'penEmotion' || k === 'penSacrifice' || k === 'penYouth' || k === 'penPhysique'; };
+    const isPen = function (k) { return k === 'penTime' || k === 'penEmotion' || k === 'penSacrifice' || k === 'penYouth' || k === 'penPhysique' || k === 'penDragon'; };
     while (countChars(paras.join('')) < target && guard < 500) {
       let kind = order[i % order.length];
       if (kind === 'turn') kind = rnd() < 0.5 ? 'transition' : 'dialogue';
@@ -864,7 +903,7 @@
     cfg.scenesPerChapter = Math.max(2, Math.min(8, parseInt(cfg.scenesPerChapter, 10) || 4));
     cfg.tone = cfg.tone || '写实';
     cfg.vignette = cfg.vignette || 'on';   // on 常规 / few 少量 / off 关闭
-    cfg.penStyle = cfg.penStyle || 'auto'; // auto/time/emotion/sacrifice/youth/physique/off
+    cfg.penStyle = cfg.penStyle || 'auto'; // auto/time/emotion/sacrifice/youth/physique/dragon/off
 
     function report(stage, pct, extra) {
       if (progress) progress(Object.assign({ stage: stage, pct: Math.round(pct * 100) }, extra || {}));
@@ -875,7 +914,7 @@
     report('outline', 0.05, { msg: '拟定分卷大纲…' });
     const outline = buildOutline(cfg, world, chars);
     const total = outline.totalChapters;
-    const wordsPerScene = Math.max(50, Math.round(cfg.targetWords / total / cfg.scenesPerChapter / 1.15));
+    const wordsPerScene = Math.max(50, Math.round(cfg.targetWords / total / cfg.scenesPerChapter / 1.02));
 
     const seen = {};
     const chapters = [];
