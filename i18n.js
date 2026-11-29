@@ -366,18 +366,25 @@ const I18N={
   }
 };
 
-let currentLang=localStorage.getItem('sw-lang')||'zh';
+let currentLang=(window.SWLang&&SWLang.get())||localStorage.getItem('sw-lang')||'zh';
 function t(key){return (I18N[currentLang]&&I18N[currentLang][key])||I18N.zh[key]||key;}
 function setLang(l){
   if(!I18N[l])return;
+  // 统一走全站语言核心：写入 localStorage、跨标签/跨页同步、刷新后仍保持
+  if(window.SWLang){SWLang.set(l);return;}
+  applyLang(l);
+}
+function applyLang(l){
   currentLang=l;
-  localStorage.setItem('sw-lang',l);
-  document.body.className='lang-'+l;
+  document.body.classList.remove('lang-zh','lang-en','lang-ja');
+  document.body.classList.add('lang-'+l);
   applyI18N();
   if(typeof renderList==='function')renderList();
   if(typeof renderGenUI==='function')renderGenUI();
   document.querySelectorAll('#langSwitch button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
 }
+// 任何页面（含新标签）切换语言时，首页即时跟随
+if(window.SWLang)SWLang.onChange(applyLang);
 function applyI18N(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const k=el.getAttribute('data-i18n');

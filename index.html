@@ -370,24 +370,6 @@ select option{background:var(--paper);color:var(--ink)}
   border:1px solid var(--border-light);
 }
 
-.seal-stamp{
-  position:absolute;top:14px;right:14px;
-  width:38px;height:38px;
-  background:var(--vermilion);
-  color:var(--paper);
-  display:flex;align-items:center;justify-content:center;
-  font-size:10px;font-weight:700;letter-spacing:1px;
-  border-radius:3px;
-  transform:rotate(-6deg);
-  opacity:.85;
-  box-shadow:0 0 0 1px rgba(168,42,42,.3);
-  font-family:"Noto Serif SC",serif;
-}
-.seal-stamp::before{
-  content:"";position:absolute;inset:3px;
-  border:1px solid rgba(241,230,207,.6);
-}
-
 /* 日语/英语样式微调 */
 body.lang-en,.lang-en{font-family:"Georgia","Times New Roman",serif;letter-spacing:0}
 body.lang-ja{font-family:"Noto Serif JP","Noto Serif SC","Yu Mincho",serif;letter-spacing:1px}
@@ -427,11 +409,11 @@ body.lang-en .topbar h1{letter-spacing:1px}
 .pj-foot{font-size:11px;color:var(--ink-mute);margin-top:10px;text-align:right;letter-spacing:.5px}
 </style>
 </head>
-<body>
+<body data-sw-auto="off">
 
 <div class="topbar">
 <h1><span data-i18n="appName">剧本工作台</span><span class="seal" data-i18n="langShort">古风</span></h1>
-<div class="lang-switch" id="langSwitch">
+<div class="lang-switch" id="langSwitch" data-lang-switch title="一次选择，全站保持：首页 / 鸿篇工坊 / 编辑器">
   <button data-lang="zh">中</button>
   <button data-lang="en">EN</button>
   <button data-lang="ja">日</button>
@@ -454,9 +436,9 @@ body.lang-en .topbar h1{letter-spacing:1px}
 <details class="card pj" id="progressPanel">
 <summary>
   <span>🗂 古风·剧本工作台 · 营造进度</span>
-  <span class="pj-tag">五程已就 · 第六程待启</span>
+  <span class="pj-tag">六程已就 · 第七程待启</span>
 </summary>
-<div class="pj-bar"><i style="width:83%"></i></div>
+<div class="pj-bar"><i style="width:88%"></i></div>
 <div class="pj-step">
   <span class="pj-mark pj-ok">✓</span>
   <div class="pj-body">
@@ -493,17 +475,23 @@ body.lang-en .topbar h1{letter-spacing:1px}
   </div>
 </div>
 <div class="pj-step">
+  <span class="pj-mark pj-ok">✓</span>
+  <div class="pj-body">
+    <div class="pj-t">六 · 交付：全站语言与 PDF 成稿</div>
+    <div class="pj-d">右上角中／日／英一次选择，首页、鸿篇工坊、编辑器三处共用同一语言状态，刷新、重开、新标签、跨标签都保持；成稿可直接导出 PDF，下载到手机「文件」、电脑另存为、或分享到其它 APP，按成书版面排版并显示进度，文字可复制仍用 TXT / Markdown。鸿篇工坊可选导出全书正文或仅大纲。</div>
+  </div>
+</div>
+<div class="pj-step">
   <span class="pj-mark pj-todo">○</span>
   <div class="pj-body">
-    <div class="pj-t">六 · 下一程（待启）</div>
-    <div class="pj-d">古风专项素材（礼制、服化道、器物、节令）、分卷导出 EPUB / PDF、全书人名与伏笔一致性自检。</div>
+    <div class="pj-t">七 · 下一程（待启）</div>
+    <div class="pj-d">古风专项素材（礼制、服化道、器物、节令）、分卷导出 EPUB、全书人名与伏笔一致性自检。</div>
   </div>
 </div>
 <div class="pj-foot">最近更新：2026-11-30 · 每次提交后自动同步到线上</div>
 </details>
 
-<div class="card" style="position:relative">
-<div class="seal-stamp" data-i18n="sealChar">剧</div>
+<div class="card">
 <div class="card-title">
 <span data-i18n="myScripts">吾之作品</span>
 <span class="meta"><span data-i18n="total">共</span> <span id="scriptCount">0</span> <span data-i18n="piece">篇</span></span>
@@ -641,6 +629,9 @@ body.lang-en .topbar h1{letter-spacing:1px}
 <button class="btn ghost" style="flex:1" onclick="shareGen()" data-i18n="shareGen">🔗 传阅</button>
 </div>
 <div style="margin-top:8px">
+<button class="btn ghost full" data-sw="pdfBtn" onclick="openPdf('gen')">📕 PDF 成稿</button>
+</div>
+<div style="margin-top:8px">
 <button class="btn ghost full" onclick="showSavedExamples()" data-i18n="exBookBtn">📚 示例夹</button>
 </div>
 </div>
@@ -662,11 +653,12 @@ body.lang-en .topbar h1{letter-spacing:1px}
 </div>
 <div id="aMeta" style="font-size:12px;color:var(--ink-mute);margin-top:12px;letter-spacing:.5px"></div>
 <div id="aOutput" class="output" style="min-height:120px;display:none"></div>
-<div id="aBtns" style="display:none;gap:10px;margin-top:12px">
+<div id="aBtns" style="display:none;gap:10px;margin-top:12px;flex-wrap:wrap">
 <button class="btn" style="flex:1" onclick="copyArticle()" data-i18n="copyGen">📋 抄录</button>
 <button class="btn ghost" style="flex:1" onclick="improveWording()" data-i18n="improveWords">✨ 改善用词</button>
 <button class="btn ghost" style="flex:1" onclick="saveArticle()" data-i18n="saveExBtn">💾 存示例</button>
 <button class="btn ghost" style="flex:1" onclick="shareArticle()" data-i18n="shareGen">🔗 传阅</button>
+<button class="btn ghost" style="flex:1 1 100%" data-sw="pdfBtn" onclick="openPdf('article')">📕 PDF 成稿</button>
 </div>
 </div>
 </div>
@@ -758,6 +750,9 @@ body.lang-en .topbar h1{letter-spacing:1px}
 <button class="btn ghost" style="flex:1" onclick="edDownload()" data-i18n="edDownload">💾 下载 .txt</button>
 <button class="btn ghost" style="flex:1" onclick="edCopyMd()" data-i18n="edCopyMd">📄 复制 Markdown</button>
 </div>
+<div style="margin-top:8px">
+<button class="btn ghost full" data-sw="pdfBtn" onclick="openPdf('ed')">📕 PDF 成稿</button>
+</div>
 </div>
 
 </div>
@@ -777,10 +772,12 @@ body.lang-en .topbar h1{letter-spacing:1px}
 </button>
 </div>
 
-<script src="./examples.js?v=5"></script>
-<script src="./styles.js?v=5"></script>
-<script src="./i18n.js?v=5"></script>
-<script src="./gen.js?v=5"></script>
-<script src="./app.js?v=5"></script>
+<script src="./examples.js?v=6"></script>
+<script src="./styles.js?v=6"></script>
+<script src="./sw-lang.js?v=6"></script>
+<script src="./sw-export.js?v=6"></script>
+<script src="./i18n.js?v=6"></script>
+<script src="./gen.js?v=6"></script>
+<script src="./app.js?v=6"></script>
 </body>
 </html>

@@ -103,11 +103,17 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
 .toast.show{opacity:1}
 .empty{text-align:center;padding:36px 12px;color:var(--ink-mute);font-size:13px;border:1px dashed var(--border-light);letter-spacing:2px}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.container{padding:12px}}
+.lang-switch{display:flex;gap:4px;flex-shrink:0}
+.lang-switch button{font:12px/1 inherit;border:1px solid var(--border);background:rgba(255,255,255,.45);color:var(--ink);padding:6px 9px;border-radius:3px;cursor:pointer;letter-spacing:1px}
+.lang-switch button.active{background:var(--vermilion);border-color:var(--vermilion);color:#fff}
+.lang-note{font-size:11px;color:var(--ink-mute);white-space:nowrap}
 </style>
 </head>
-<body>
+<body data-sw-scope>
 <div class="topbar">
   <h1><span>鸿篇工坊</span><span class="seal">长篇</span></h1>
+  <div class="lang-switch" data-lang-switch title="一次选择，全站保持"></div>
+  <span class="lang-note" data-lang-name>中文</span>
   <a class="back" href="./index.html">← 工作台</a>
 </div>
 <div class="container">
@@ -207,30 +213,43 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
       <button data-view="export" onclick="switchView('export')">📤 交稿导出</button>
     </div>
 
-    <div class="view active" id="view-outline"><div id="outlineBox"></div></div>
-    <div class="view" id="view-chapters"><div id="chaptersBox"></div></div>
+    <div class="view active" id="view-outline" data-sw-skip><div id="outlineBox"></div></div>
+    <div class="view" id="view-chapters" data-sw-skip><div id="chaptersBox"></div></div>
     <div class="view" id="view-export">
-      <div class="hint" style="margin-bottom:12px">择一格式导出。TXT 为完整成书（含目录与正文）；正文 MD / 大纲 MD 分门别类；JSON 为工程存档，可再导入续改。</div>
+      <div class="hint" data-sw="exportHint" style="margin-bottom:12px">择一格式导出。TXT 为完整成书（含目录与正文）；正文 MD / 大纲 MD 分门别类；JSON 为工程存档，可再导入续改。</div>
       <div class="grid" style="gap:10px">
         <button class="btn full" onclick="dl('txt')">💾 下载 TXT 成书</button>
         <button class="btn ghost full" onclick="dl('md')">💾 下载正文 Markdown</button>
         <button class="btn ghost full" onclick="dl('outline')">💾 下载大纲与规划 MD</button>
         <button class="btn ghost full" onclick="dl('json')">💾 下载工程存档 JSON</button>
       </div>
+      <div style="margin-top:16px;padding:14px;border:1px solid var(--border-light);background:rgba(255,255,255,.5);border-radius:4px">
+        <div class="card-title" style="font-size:14px">📕 PDF · 下载 / 另存为 / 分享</div>
+        <div class="hint" data-sw="pdfHint" style="margin:8px 0 10px">PDF 为排版好的图文页，可直接下载到手机「文件」、电脑另存为，或分享到其它 APP；文字如需复制请用 TXT / Markdown。生成较大作品时会显示进度。</div>
+        <label data-sw="pdfScope">导出范围</label>
+        <select id="pdfScope">
+          <option value="book">全书正文</option>
+          <option value="outline">仅大纲与规划</option>
+        </select>
+        <div style="height:10px"></div>
+        <button class="btn full" data-sw="pdfBtn" onclick="pdfBook()">📕 PDF 成稿</button>
+      </div>
       <label>导入工程存档</label>
       <input type="file" id="jsonIn" accept=".json" onchange="importJson(event)" style="font-size:12px">
       <div style="margin-top:14px">
         <button class="btn ghost full" onclick="copyBook()">📋 复制全书到剪贴板</button>
       </div>
-      <div class="hint" style="margin-top:10px">提示：几十万字的正文较大，复制/下载可能稍慢，请耐心等待。</div>
+      <div class="hint" data-sw="exportTip" style="margin-top:10px">提示：几十万字的正文较大，复制/下载可能稍慢，请耐心等待。</div>
     </div>
   </div>
 </div>
 
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" data-sw-skip></div>
 
-<script src="./novel.js"></script>
+<script src="./sw-lang.js?v=6"></script>
+<script src="./sw-export.js?v=6"></script>
+<script src="./novel.js?v=6"></script>
 <script>
 var BOOK=null;
 var PICKED=[];      // 精妙笔法：点选的作品名
@@ -489,6 +508,22 @@ function dl(kind){
   var a=document.createElement('a');a.href=url;a.download=name+'.'+ext;document.body.appendChild(a);a.click();
   document.body.removeChild(a);URL.revokeObjectURL(url);
   toast('✓ 已下载');
+}
+/* PDF：下载到手机文件 / 电脑另存为 / 分享到其它 APP */
+function pdfBook(){
+  if(!BOOK){toast('请先成书');return;}
+  if(typeof SWExport==='undefined'||!SWExport.choose){toast('PDF 模块未载入');return;}
+  var scope=$('pdfScope')?$('pdfScope').value:'book';
+  var outline=scope==='outline';
+  var text=outline?Novel.toOutlineMd(BOOK):Novel.toTxt(BOOK);
+  SWExport.choose({
+    title:BOOK.meta.title,
+    text:text,
+    author:BOOK.meta.author||'',
+    subtitle:(outline?'大纲与规划':'全书正文')+(BOOK.meta.genre?' · '+BOOK.meta.genre:''),
+    words:outline?text.replace(/\s/g,'').length:(BOOK.meta.words||text.replace(/\s/g,'').length),
+    hint:window.SWLang?SWLang.t('pdfHint'):null
+  });
 }
 function importJson(e){
   var f=e.target.files[0];if(!f)return;

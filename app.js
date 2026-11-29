@@ -138,9 +138,37 @@ function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t
 function initI18n(){
 document.querySelectorAll('#langSwitch button').forEach(btn=>{
   btn.classList.toggle('active',btn.dataset.lang===currentLang);
-  btn.onclick=()=>setLang(btn.dataset.lang);
+  // 有全站语言核心时由它统一绑定，避免重复触发
+  if(!window.SWLang) btn.onclick=()=>setLang(btn.dataset.lang);
 });
 applyI18N();
+}
+
+// ===== 成稿 PDF：下载到手机文件 / 电脑另存为 / 分享到其它 APP =====
+function openPdf(src){
+  if(typeof SWExport==='undefined'||!SWExport.choose){toast('PDF 模块未载入');return;}
+  var title='',text='',sub='';
+  if(src==='gen'){
+    text=document.getElementById('gOutput').textContent;
+    title=(document.getElementById('gGenre')&&document.getElementById('gGenre').value)||'短剧片段';
+    sub='短剧片段 · 成稿';
+  }else if(src==='article'){
+    text=document.getElementById('aOutput').textContent;
+    title=(document.getElementById('gGenre')&&document.getElementById('gGenre').value)||'成文工坊';
+    sub='成文工坊 · 成稿';
+  }else{
+    text=document.getElementById('edTextarea').value;
+    title='文稿';
+    sub='文稿检查 · 成稿';
+  }
+  if(!text||!text.trim()){toast('请先生成或输入内容');return;}
+  SWExport.choose({
+    title:String(title).trim()||'未命名作品',
+    text:text,
+    subtitle:sub,
+    words:text.replace(/\s/g,'').length,
+    hint:(window.SWLang?SWLang.t('pdfHint'):null)
+  });
 }
 
 function switchTab(name){

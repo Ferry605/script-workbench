@@ -19,6 +19,10 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .toolbar input[type="file"] { display: none; }
 .toolbar .status { font-size: 11px; color: #888; margin-left: auto; display: flex; align-items: center; gap: 6px; }
 .toolbar .format-badge { background: #e94560; color: #fff; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+.header .lang-switch { display: flex; gap: 4px; margin-left: auto; flex-shrink: 0; }
+.header .lang-switch button { background: #0f3460; color: #e0e0e0; border: 1px solid #0f3460; border-radius: 6px; padding: 5px 9px; font-size: 11px; cursor: pointer; letter-spacing: 1px; }
+.header .lang-switch button.active { background: #e94560; border-color: #e94560; color: #fff; }
+.header .lang-note { font-size: 11px; color: #888; white-space: nowrap; }
 .drop-zone { flex: 1; display: flex; flex-direction: column; overflow: hidden; padding: 8px; gap: 8px; }
 .editor-wrap { flex: 1; display: flex; border-radius: 8px; overflow: hidden; border: 2px solid #0f3460; transition: border-color 0.2s; }
 .editor-wrap.drag-over { border-color: #e94560; background: rgba(233,69,96,0.05); }
@@ -58,11 +62,13 @@ textarea { flex: 1; background: #0d1b2a; color: #e0e0e0; border: none; padding: 
 .modal-actions-left button { background: #333; color: #e0e0e0; border: 1px solid #555; border-radius: 6px; padding: 8px 20px; font-size: 13px; cursor: pointer; }
 </style>
 </head>
-<body>
+<body data-sw-scope>
 
 <div class="header">
   <h1>📝 文章 &amp; 剧本编辑器</h1>
   <span>— 支持拖放、粘贴、格式检查、批量修改、导出</span>
+  <div class="lang-switch" data-lang-switch title="一次选择，全站保持"></div>
+  <span class="lang-note" data-lang-name>中文</span>
 </div>
 
 <div class="toolbar">
@@ -77,9 +83,10 @@ textarea { flex: 1; background: #0d1b2a; color: #e0e0e0; border: none; padding: 
   <button onclick="copyText()">📤 复制全文</button>
   <button onclick="downloadTxt()">💾 下载.txt</button>
   <button onclick="downloadMd()">📄 下载.md</button>
+  <button data-sw="pdfBtn" onclick="openEditorPdf()">📕 PDF 成稿</button>
   <div class="status">
     <span id="formatBadge" class="format-badge">TXT</span>
-    <span id="statusText">就绪</span>
+    <span id="statusText" data-sw-skip>就绪</span>
   </div>
 </div>
 
@@ -96,8 +103,8 @@ textarea { flex: 1; background: #0d1b2a; color: #e0e0e0; border: none; padding: 
 
 <div class="drop-zone">
   <div class="editor-wrap" id="editorWrap" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
-    <div class="line-numbers" id="lineNumbers">1</div>
-    <textarea id="editor" placeholder="👇 把文件拖到这里 / 按 Ctrl+V 粘贴 / 点「打开文件」
+    <div class="line-numbers" id="lineNumbers" data-sw-skip>1</div>
+    <textarea id="editor" data-sw-skip placeholder="👇 把文件拖到这里 / 按 Ctrl+V 粘贴 / 点「打开文件」
 
 支持格式：.txt .srt .md .json .vtt .ass .xml .csv
 
@@ -117,7 +124,7 @@ textarea { flex: 1; background: #0d1b2a; color: #e0e0e0; border: none; padding: 
 <div class="modal-overlay" id="checkModal">
   <div class="modal">
     <h2>🔍 格式检查结果</h2>
-    <div id="checkResults"></div>
+    <div id="checkResults" data-sw-skip></div>
     <div class="modal-actions">
       <button class="primary" onclick="applyAllFixes()">🚀 应用全部修复</button>
       <button onclick="closeModal('checkModal')">关闭</button>
@@ -169,8 +176,10 @@ textarea { flex: 1; background: #0d1b2a; color: #e0e0e0; border: none; padding: 
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" data-sw-skip></div>
 
+<script src="./sw-lang.js?v=6"></script>
+<script src="./sw-export.js?v=6"></script>
 <script>
 var editor, lineNumbers, currentFileName = '', detectedFormat = 'txt', findIndex = -1, findMatches = [];
 
@@ -589,6 +598,20 @@ function downloadMd() {
   a.click();
   URL.revokeObjectURL(url);
   toast('已下载 .md');
+}
+
+/* PDF：下载到手机文件 / 电脑另存为 / 分享到其它 APP */
+function openEditorPdf() {
+  if (!editor.value) { toast('没有内容'); return; }
+  if (typeof SWExport === 'undefined' || !SWExport.choose) { toast('PDF 模块未载入'); return; }
+  var name = currentFileName ? currentFileName.replace(/\.[^.]+$/, '') : '文稿';
+  SWExport.choose({
+    title: name,
+    text: editor.value,
+    subtitle: '文章 & 剧本编辑器 · 成稿',
+    words: editor.value.replace(/\s/g, '').length,
+    hint: (window.SWLang ? SWLang.t('pdfHint') : null)
+  });
 }
 
 // 弹窗
