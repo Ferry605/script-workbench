@@ -250,6 +250,120 @@
   ];
 
   /* ============================================================
+   * 原著技法库 CRAFT：基于全网公开资料对多部高分作品"整本书"的
+   * 结构级解读——叙事手法、人物塑造、世界观搭建、主题结构。
+   * 全部原创句子，只提炼技法与组织方式，不照搬任何原文片段。
+   * 分类：冰山留白 / 意象复调 / 去光环化 / 地理即哲学 /
+   *       榜单式境界 / 历史原型化用 / 三重蜕变 / 认知颠覆钩子
+   * ============================================================ */
+  const CRAFT = {
+    iceberg: [
+      c => c.hero + '每天清早都把院子扫一遍，扫法和旁人不同——从墙角起手，一圈圈往中间收。没人知道，那是某位故人教的第一式。',
+      c => '桌上那只缺了口的碗，' + c.hero + '从不肯换。旁人只当他念旧，只有他清楚，碗底那道裂纹原本是道符。',
+      c => '谁也没在意他敲门总敲三下。直到很久以后，' + c.hero + '才明白那是个暗号，而回信的人早已不在。',
+      c => '他走路时习惯先落左脚，脚步轻得几乎没有声音——那是很多年前，在暗处躲出来的本事。'
+    ],
+    motif: [
+      c => '他心里的烦躁，像一池被风搅动的水，涟漪一圈圈扩开，久久不肯平。',
+      c => '那点领悟来得突然，像剑尖轻轻一挑，挡在眼前的乱麻忽然就断了。',
+      c => '老棺材沉进土里，' + c.hero + '想，所谓故去，不过是出鞘之后的剑，再没有回鞘的一天。',
+      c => '松涛一阵阵压过来，听在耳朵里，竟像有千万柄剑在同时出鞘。'
+    ],
+    unglamour: [
+      c => '那一战他输了，输得很难看，爬起来时嘴角还带着血，却没人笑得出来。',
+      c => '他没有天赋异禀，只是把别人喝茶的功夫都拿来劈柴，一劈就是三年。',
+      c => '他抄了三年书，一字一字地抄，抄到后来，手腕酸得握不住笔，心却定了。',
+      c => '旁人看他笨，一件小事要做十遍。' + c.hero + '不辩，只是第十遍做完，才肯去做第十一遍。'
+    ],
+    geo: [
+      c => '那地方山高水险，人人都硬气，连说话都带着股不肯低头的劲——地势养出的性子，改不了。',
+      c => '苦寒之地长不出柔软的心。' + c.hero + '见过那里的人，才知道什么叫把命咬在牙缝里过。',
+      c => '守在关墙下的人，把牺牲当作荣耀；而江南水乡的孩子，连剑都握得温吞。',
+      c => '一方水土养一方人，也养一方的道——山川怎么长，人心就怎么长。'
+    ],
+    rank: [
+      c => '他们把高手排成一张榜，谁在第几位，人人心里有数；可' + c.hero + '知道，位次越高，越不是本事的事。',
+      c => '境界分作几重，越往上越玄，据说到最后，比的已不是力气，是心性能不能压得住。',
+      c => '那三重境界，一重炼身，一重炼神，一重炼心——越往后，越难用拳头讲道理。',
+      c => '榜单上写着名字，名字后面藏着一段段说不出的旧事。'
+    ],
+    archetype: [
+      c => '那位谋士的性子，让人想起旧书里某个不得志的才子，连走路的样子都有几分像。',
+      c => '他醉里让权宦替自己脱靴的做派，分明是学了几分前朝狂客的风流。',
+      c => '这一家人，几乎照着旧史里的名臣长的，连结局都像被谁抄过一遍。',
+      c => '他顶着古人的名字活在当下，可谁也说不清，他究竟像那个人，还是只想成为那个人。'
+    ],
+    arc: [
+      c => '他藏了很久的笨拙，直到那一天，才当着所有人的面，把它一层层撕开。',
+      c => '从只会躲，到敢站出来，再到能护住一整座城，' + c.hero + '走了别人不愿走的路。',
+      c => '第一次游历，他知道了江湖有多大；第二次游历，他知道了自己有多小。',
+      c => '修身、齐家、护一方——这三个词，他用半辈子才挨个走完。'
+    ],
+    hook: [
+      c => '卷末没有打斗，只有一句话：原来从头到尾，他们都认错了一个字。',
+      c => '真相揭开时，' + c.hero + '才发现该重看的不是结局，而是开头那一段最不起眼的闲笔。',
+      c => '那一夜之后，所有发生过的事都换了意思，仿佛此前读到的全是另一种写法。',
+      c => '合上卷宗，只剩一个疑问：若当初走的是另一条路，如今会是谁站在原地。'
+    ]
+  };
+
+  /* ============================================================
+   * 原著设定库 LORE：从公开百科/剧情梗概/设定集中提炼的"设定骨架"
+   * （境界名、势力格局、地理—哲学映射），按题材注入世界观素材池。
+   * 仅作设定元素参考，正文一律原创重写。
+   * ============================================================ */
+  const LORE = {
+    '玄幻': {
+      places: ['骊珠洞天', '剑气长城', '灰雾空间', '九大洲', '源堡', '北俱芦洲', '浩然书院', '云雾山川'],
+      factions: ['塔罗会', '文圣一脉', '隐秘结社', '值夜者小队', '剑修圣地', '道祖白玉京'],
+      power: ['序列', '十四境', '金刚境', '指玄境', '天象境', '陆地神仙', '本命飞剑', '练气士'],
+      objects: ['一枚源堡金币', '一本封印笔记', '一柄本命飞剑', '一张塔罗牌', '一只旧瓷碗']
+    },
+    '武侠': {
+      places: ['北凉王府', '武帝城', '春秋九国', '边境雄关', '江南水乡', '江湖客栈'],
+      factions: ['北凉铁骑', '离阳皇室', '江湖剑客', '隐世世家'],
+      power: ['九品制', '金刚境', '指玄境', '天象境', '陆地神仙', '剑道', '内功'],
+      objects: ['一柄旧剑', '一只黑匣', '一封家书', '一枚王印']
+    },
+    '悬疑': {
+      places: ['灰雾之上', '贝克兰德旧城', '雾都钟楼', '封印地窖', '废弃教堂'],
+      factions: ['隐秘结社', '调查局', '塔罗会', '教会'],
+      power: ['序列', '封印物', '仪式', '占卜', '非凡特性'],
+      objects: ['一本批注笔记', '一枚刻纹银币', '一张塔罗牌', '一盏不灭的灯']
+    },
+    '历史': {
+      places: ['朝堂', '边关', '州县', '书院', '驿道'],
+      factions: ['皇室', '士林', '边军', '世家', '改革派'],
+      power: ['权谋', '制度', '策论', '军略', '理财'],
+      objects: ['一枚官印', '一卷策论', '一本起居注', '一封未发的奏折']
+    },
+    '都市': {
+      places: ['霓虹街区', '写字楼', '老城区', '地下空间', '城市天台'],
+      factions: ['隐世家族', '异能组织', '同业公会', '城市守望者'],
+      power: ['异能', '传承', '术法', '人脉'],
+      objects: ['一枚铭牌', '一份旧档案', '一件随身旧物', '一本工作笔记']
+    },
+    '科幻': {
+      places: ['空间站', '深空航道', '穹顶城市', '休眠舱区', '旧土'],
+      factions: ['星际文明', '守门组织', '远征舰队', '研究机构'],
+      power: ['科技', '星门', '改造', '灵能'],
+      objects: ['一枚星图残片', '一台登录终端', '一块旧徽章', '一份航行日志']
+    },
+    '言情': {
+      places: ['深宫', '王府', '旧书店', '花店', '海边小城'],
+      factions: ['皇室', '后宫', '士族', '家族'],
+      power: ['恩宠', '规矩', '心计', '人情'],
+      objects: ['一枚旧香囊', '一封没送出的信', '一把旧伞', '一本泛黄的册子']
+    },
+    '默认': {
+      places: ['老街', '边城', '山门', '渡口', '旧宅'],
+      factions: ['世家', '行会', '守旧势力', '外来者'],
+      power: ['传承', '手艺', '心性', '规矩'],
+      objects: ['一枚旧信物', '一卷旧册', '一盏灯', '一把旧器']
+    }
+  };
+
+  /* ============================================================
    * 笔法素材池：吸收高分网文的描写手法，全部为原创句子。
    * 只借鉴技法（白描/通感/留白/意象复调/压抑—爆发等），不照搬原文。
    * ============================================================ */
@@ -1631,6 +1745,14 @@
     });
     return out;
   }
+  // 原著技法库：把 CRAFT 各分类的结构级手法句汇总成笔法池
+  function craftLinesFor() {
+    const out = [];
+    Object.keys(CRAFT).forEach(function (k) {
+      CRAFT[k].forEach(function (f) { out.push(f); });
+    });
+    return out;
+  }
 
   /* ---- 笔法选择映射：auto 按题材自动匹配，也可手动指定 ---- */
   const PEN_STYLE = {
@@ -1891,11 +2013,19 @@
       if (s.power) s.power.forEach(function (x) { power.push(x); });
       if (s.objects) s.objects.forEach(function (x) { objects.push(x); });
     });
+    // 原著设定库 LORE：把全网搜到的原著设定骨架（境界名/势力格局/地理-哲学映射）并入
+    if (cfg.loreStyle !== 'off') {
+      const lore = LORE[cfg.genre] || LORE['默认'];
+      if (lore.places) lore.places.forEach(function (x) { places.push(x); });
+      if (lore.factions) lore.factions.forEach(function (x) { factions.push(x); });
+      if (lore.power) lore.power.forEach(function (x) { power.push(x); });
+      if (lore.objects) lore.objects.forEach(function (x) { objects.push(x); });
+    }
     return {
       genre: cfg.genre,
       places: pickN(places, Math.min(5, places.length), rnd),
       factions: pickN(factions, Math.min(4, factions.length), rnd),
-      power: power, conflicts: conflicts,
+      power: pickN(power, Math.min(6, power.length), rnd), conflicts: conflicts,
       objects: pickN(objects, Math.min(4, objects.length), rnd),
       tone: cfg.tone || '写实', theme: cfg.theme || '关于选择与担当',
       masters: masters.map(function (m) { return m.name; })
@@ -2069,6 +2199,11 @@
       SENTENCES.penMaster = masterLinesFor(cfg._masters);
       activePens.push('penMaster');
     }
+    // 原著技法吸收：把全网提炼的整本书结构级手法（冰山留白/意象复调/去光环化等）注入正文
+    if (ps !== 'off' && cfg.craftStyle !== 'off') {
+      SENTENCES.penCraft = craftLinesFor();
+      activePens.push('penCraft');
+    }
     // 把某个角色的细节展开成 portrait 句所需的字段
     function focusFields(who) {
       return {
@@ -2145,10 +2280,11 @@
       order.splice(3, 0, pens[0]);
       if (pens[1]) order.splice(9, 0, pens[1]);
       if (pens[2]) order.splice(11, 0, pens[2]);
+      if (pens[3]) order.splice(5, 0, pens[3]); // 原著技法池：靠前插入，确保稳定出现
     }
     let i = 0, guard = 0;
     let cinematics = 0, souls = 0, glimmers = 0;
-    const isPen = function (k) { return k === 'penTime' || k === 'penEmotion' || k === 'penSacrifice' || k === 'penYouth' || k === 'penPhysique' || k === 'penDragon' || k === 'penMaster'; };
+    const isPen = function (k) { return k === 'penTime' || k === 'penEmotion' || k === 'penSacrifice' || k === 'penYouth' || k === 'penPhysique' || k === 'penDragon' || k === 'penMaster' || k === 'penCraft'; };
     while (countChars(paras.join('')) < target && guard < 500) {
       let kind = order[i % order.length];
       if (kind === 'turn') kind = rnd() < 0.5 ? 'transition' : 'dialogue';
@@ -2156,7 +2292,8 @@
       if (kind === 'cinematic' && cinematics >= 2) kind = 'detail';
       if (kind === 'soul' && souls >= 2) kind = 'inner';
       if (kind === 'glimmer' && (glimmers >= 1 || rnd() < 0.3)) kind = 'detail';
-      if (isPen(kind) && (penCount[kind] || 0) >= 2) kind = 'detail';
+      const penCap = kind === 'penCraft' ? 3 : 2;
+      if (isPen(kind) && (penCount[kind] || 0) >= penCap) kind = 'detail';
       let s = sentence(kind);
       if (kind === 'cinematic') cinematics++;
       if (kind === 'soul') souls++;
@@ -2275,6 +2412,8 @@
     cfg.vignette = cfg.vignette || 'on';   // on 常规 / few 少量 / off 关闭
     cfg.penStyle = cfg.penStyle || 'auto'; // auto/time/emotion/sacrifice/youth/physique/dragon/off
     cfg.masterStyle = cfg.masterStyle || 'on'; // on 标准吸收 / deep 深度吸收 / off 关闭
+    cfg.loreStyle = cfg.loreStyle || 'on';   // on 吸收原著设定骨架 / off 关闭
+    cfg.craftStyle = cfg.craftStyle || 'on'; // on 吸收原著结构级技法 / off 关闭
     cfg._masters = pickMasters(cfg);      // 六维吸收：按题材挑选作品
 
     function report(stage, pct, extra) {
@@ -2324,7 +2463,8 @@
         author: cfg.author || '', created: Date.now(),
         words: countChars(fullText), chapters: total, volumes: cfg.volumes,
         targetWords: cfg.targetWords, penStyle: cfg.penStyle,
-        masterStyle: cfg.masterStyle, masters: world.masters || []
+        masterStyle: cfg.masterStyle, masters: world.masters || [],
+        loreStyle: cfg.loreStyle, craftStyle: cfg.craftStyle
       },
       world: world, characters: chars, outline: outline,
       chapters: chapters, fullText: fullText, version: 2
@@ -2396,6 +2536,12 @@
   return {
     generate: generate, polish: polish, assemble: assemble,
     toTxt: toTxt, toMarkdown: toMarkdown, toOutlineMd: toOutlineMd,
-    countChars: countChars, GENRES: GENRES, masterCatalog: masterCatalog
+    countChars: countChars, GENRES: GENRES, masterCatalog: masterCatalog,
+    craftCatalog: function () {
+      return Object.keys(CRAFT).map(function (k) {
+        return { key: k, count: CRAFT[k].length };
+      });
+    },
+    loreCatalog: function () { return LORE; }
   };
 });
