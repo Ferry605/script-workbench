@@ -91,12 +91,23 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
     <div><label>每卷章数</label><input id="fChap" type="number" value="12" min="2" max="60"></div>
     <div><label>每章场景数</label><input id="fScene" type="number" value="4" min="2" max="8"></div>
   </div>
+  <label>情节密度</label>
+  <select id="fDensity">
+    <option value="rich">丰富（主线 + 支线 + 小人物，多线交织）</option>
+    <option value="mid">适中（保持主线推进）</option>
+  </select>
+  <label>小人物高光</label>
+  <select id="fVignette">
+    <option value="on">标准（全书约 9 场动人情节）</option>
+    <option value="few">少量（约 5 场）</option>
+    <option value="off">关闭</option>
+  </select>
   <label>润色档位</label>
   <select id="fPolish">
     <option value="normal">精修（用词升级 + 标点规范）</option>
     <option value="light">轻修（保留原味）</option>
   </select>
-  <div class="hint" style="margin-top:10px">设定后点「起笔成书」。字数越多耗时越久，20 万字约数秒。生成全程在本机完成，不联网、不调用任何 AI 接口。</div>
+  <div class="hint" style="margin-top:10px">设定后点「起笔成书」。字数越多耗时越久，20 万字约数秒。开启「丰富 + 小人物高光」会让故事从简到繁、情节多线交织，并穿插让人记得住的配角情节。生成全程在本机完成，不联网、不调用任何 AI 接口。</div>
   <div class="row" style="margin-top:14px">
     <button class="btn" id="genBtn" onclick="startGen()">🖋 起笔成书</button>
     <button class="btn ghost" onclick="clearAll()">🗑 重置</button>
@@ -157,6 +168,8 @@ function cfg(){
     volumes:parseInt($('fVols').value,10)||5,
     chaptersPerVolume:parseInt($('fChap').value,10)||12,
     scenesPerChapter:parseInt($('fScene').value,10)||4,
+    density:$('fDensity')?$('fDensity').value:'rich',
+    vignette:$('fVignette')?$('fVignette').value:'on',
     polish:$('fPolish').value
   };
 }

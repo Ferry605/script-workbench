@@ -69,6 +69,165 @@
   const CARRY = ['一块磨得发亮的旧怀表', '一串钥匙，其中一把已经锈住', '一支笔帽咬扁了的旧笔', '一张边角卷起的照片', '半块没吃完的干粮', '一只修补过的皮夹', '一方叠得整齐的手帕', '一本写满批注的旧册子'];
   const MARK = ['左手虎口有一道旧疤', '食指第一节因常年握笔微微变形', '左眉尾断了一小截', '走路时右腿比左腿慢半拍', '耳后有一颗黑痣', '指甲修得极短，掌心有薄茧', '后颈有一片被晒褪的肤色', '一笑起来眼角那道疤就跟着动'];
 
+  /* ---- 人物灵魂：矛盾内核 / 不肯承认的念头 / 行为签名 / 口头禅 ---- */
+  // 矛盾内核：嘴上相信 A，行为却一直做 B——去掉名字也能被认出的关键
+  const BELIEFS = [
+    '嘴上总说"人得讲规矩"，办事却向来先看人情',
+    '嘴上相信"努力就有回报"，却偷偷把运气当成唯一的解释',
+    '嘴上说"钱买不来真心"，却把每一段关系都算成了账',
+    '嘴上标榜"我不记仇"，谁欠过他一笔都记得清清楚楚',
+    '嘴上说"我信你"，转身就把证据锁进了抽屉',
+    '嘴上念叨"家人最要紧"，关键时刻却总把外人放在前面',
+    '嘴上说"无所谓"，却把那件旧物带了十几年',
+    '嘴上劝人"别较真"，自己却为一句话较了半辈子的劲'
+  ];
+  const UNSPOKEN = [
+    '他不肯承认，自己其实是怕赢之后没人再站在身边',
+    '她一直没说，那天她其实动过一走了之的念头',
+    '他嘴上笑，夜里却把白天的决定翻来覆去改了无数遍',
+    '她把那句"对不起"压了三年，直到再也没机会说',
+    '他从不提，自己最想要的从来不是那件东西，而是有人问一句累不累',
+    '她假装忘了那年的约定，却每年那一天都多买一份饭',
+    '他不肯认输，可最怕的不是输，是有人看出他怕输'
+  ];
+  // 行为签名：每人固定三招——紧张 / 撒谎 / 对人好，不临时新增
+  const SIGN_NERVOUS = ['把袖口捻来捻去', '低头数自己的手指', '先把桌上的东西摆正', '去摸那件旧物件', '话反而变多，一句接一句', '把水杯挪到同一个位置'];
+  const SIGN_LIE = ['眼睛盯着桌角不动', '说谎前必先笑一声', '把话压得很短', '反复擦同一只杯子', '手插进口袋里', '抢在别人发问前点头'];
+  const SIGN_KIND = ['默默多买一份吃的', '替人把账先付了', '把话说得很轻', '嘴上故意凶两句', '把自己那份让出去', '留一盏灯给晚归的人'];
+  const PETPHRASE = ['说到底', '你听我说', '这事儿吧', '要我说', '不瞒你说', '算了', '你懂我意思'];
+  const LITTLE_DREAM = ['攒够钱去一趟南方', '把父亲的旧表修好', '看一次真正的大海', '回一趟回不去的村子', '开一家不用看人脸色的小店', '供妹妹把书读下去', '拍一张齐全的全家福'];
+
+  /* ---- 小人物高光剧本：从简到繁的情感高潮 ----
+   * 结构模仿经典写法：意外发现 → 具体伤情 → 断续台词 → 求助 →
+   * 主角的疯狂承诺 → 无力感 → 冷静的反差 → 初遇回忆 → 一句压住全场的金句。
+   * 每段多变体，靠"具体细节 + 反差 + 留白"让小人物被记住。 */
+  const LITTLE_FOLKS = {
+    '都市': [
+      { role: '网吧服务员', appearance: '头发染得有些发黄，指甲缝里总有洗不掉的黑', habit: '紧张时把工牌翻来翻去', pet: '您放心', mark: '右手虎口有一道烫疤' },
+      { role: '外卖骑手', appearance: '皮肤晒成深褐，袖口磨得发亮', habit: '一说话就摘头盔夹在腋下', pet: '马上就到', mark: '膝盖上有一道旧擦伤' },
+      { role: '便利店店员', appearance: '个子小，制服总是大一号', habit: '找零时把硬币排成一列', pet: '要不要袋子', mark: '左手小指少了一截指甲' },
+      { role: '保洁阿姨', appearance: '围裙上别着一块旧抹布，手上套着褪色的胶皮手套', habit: '拖地时把水桶提到同一面墙边', pet: '我收拾干净', mark: '手腕内侧有一道烫伤' },
+      { role: '报刊亭老人', appearance: '戴老花镜，报纸总码得整整齐齐', habit: '数报纸时嘴唇跟着动', pet: '今天的到了', mark: '拇指指腹有一层厚茧' }
+    ],
+    '悬疑': [
+      { role: '档案室临时工', appearance: '戴一副断了腿用胶布缠着的眼镜', habit: '翻纸前先把手在衣角上蹭两下', pet: '按规矩来', mark: '食指被纸划出过一道细口' },
+      { role: '值夜保安', appearance: '穿着旧制服，帽檐压得很低', habit: '巡逻时把钥匙串在指上转', pet: '我看见了', mark: '手背有一道冻疮疤' },
+      { role: '小旅馆前台', appearance: '脸上总带着没睡够的倦色', habit: '说话时把登记本推过来又拉回去', pet: '住店吗', mark: '耳垂上有个小小的银点' },
+      { role: '夜班出租车司机', appearance: '座椅套洗得发白，仪表台上放着半包烟', habit: '等红灯时把方向盘轻敲两下', pet: '去哪儿', mark: '左手腕有一道细长的疤' },
+      { role: '医院护工', appearance: '工作服皱巴巴的，袖口沾着药水味', habit: '推车前先把被角掖好', pet: '我来吧', mark: '鞋面有一道被轮椅碾过的印' }
+    ],
+    '玄幻': [
+      { role: '外门杂役', appearance: '粗布短褂，裤脚沾着洗不掉的泥', habit: '低头走路，脚步轻得几乎没声', pet: '我这就去', mark: '肩上有常年挑水压出的茧' },
+      { role: '药庐学徒', appearance: '袖口总有一股散不去的药味', habit: '说话前先搓搓手指', pet: '师兄慢些', mark: '指尖被药汁染成淡黄' },
+      { role: '守山门的老人', appearance: '背驼得厉害，眼神却很亮', habit: '把扫帚靠在门框同一侧', pet: '山门重地', mark: '眉骨上有一道旧伤' },
+      { role: '丹炉童子', appearance: '脸被炉火熏得微黑，袖口总卷着', habit: '看火时把眼睛眯成一条缝', pet: '火候到了', mark: '手背有一小块烫疤' },
+      { role: '藏书阁抄写生', appearance: '指尖永远是墨黑，肩背有些驼', habit: '抄完一行才把笔搁下', pet: '我抄完了', mark: '右眼中有一道淡淡的红丝' }
+    ],
+    '科幻': [
+      { role: '空间站清洁员', appearance: '制服洗得发白，袖标磨掉了半边', habit: '进门先把鞋底的灰蹭掉', pet: '收到', mark: '腕上有旧输液针的痕' },
+      { role: '地下城修理工', appearance: '工装的口袋里插满工具', habit: '听机器响时把头微微偏过去', pet: '能修', mark: '虎口有一道电弧灼痕' },
+      { role: '数据录入员', appearance: '眼睛干涩，总用手背去揉', habit: '敲完一行才敢喘气', pet: '已上传', mark: '右手腕有一圈压痕' },
+      { role: '氧气站巡检员', appearance: '穿着厚重的防护服，面罩总挂着雾气', habit: '进门前先跺两下靴子', pet: '压力正常', mark: '小臂有一道结霜灼痕' },
+      { role: '食堂配餐员', appearance: '戴着起了毛边的手套，动作很快', habit: '打饭前把勺子在锅里蘸一下', pet: '够吃吗', mark: '虎口有一道被蒸汽烫出的红' }
+    ],
+    '历史': [
+      { role: '驿卒', appearance: '小腿上绑着洗旧的布，鞋底磨穿', habit: '进门先摸腰间的文书', pet: '送到', mark: '脚踝有一道旧扭伤' },
+      { role: '府衙书吏', appearance: '一身青布长衫，袖口沾着墨', habit: '落笔前先把纸抚平', pet: '大人明鉴', mark: '中指第一节有厚茧' },
+      { role: '客栈小二', appearance: '肩上搭着一块发黄的汗巾', habit: '见人先欠身半寸', pet: '客官', mark: '手背有一道烫疤' },
+      { role: '打更人', appearance: '提着一盏昏黄的灯笼，脚步很稳', habit: '敲梆子前先侧耳听一听', pet: '天干物燥', mark: '掌心有一道竹梆磨出的痕' },
+      { role: '马厩伙计', appearance: '裤腿沾着草料，手上有股草腥味', habit: '喂马前先拍拍马脖子', pet: '它不咬人', mark: '小臂有一道被马蹄踢过的青' }
+    ],
+    '言情': [
+      { role: '旧书店店员', appearance: '刘海垂下来挡住半边脸', habit: '把书角一只只抚平', pet: '这本很旧了', mark: '指腹有一层薄茧' },
+      { role: '花店帮工', appearance: '围裙上沾着水渍和花粉', habit: '剪枝前先把剪刀在围裙上擦一下', pet: '送你吗', mark: '掌心有一道被刺扎过的痕' },
+      { role: '咖啡馆服务生', appearance: '围裙系得很紧，动作利落', habit: '收杯子时把勺子朝同一个方向摆', pet: '还是要原来的', mark: '手腕内侧有一颗小痣' },
+      { role: '图书馆管理员', appearance: '戴细框眼镜，说话时把声音压得很低', habit: '归架前先用手把书脊对齐', pet: '小声些', mark: '食指有一道被书页割过的口' },
+      { role: '花店老板娘', appearance: '围裙口袋里总插着一把小剪刀', habit: '包花时把缎带绕三圈', pet: '要包起来吗', mark: '指腹有一层被刺扎出的硬茧' }
+    ],
+    '武侠': [
+      { role: '镖局伙计', appearance: '胳膊粗壮，手指关节很大', habit: '搬东西前先搓一搓手', pet: '小的在', mark: '肩上有一道旧刀疤' },
+      { role: '客栈跑堂', appearance: '个子不高，步子却极快', habit: '报菜名时会先吸一口气', pet: '这就来', mark: '脚背有一道被门槛磕出的疤' },
+      { role: '药铺学徒', appearance: '脸生得白净，手上却全是药渍', habit: '称药时把戥子举到眼平', pet: '按方子', mark: '虎口有碾药磨出的茧' },
+      { role: '磨刀匠', appearance: '肩上扛着一条旧凳，袖子油亮', habit: '试刃前先往刀上吐口唾沫', pet: '保你快', mark: '拇指侧有一道旧刀口' },
+      { role: '马棚伙计', appearance: '头上沾着草屑，手上全是缰绳勒的痕', habit: '牵马前先拍一下马嘴', pet: '我来牵', mark: '肩头有一道被马蹬磕出的疤' }
+    ],
+    '默认': [
+      { role: '杂货铺伙计', appearance: '袖子卷到手肘，手臂晒得黝黑', habit: '找钱时把硬币在柜台上数两遍', pet: '还要别的吗', mark: '虎口有一道刀划的旧痕' },
+      { role: '摆渡人', appearance: '蓑衣旧得发亮，手里总攥着竹篙', habit: '上船前先敲两下船帮', pet: '坐稳了', mark: '掌心全是竹篙磨出的硬茧' },
+      { role: '小镇邮差', appearance: '挎包带把肩膀压出一道沟', habit: '送信前先用手把信封抹平', pet: '你的信', mark: '小腿有一道被狗咬过的牙印' },
+      { role: '修鞋匠', appearance: '围裙上沾着胶，手指粗短有力', habit: '上线前先把锥子在头发里蹭一下', pet: '保你穿三年', mark: '食指第一节被针扎出许多小点' },
+      { role: '早点摊主', appearance: '袖口全是油点，脸上总带着热汽', habit: '盛粥前先把勺在锅沿磕一下', pet: '趁热吃', mark: '手背有一道被油溅出的疤' }
+    ]
+  };
+  const WRECKS = ['垮塌的楼里', '烧塌的棚屋下', '塌方的巷道里', '灌了水的地下室', '翻覆的车厢里', '炸开的仓库废墟中', '冲垮的堤坝下'];
+  const PROMISES = ['送她去远方读书', '替她把母亲的病治好', '给她一笔钱开间小店', '带她去看一次海', '把她调回城里', '替她把那桩旧案翻过来'];
+
+  const VIGNETTE = {
+    discover: [
+      c => c.hero + '从' + c.wreck + '把' + c.little + '挖出来时，她还有气。奇迹般地，那双眼睛还睁着，透亮。',
+      c => '等' + c.hero + '找到' + c.little + '，她正躺在' + c.wreck + '，胸口还在微微起伏。那双眼睛睁着，亮得让人不敢多看。',
+      c => c.hero + '在' + c.wreck + '，一点一点扒开瓦砾，终于看见了' + c.little + '。她还活着，眼睛睁着，清亮得像什么都没发生过。'
+    ],
+    injury: [
+      c => '可她全身的骨头像都散了架。' + c.littleMark + '，断了的肋骨扎进肺里，每一次呼吸都带着细细的血沫。',
+      c => '她伤得太重了：' + c.littleMark + '，肋下塌进去一块，呼吸一急，嘴角就渗出血来。',
+      c => '她整个人软在' + c.hero + '怀里，' + c.littleMark + '。那是要命的伤，' + c.hero + '一眼就看出来了。'
+    ],
+    thanks: [
+      c => '"谢谢您……赶回来……"' + c.little + '每说一个字，喉咙里就滚出一口血。',
+      c => '"您真的……来了……"她声音轻得像纸，说完又咳出一口血。',
+      c => '"我以为……等不到了……"她扯了扯嘴角，那点笑里全是血丝。'
+    ],
+    ask: [
+      c => '"我还好……可我得去医院。您能送我……去医院么？"',
+      c => '"我不碍事的……就是想去趟医院。您……能送我去么？"',
+      c => '"别怕，我不疼……"她顿了顿，"就是想去医院，您能……送我去么？"'
+    ],
+    resolve: [
+      c => '"我送你去医院！我现在就送你去医院！"' + c.hero + '把她的头紧紧抱在怀里。',
+      c => '"送你去医院，马上就走！"' + c.hero + '抱紧她，声音第一次乱了。',
+      c => '"我答应你，一定送你去。"' + c.hero + '把她抱得死紧，仿佛手一松，人就没了。'
+    ],
+    cost: [
+      c => '如果这个世界上有一所能够救活她的医院，无论它值多少钱，' + c.hero + '都会把它买下来。可医院只能治病，死亡并不是一种病。',
+      c => '只要能换她一条命，' + c.hero + '愿意把手里的一切都押上。可钱能买药，买不回停掉的心跳。',
+      c => '那一刻' + c.hero + '什么条件都肯答应。可人世间最不讲道理的事，恰恰是有些人救不回来。'
+    ],
+    heartbeat: [
+      c => c.hero + '听着她的心脏一点一点弱下去，最后终于无声无息。',
+      c => '他贴着她胸口听了很久。那一点跳动越来越轻，越来越慢，直到什么都没有了。',
+      c => '怀里的身子一点点凉下去。' + c.hero + '还在说话，可她已经听不见了。'
+    ],
+    cold: [
+      c => c.hero + '其实并没有爱过她。这女孩只是他人生里的一个过客——他曾许诺' + c.promise + '，她本可以有一个完全不同的人生。',
+      c => '说到底，谈不上爱。她只是路过他生命的一个人，他答应过' + c.promise + '，本来是一桩两清的事。',
+      c => '他对她谈不上深情。她给过他帮助，他许诺' + c.promise + '，恩怨就要清了——如果不是这一场意外。'
+    ],
+    memory: [
+      c => '他们初遇时，' + c.little + '还在' + c.littleRole + '。' + c.littleAppearance + '，' + c.littleHabit + '，一紧张就只会说那句"' + c.littlePet + '"。那时两个人都还不懂世事，谈话紧张又可笑。',
+      c => c.hero + '还记得第一次见' + c.little + '：' + c.littleAppearance + '，在' + c.littleRole + '的位子上' + c.littleHabit + '。她抬头说"'+ c.littlePet + '"，语气认真得像在办一件天大的事。',
+      c => '那年' + c.little + '还只是个' + c.littleRole + '，' + c.littleAppearance + '。' + c.littleHabit + '，"'+ c.littlePet + '"是她挂在嘴边的话。' + c.hero + '当时只当是客套，如今却一个字都忘不掉。'
+    ],
+    epitaph: [
+      c => '可她死了。为了那场注定消逝的憧憬，为了那点她以为会成真的光。她本不该卷进来的——因为你太卑微了，所以想要幸福，你要付出十倍的代价，乃至生命。',
+      c => '她死了，为了那份不属于她的期待。她本可以好好活着' + c.promise + '，可她把手伸得太长，头也伸到了死神的镰刀下。太卑微的人，想要幸福，总要付出十倍的代价。',
+      c => '一个普通女孩，想靠近那颗明亮的星，就得把手伸得长长的。她够到了，也把命搭了进去。你太卑微了，所以想要幸福，要付出十倍的代价，乃至生命。'
+    ]
+  };
+
+  /* ---- 暖色微光：让明亮结构不压抑，低谷里也有善意与希望 ---- */
+  const GLIMMER = [
+    '有人默默把快灭的灯芯拨亮了一点，谁也没说是自己做的。',
+    '门口的乞丐收到一碗热饭，捧着碗的手一直在抖。',
+    '店家找零时多给了两枚硬币，笑着说是抹个零。',
+    '有人替陌生人在门缝里塞了张纸条，上面只有一句"往东走"。',
+    '小孩把掉在地上的糖纸捡起来，认真放进了口袋。',
+    '她把自己那份干粮掰了一半，放在对方手边，什么也没说。',
+    '夜里下起雨，邻家的窗临时亮了一下，像是确认对面的人还在。',
+    '药铺伙计赊了一副药给没带钱的人，只说记在自己账上。',
+    '有人替值夜的人留了一盏灯，灯下压着一张字条：趁热吃。'
+  ];
+
   /* ---- 镜头意象池：远景 + 留白，暗示事件走向，给读者遐想 ---- */
   const VISTA = {
     '玄幻': [
@@ -159,6 +318,14 @@
       c => '若只看' + c.focus + '站在那里的样子，' + c.focusAppearance + '，穿' + c.focusCloth + '，与旁人并无两样。可' + c.focus + c.focusHabit + '时，那点不同就藏不住了。',
       c => c.focus + '抬眼时，' + c.focusAppearance + '在半明半暗里显出来。' + c.focusVoice + '地开口，先叫了一声对方的名字。'
     ],
+    /* 人物灵魂：矛盾内核 + 三招行为签名 + 没说出口的话，去掉名字也能认出 */
+    soul: [
+      c => c.focus + c.focusBelief + '——可' + c.focusSignNervous + '的时候，谁都看得出他心里并不这么想。',
+      c => c.focus + '有句话一直没说出口：' + c.focusUnspoken + '。这句话压了很多年，压到连他自己都快忘了。',
+      c => c.focus + '遇事翻来覆去就三招：' + c.focusSignNervous + '，' + c.focusSignLie + '；真要对谁好了，就' + c.focusSignKind + '。熟的人看一眼，就知道他在想什么。',
+      c => c.focus + '嘴边常挂着一句"' + c.focusPet + '"，' + c.focusBelief + '。可' + c.focusUnspoken + '。',
+      c => c.focus + '有个很小的愿望：' + c.focusDream + '。这事他没跟任何人讲过，说出来怕被人笑。'
+    ],
     /* 镜头式空镜：远景 + 留白暗示，不把话说满，给读者遐想空间 */
     cinematic: [
       c => c.vista + '。没有人说这算什么预兆，可看见的人，心里都沉了一下。',
@@ -228,6 +395,8 @@
       c => '又过了一日，' + c.thread + '忽然有了新的眉目。',
       c => '这一夜，' + c.place + '的灯亮到很晚。'
     ],
+    /* 暖色微光：低谷里的善意与希望，让结构明亮、不压抑 */
+    glimmer: GLIMMER.map(function (s) { return function () { return s; }; }),
     close: [
       c => c.hero + '望着' + c.object + '，心里那点犹豫，终于落了地。',
       c => '这一场忙乱下来，天色已经不早了。',
@@ -280,7 +449,12 @@
         secret: pick(SECRETS, rnd), arc: pick(ARCS, rnd), isHero: isHero,
         appearance: pick(APPEARANCE, rnd), cloth: pick(CLOTHES, rnd),
         habit: pick(HABIT, rnd), voice: pick(VOICE, rnd),
-        carry: pick(CARRY, rnd), mark: pick(MARK, rnd)
+        carry: pick(CARRY, rnd), mark: pick(MARK, rnd),
+        // 灵魂层：去掉名字也能被认出的矛盾内核 + 三招行为签名
+        belief: pick(BELIEFS, rnd), unspoken: pick(UNSPOKEN, rnd),
+        signNervous: pick(SIGN_NERVOUS, rnd), signLie: pick(SIGN_LIE, rnd),
+        signKind: pick(SIGN_KIND, rnd), petPhrase: pick(PETPHRASE, rnd),
+        dream: pick(LITTLE_DREAM, rnd)
       });
     }
     return list;
@@ -296,6 +470,44 @@
     const threads = pickN(THREADS, Math.min(4, volumes), rnd);
     const out = []; let chNo = 0;
     const wordPool = ['风声', '暗涌', '旧痕', '抉择', '夜谈', '疑云', '归途', '对峙', '转机', '余波', '局中', '破晓', '寒意', '同盟', '裂痕', '静水', '微澜', '惊变', '旧约', '重逢'];
+
+    // 情节从简到繁：前期单线埋点，中期多线交织，后期多线汇合清算
+    const EARLY = [
+      '一个不起眼的小人物第一次被卷进来', '某人接到一通没头没尾的电话',
+      '街角那间铺子重新开了门', '一件旧物被人当场认出',
+      '有句话说错了，气氛一时僵住', '一个陌生人在暗处多看了几眼'
+    ];
+    const MID = [
+      '第二条线索浮出水面，却与第一条对不上', '一个本该站在对面的人伸出了援手',
+      '小人物替人挡了一下，自己被牵连进去', '旧账被翻出来，牵出另一个名字',
+      '盟友私下做了一件事，谁也没告诉', '两条线在同一地点交叉',
+      '有人开始说谎，而且说得越来越圆', '一个小人物把攒了很久的钱交了出来'
+    ];
+    const LATE = [
+      '多线并到一处，所有人被逼上同一张桌子', '伏笔收了一半，另一半指向更深的地方',
+      '有人付出了无法挽回的代价', '主角发现自己一直被最信任的人瞒着',
+      '小人物做出了一个让所有人意外的选择', '旧案翻到最后，翻出的却是自己人',
+      '最后一次交易摆在眼前，几乎没有退路'
+    ];
+    const HOOKS = [
+      '而真正的问题，才刚刚开始', '门外还有人在等，手里拿着另一样东西',
+      '那句话像一根刺，扎进了后面的日子', '这一夜之后，谁也回不到从前',
+      '有人记下了时间，那是后来一切的开端'
+    ];
+    const CAMEO_ACT = [
+      '的一个举动，让局面又添变数', '无意间说漏了一句话', '替人挡了一下',
+      '把一件旧东西交了出来', '在关键时刻选择了沉默', '多问了一句不该问的'
+    ];
+    const CONN = ['；与此同时，', '；另一头，', '；而', '。'];
+    const BRIGHT = [
+      '一个陌生人伸出的手，把局面从最坏处拉了回来',
+      '有人把最后一份干粮留给了更需要的人',
+      '一直沉默的人，在卷末终于说了句公道话',
+      '小人物攒了很久的钱，替主角付了那一笔',
+      '在最冷的那场雨里，有人递来了一把伞'
+    ];
+    const folks = LITTLE_FOLKS[cfg.genre] || LITTLE_FOLKS['默认'];
+
     for (let v = 0; v < volumes; v++) {
       const phase = Math.min(3, Math.floor(v / volumes * 4));
       const chapters = [];
@@ -311,13 +523,28 @@
         else if (local < 0.5) beat = hero.name + '与' + other.name + '因' + conf + '产生分歧，关系微妙。';
         else if (local < 0.8) beat = '线索指向' + pick(world.places, rnd) + '，' + thread + '再次浮现，疑点层层叠加。';
         else beat = '本章以一次冲突收束，' + thread + '有了新进展，并埋下通往下一章的钩子。';
+
+        // 从简到繁：丰富档把主线 + 支线 + 小人物 + 钩子四股拧成一股；适中档保留主线
+        const rich = cfg.density !== 'mid';
+        const tier = phase === 0 ? EARLY : (phase === 3 ? LATE : MID);
+        const sub = rich ? pick(tier, rnd) : '';
+        const cameo = rich ? pick(folks, rnd) : null;
+        const hook = pick(HOOKS, rnd);
+        const synopsis = rich
+          ? beat + pick(CONN, rnd) + sub + '；' + cameo.role + pick(CAMEO_ACT, rnd) + '。' + hook
+          : beat + hook;
         chapters.push({
           no: chNo, vol: v + 1,
           title: '第' + chNo + '章 ' + pick(wordPool, rnd),
-          synopsis: beat, chars: [hero.id, other.id], thread: thread, phase: phase
+          synopsis: synopsis, chars: [hero.id, other.id], thread: thread, phase: phase,
+          subplot: sub, cameo: cameo ? cameo.role : '', hook: hook
         });
       }
-      out.push({ vol: v + 1, title: '第' + volLabel(v) + '卷 ' + arcs[phase], phase: phase, thread: threads[v % threads.length], chapters: chapters });
+      out.push({
+        vol: v + 1, title: '第' + volLabel(v) + '卷 ' + arcs[phase], phase: phase,
+        thread: threads[v % threads.length], brightSpot: '微光 · ' + pick(BRIGHT, rnd),
+        chapters: chapters
+      });
     }
     return { volumes: out, threads: threads, totalChapters: chNo };
   }
@@ -337,7 +564,10 @@
       return {
         focus: who.name, focusAppearance: who.appearance, focusCloth: who.cloth,
         focusHabit: who.habit, focusVoice: who.voice, focusCarry: who.carry,
-        focusMark: who.mark
+        focusMark: who.mark,
+        focusBelief: who.belief, focusUnspoken: who.unspoken,
+        focusSignNervous: who.signNervous, focusSignLie: who.signLie,
+        focusSignKind: who.signKind, focusPet: who.petPhrase, focusDream: who.dream
       };
     }
     const baseCtx = {
@@ -346,6 +576,10 @@
       faction: pick(world.factions, rnd), power: pick(world.power, rnd),
       thread: ch.thread, theme: world.theme, pickFlaw: hero.flaw,
       vista: pick(vistaPool, rnd),
+      subplot: ch.subplot || '', cameo: ch.cameo || '', hook: ch.hook || '',
+      heroBelief: hero.belief, heroUnspoken: hero.unspoken,
+      heroSignNervous: hero.signNervous, heroSignLie: hero.signLie, heroSignKind: hero.signKind,
+      heroPet: hero.petPhrase, heroDream: hero.dream,
       pick: pick
     };
     const scenes = [];
@@ -385,24 +619,28 @@
     // 场景开头：先铺陈环境，再给一段人物特写，让角色具体可辨
     paras.push(sentence('scene'));
     paras.push(sentence('portrait'));
-    // 主体：场景/镜头/细节占比明显提高，配合动作、心理、对话推进
+    // 主体：场景/镜头/人物灵魂/暖色微光交织，配合动作、心理、对话推进
     const order = [
-      'scene', 'detail', 'action', 'cinematic', 'inner', 'detail',
-      'dialogue', 'scene', 'cinematic', 'action', 'detail', 'turn'
+      'scene', 'detail', 'action', 'soul', 'cinematic', 'inner',
+      'dialogue', 'scene', 'glimmer', 'cinematic', 'action', 'turn'
     ];
     let i = 0, guard = 0;
-    let cinematics = 0;
+    let cinematics = 0, souls = 0, glimmers = 0;
     while (countChars(paras.join('')) < target && guard < 500) {
       let kind = order[i % order.length];
       if (kind === 'turn') kind = rnd() < 0.5 ? 'transition' : 'dialogue';
-      // 控制密度：每场空镜不超过 2 段，避免堆砌；特写只在开头给一段
+      // 控制密度：空镜≤2、灵魂≤2、微光≤1，点到为止不堆砌
       if (kind === 'cinematic' && cinematics >= 2) kind = 'detail';
+      if (kind === 'soul' && souls >= 2) kind = 'inner';
+      if (kind === 'glimmer' && (glimmers >= 1 || rnd() < 0.3)) kind = 'detail';
       let s = sentence(kind);
       if (kind === 'cinematic') cinematics++;
+      if (kind === 'soul') souls++;
+      if (kind === 'glimmer') glimmers++;
       // 组段：把 1-3 句拼成一段
       let para = s;
       if (rnd() < 0.55) {
-        const extraKind = pick(['action', 'inner', 'detail', 'dialogue', 'scene'], rnd);
+        const extraKind = pick(['action', 'inner', 'detail', 'dialogue', 'scene', 'soul'], rnd);
         para += rnd() < 0.5 ? sentence(extraKind) : ' ' + sentence(extraKind);
       }
       if (!seenLocal[para]) { seenLocal[para] = 1; paras.push(para); }
@@ -413,8 +651,44 @@
     return paras.join('\n\n');
   }
 
+  /* ---------------- 小人物高光场景：从简到繁的情感高潮 ----------------
+   * 每隔若干章，让一个小人物用一件具体的小事留下印记：
+   * 意外发现 → 具体伤情 → 断续台词 → 求助 → 主角的疯狂承诺 →
+   * 无力感 → 冷静的反差 → 初遇回忆 → 一句压住全场的金句。
+   */
+  function buildVignetteCtx(ch, cfg, world, chars, avoidRole) {
+    const rnd = mulberry32(hashSeed('vignette' + cfg.title + ch.no));
+    const hero = chars[0];
+    const folks = LITTLE_FOLKS[cfg.genre] || LITTLE_FOLKS['默认'];
+    let folk = pick(folks, rnd);
+    // 相邻两场高光不用同一身份，避免读者出戏
+    if (avoidRole && folk.role === avoidRole && folks.length > 1) {
+      folk = folks[(folks.indexOf(folk) + 1 + Math.floor(rnd() * (folks.length - 1))) % folks.length];
+    }
+    const used = {};
+    return {
+      hero: hero.name, heroHabit: hero.habit, heroAppearance: hero.appearance,
+      little: makeName(rnd, used), littleRole: folk.role,
+      littleAppearance: folk.appearance, littleHabit: folk.habit,
+      littlePet: folk.pet, littleMark: folk.mark,
+      wreck: pick(WRECKS, rnd), promise: pick(PROMISES, rnd)
+    };
+  }
+  function writeVignette(c, seed, seen) {
+    const rnd = mulberry32(seed);
+    const order = ['discover', 'injury', 'thanks', 'ask', 'resolve', 'cost', 'heartbeat', 'cold', 'memory', 'epitaph'];
+    const paras = [];
+    order.forEach(function (k) {
+      let txt, guard = 0;
+      do { txt = pick(VIGNETTE[k], rnd)(c); guard++; } while (seen[txt] && guard < 12);
+      seen[txt] = 1;
+      paras.push(txt);
+    });
+    return paras.join('\n\n');
+  }
+
   /* ---------------- 整章正文 ---------------- */
-  function writeChapter(plan, cfg, world, chars, seen, wordsPerScene) {
+  function writeChapter(plan, cfg, world, chars, seen, wordsPerScene, withVignette, avoidRole) {
     const rnd = mulberry32(hashSeed('write' + cfg.title + plan.chapter.no));
     const cleanTitle = plan.chapter.title.replace(/^第\d+章\s*/, '');
     let body = '第' + plan.chapter.no + '章 ' + cleanTitle + '\n\n';
@@ -423,6 +697,11 @@
       const text = writeScene(sc, cfg, { seed: hashSeed('scene' + cfg.title + plan.chapter.no + i), target: target }, seen);
       body += text + '\n\n';
     });
+    if (withVignette) {
+      const vc = buildVignetteCtx(plan.chapter, cfg, world, chars, avoidRole);
+      body += writeVignette(vc, hashSeed('vtext' + cfg.title + plan.chapter.no), seen) + '\n\n';
+      plan.vignette = vc;
+    }
     return body.trim();
   }
 
@@ -468,6 +747,7 @@
     cfg.chaptersPerVolume = Math.max(2, Math.min(60, parseInt(cfg.chaptersPerVolume, 10) || 12));
     cfg.scenesPerChapter = Math.max(2, Math.min(8, parseInt(cfg.scenesPerChapter, 10) || 4));
     cfg.tone = cfg.tone || '写实';
+    cfg.vignette = cfg.vignette || 'on';   // on 常规 / few 少量 / off 关闭
 
     function report(stage, pct, extra) {
       if (progress) progress(Object.assign({ stage: stage, pct: Math.round(pct * 100) }, extra || {}));
@@ -482,14 +762,23 @@
 
     const seen = {};
     const chapters = [];
-    let done = 0;
+    let done = 0, lastVigRole = '';
+    // 高光节奏：全书约 9 次，另在后段卷末必给一次情感高潮
+    const vigEvery = cfg.vignette === 'few' ? Math.max(12, Math.round(total / 5)) : Math.max(6, Math.round(total / 9));
     outline.volumes.forEach(function (vol) {
-      vol.chapters.forEach(function (ch) {
+      vol.chapters.forEach(function (ch, ci) {
         const plan = planChapter(ch, cfg, world, chars);
-        const text = writeChapter(plan, cfg, world, chars, seen, wordsPerScene);
+        const isVig = cfg.vignette !== 'off' &&
+          (ch.no % vigEvery === 0 || (ci === vol.chapters.length - 1 && ch.phase >= 2));
+        const text = writeChapter(plan, cfg, world, chars, seen, wordsPerScene, isVig, lastVigRole);
+        if (plan.vignette) lastVigRole = plan.vignette.littleRole;
         chapters.push({
           no: ch.no, vol: ch.vol, title: ch.title, synopsis: ch.synopsis,
           scenePlan: plan.scenes.map(function (s) { return { role: s.role, beat: s.beat, goal: s.goal, obstacle: s.obstacle }; }),
+          vignette: plan.vignette ? {
+            little: plan.vignette.little, role: plan.vignette.littleRole,
+            promise: plan.vignette.promise, wreck: plan.vignette.wreck
+          } : null,
           text: text
         });
         done++;
@@ -537,14 +826,18 @@
     project.characters.forEach(function (c) {
       md += '- **' + c.name + '**（' + c.role + '）：' + c.trait + '；想要' + c.desire + '；软肋是' + c.flaw + '；秘密：' + c.secret + '；弧光：' + c.arc + '\n';
       md += '  - 形貌：' + c.appearance + '，着' + c.cloth + '，' + c.mark + '；习性：' + c.habit + '；声口：' + c.voice + '；随身：' + c.carry + '\n';
+      md += '  - 灵魂：' + c.belief + '；不肯承认：' + c.unspoken + '\n';
+      md += '  - 行为签名：紧张时' + c.signNervous + '，撒谎时' + c.signLie + '，对人好时' + c.signKind + '；口头禅「' + c.petPhrase + '」；小小心愿：' + c.dream + '\n';
     });
     md += '\n## 伏笔线\n\n';
     project.outline.threads.forEach(function (t, i) { md += (i + 1) + '. ' + t + '\n'; });
     md += '\n## 分卷大纲与剧情规划\n\n';
     project.outline.volumes.forEach(function (v) {
       md += '\n### ' + v.title + '（伏笔线：' + v.thread + '）\n\n';
+      md += '> 结构亮色：' + (v.brightSpot || '') + '\n\n';
       v.chapters.forEach(function (ch) {
         md += '**' + ch.title + '** — ' + ch.synopsis + '\n';
+        if (ch.subplot) md += '  - 支线：' + ch.subplot + '；客串：' + ch.cameo + '；钩子：' + ch.hook + '\n';
         const pc = project.chapters.find(function (x) { return x.no === ch.no; });
         if (pc && pc.scenePlan) {
           pc.scenePlan.forEach(function (s, i) {
@@ -552,6 +845,12 @@
           });
         }
       });
+    });
+    md += '\n## 小人物高光时刻\n\n';
+    var vigs = project.chapters.filter(function (c) { return c.vignette; });
+    if (!vigs.length) md += '（本次已关闭）\n';
+    vigs.forEach(function (ch) {
+      md += '- 第' + ch.no + '章：' + ch.vignette.little + '（' + ch.vignette.role + '）· ' + ch.vignette.promise + '\n';
     });
     return md;
   }
