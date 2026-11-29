@@ -2207,7 +2207,7 @@
     return expandWork(r, EXTRA_WORKS.length + k);
   }));
 
-  /* 按题材挑选 2~4 部：优先同题材，其余跨题材取经 */
+  /* 按题材匹配作品：random 每次随机 1~5 部且优先同题材；on/deep 固定 2/4 部 */
   function pickMasters(cfg) {
     // 精妙笔法：用户在 A–Z 索引里点选的作品，优先作为本次生成的笔法基调
     if (cfg.pickedMasters && cfg.pickedMasters.length) {
@@ -2219,15 +2219,25 @@
       });
       if (found.length) return found;
     }
-    const rnd = mulberry32(hashSeed('masters' + cfg.title + cfg.genre + (cfg.theme || '')));
     const mode = cfg.masterStyle || 'on';
     if (mode === 'off') return [];
-    const n = mode === 'deep' ? 4 : 2;
+    // randomSalt 由页面每次起笔时注入，仅随机档位使用，保证「每次随机」；固定档位仍可复现
+    const salt = mode === 'random' ? (cfg.randomSalt || '') : '';
+    const rnd = mulberry32(hashSeed('masters' + cfg.title + cfg.genre + (cfg.theme || '') + salt));
+    const n = mode === 'random' ? 1 + Math.floor(rnd() * 5) : (mode === 'deep' ? 4 : 2);
     const same = MASTERWORKS.filter(function (m) { return m.genre === cfg.genre; });
     const rest = MASTERWORKS.filter(function (m) { return m.genre !== cfg.genre; });
+    const poolSame = same.slice(), poolRest = rest.slice();
+    const take = function (pool) { return pool.splice(Math.floor(rnd() * pool.length), 1)[0]; };
     const picked = [];
-    if (same.length) picked.push(same[Math.floor(rnd() * same.length)]);
-    while (picked.length < n && rest.length) picked.push(rest.splice(Math.floor(rnd() * rest.length), 1)[0]);
+    if (mode === 'random') {
+      // 依所选题材匹配：同题材能取几部就取几部，不足再跨题材补足
+      const wantSame = Math.min(n, poolSame.length);
+      for (let i = 0; i < wantSame; i++) picked.push(take(poolSame));
+    } else if (poolSame.length) {
+      picked.push(take(poolSame));
+    }
+    while (picked.length < n && poolRest.length) picked.push(take(poolRest));
     return picked;
   }
   function masterLinesFor(masters) {
@@ -2905,7 +2915,7 @@
     cfg.tone = cfg.tone || '写实';
     cfg.vignette = cfg.vignette || 'on';   // on 常规 / few 少量 / off 关闭
     cfg.penStyle = cfg.penStyle || 'auto'; // auto/time/emotion/sacrifice/youth/physique/dragon/off
-    cfg.masterStyle = cfg.masterStyle || 'on'; // on 标准吸收 / deep 深度吸收 / off 关闭
+    cfg.masterStyle = cfg.masterStyle || 'on'; // random 按题材随机 1~5 / on 固定 2 / deep 固定 4 / off 关闭
     cfg.loreStyle = cfg.loreStyle || 'on';   // on 吸收原著设定骨架 / off 关闭
     cfg.craftStyle = cfg.craftStyle || 'on'; // on 吸收原著结构级技法 / off 关闭
     cfg._masters = pickMasters(cfg);      // 六维吸收：按题材挑选作品
@@ -3137,6 +3147,20 @@
     if (!f) f = (m.tags || []).slice(0, 2).join('、');
     return f;
   }
+  /* 笔法风格下拉里出现的 6 部作品：已全部收进参考库与 A–Z 索引 */
+  const PEN_STYLE_BOOKS = ['穷鬼的上下两千年', '我的23岁女房客', '神秘复苏', '斗破苍穹', '逆天邪神', '龙族'];
+
+  /* 笔法风格下拉里的作品在参考库中的别称/简写，便于按简写也能搜到 */
+  const ALIAS = {
+    '穷鬼的上下两千年': '穷鬼上下两千年 上下两千年 长生叙事',
+    '我的23岁女房客': '我的二十三岁女房客 23岁女房客 女房客',
+    '我的26岁女房客': '我的二十六岁女房客 26岁女房客',
+    '神秘复苏': '灵异复苏 驭鬼 反爽文',
+    '龙族': '龙族三 龙族Ⅲ 屠龙 卡塞尔',
+    '斗破苍穹': '三年之约 退婚 异火',
+    '逆天邪神': '逆脉 玄脉'
+  };
+
   /* 作品精挑索引：按名字拼音首字母 A–Z 排序，每项附特点、设定、妙笔与可检索文本 */
   let INDEX_CACHE = null;
   function masterIndex() {
@@ -3150,10 +3174,12 @@
       const emotionText = renderText(m.emotion);
       const frameText = renderText(m.frame);
       const thoughtText = renderText(m.thought);
-      const baseText = [m.name || '', m.genre || '', (m.tags || []).join('、'), featureOf(m)].filter(Boolean).join('；');
+      const alias = ALIAS[m.name] || '';
+      const baseText = [m.name || '', alias, m.genre || '', (m.tags || []).join('、'), featureOf(m)].filter(Boolean).join('；');
       return {
         name: m.name, genre: m.genre, tags: (m.tags || []).slice(),
-        letter: initialOf(m.name), initials: initialsOf(m.name), feature: featureOf(m),
+        letter: initialOf(m.name), initials: initialsOf(m.name), feature: featureOf(m), alias: alias,
+        special: PEN_STYLE_BOOKS.indexOf(m.name) >= 0,
         setting: settingBrief, craft: craftBrief, thought: thoughtText,
         settingText: settingText, craftText: craftText,
         emotionText: emotionText, frameText: frameText, baseText: baseText,
