@@ -2195,6 +2195,18 @@
   }
   MASTERWORKS.push.apply(MASTERWORKS, EXTRA_WORKS.map(expandWork));
 
+  /* 笔法专项：原先只出现在「笔法风格」下拉里，现补入可精挑的作品索引，
+   * 于是 SMFS、LZ 这类全名首字母也能反查到完整书名，并可指定为生成基调。 */
+  const PEN_SPECIAL = [
+    ['神秘复苏','悬疑','厉鬼 灵异 反爽文 牺牲 驭鬼','一只关不掉的旧手机','废弃医院 老城区 鬼域','被逼到没有退路|活着总得有人垫后|把最后一张牌留给自己','一只厉鬼盯上了他|一次次拿命换线索|最后把自己也押了上去','没人在意他怕不怕|有些人不是赢下来的，是剩下来的'],
+    ['龙族','都市','孤独 屠龙 命运 学院 温柔','一把旧折刀','卡塞尔学院 三峡 东京塔','话少却总在最后出现|命运不是用来认的|守住那个没能守住的人','收到一封来自学院的信|一路追着龙与旧事|站在最后一扇门前','热闹散场后的那点空|有些温柔只能藏在转身之后'],
+    ['穷鬼的上下两千年','历史','长生 两千年 物是人非 时间','一枚磨平的铜钱','战国旧城 长安 现代街口','记得所有人却留不住|时间比刀更狠|把名字一个个记下来','从战国活到今天|每百年送走一批人|又站回同一个渡口','认出旧物却叫不出人|活得久不是福气，是反复告别'],
+    ['我的23岁女房客','都市','生活流 细腻情感 出租屋 烟火','一把备用钥匙','老式出租屋 江边 小酒馆','嘴硬心软|日子要一天天过|把没说出口的留到明天','租下那间朝北的屋子|吵过又一起吃过很多顿饭|钥匙留在门框上','灯亮着却没人说话|最重的感情往往最轻地说']
+  ];
+  MASTERWORKS.push.apply(MASTERWORKS, PEN_SPECIAL.map(function (r, k) {
+    return expandWork(r, EXTRA_WORKS.length + k);
+  }));
+
   /* 按题材挑选 2~4 部：优先同题材，其余跨题材取经 */
   function pickMasters(cfg) {
     // 精妙笔法：用户在 A–Z 索引里点选的作品，优先作为本次生成的笔法基调
@@ -3043,14 +3055,79 @@
     Z: '宰张招择最朱杂真知紫终至致诸贞贼赘造遮醉重这曾诛'
   };
   const PY_LETTERS = Object.keys(PY_INITIALS);
-  function initialOf(name) {
-    const ch = String(name || '').charAt(0);
-    if (!ch) return '#';
+
+  /* 书名全拼首字母：如「神秘复苏」→ SMFS。
+   * 首字沿用人工校正表，其余汉字用 zh-CN 拼音排序边界推断，
+   * 因此 500 部里出现过的汉字都能覆盖，无需逐字维护大表。 */
+  const PY_BOUND = [
+    ['A', '阿'], ['B', '八'], ['C', '擦'], ['D', '搭'], ['E', '蛾'], ['F', '发'], ['G', '嘎'],
+    ['H', '哈'], ['J', '击'], ['K', '卡'], ['L', '垃'], ['M', '妈'], ['N', '拿'], ['O', '哦'],
+    ['P', '啪'], ['Q', '期'], ['R', '然'], ['S', '撒'], ['T', '塌'], ['W', '挖'], ['X', '西'],
+    ['Y', '压'], ['Z', '匝']
+  ];
+  let PY_COLL = null;
+  try {
+    if (typeof Intl !== 'undefined' && Intl.Collator) PY_COLL = new Intl.Collator('zh-CN');
+  } catch (e) { PY_COLL = null; }
+  function letterOfChar(ch) {
+    if (!ch) return '';
     if (/[A-Za-z]/.test(ch)) return ch.toUpperCase();
+    if (/[0-9]/.test(ch)) return '';
+    if (!/[\u3400-\u9fff]/.test(ch)) return '';
     for (let i = 0; i < PY_LETTERS.length; i++) {
       if (PY_INITIALS[PY_LETTERS[i]].indexOf(ch) >= 0) return PY_LETTERS[i];
     }
-    return '#';
+    if (PY_COLL) {
+      let hit = '';
+      for (let i = 0; i < PY_BOUND.length; i++) {
+        if (PY_COLL.compare(ch, PY_BOUND[i][1]) >= 0) hit = PY_BOUND[i][0];
+        else break;
+      }
+      if (hit) return hit;
+    }
+    return '';
+  }
+  function initialsOf(name) {
+    const s = String(name || '');
+    let out = '';
+    for (let i = 0; i < s.length; i++) {
+      const u = s.codePointAt(i);
+      if (u > 0xffff) i++;
+      out += letterOfChar(String.fromCodePoint(u));
+    }
+    return out;
+  }
+
+  /* 把函数型素材（笔法示例句等）安全渲染成可读中文：
+   * 代理上下文补齐所有占位符，绝不把源码片段或 undefined 漏到界面。 */
+  const CTX = (function () {
+    if (typeof Proxy === 'undefined') return { hero: '他' };
+    return new Proxy({}, {
+      get: function (t, k) {
+        if (typeof k !== 'string') return undefined;
+        return k === 'hero' ? '他' : '那人';
+      }
+    });
+  })();
+  function renderText(v) {
+    if (v == null) return '';
+    if (typeof v === 'string') return v;
+    if (typeof v === 'function') {
+      try { const s = v(CTX); return typeof s === 'string' ? s : ''; }
+      catch (e) { return ''; }
+    }
+    if (Array.isArray(v)) return v.map(renderText).filter(Boolean).join('；');
+    if (typeof v === 'object') {
+      return Object.keys(v).map(function (k) { return renderText(v[k]); }).filter(Boolean).join('；');
+    }
+    return '';
+  }
+  const briefOf = function (a) { return (a || []).slice(0, 3).join('、'); };
+
+  function initialOf(name) {
+    const s = String(name || '');
+    if (!s) return '#';
+    return letterOfChar(s.charAt(0)) || '#';
   }
   function featureOf(m) {
     const str = function (v) { return typeof v === 'string' ? v : ''; };
@@ -3060,12 +3137,27 @@
     if (!f) f = (m.tags || []).slice(0, 2).join('、');
     return f;
   }
-  /* 作品精挑索引：按名字拼音首字母 A–Z 排序，每项附小说特点 */
+  /* 作品精挑索引：按名字拼音首字母 A–Z 排序，每项附特点、设定、妙笔与可检索文本 */
+  let INDEX_CACHE = null;
   function masterIndex() {
+    if (INDEX_CACHE) return INDEX_CACHE;
     const out = MASTERWORKS.map(function (m) {
+      const st = m.setting || {};
+      const settingBrief = [briefOf(st.places), briefOf(st.factions), briefOf(st.power), briefOf(st.objects)].filter(Boolean).join(' · ');
+      const craftBrief = renderText((m.pen || [])[0]);
+      const settingText = [renderText(m.setting), (m.tags || []).join('、'), m.genre || ''].filter(Boolean).join('；');
+      const craftText = [renderText(m.pen), renderText(m.thought), renderText(m.character && m.character.belief)].filter(Boolean).join('；');
+      const emotionText = renderText(m.emotion);
+      const frameText = renderText(m.frame);
+      const thoughtText = renderText(m.thought);
+      const baseText = [m.name || '', m.genre || '', (m.tags || []).join('、'), featureOf(m)].filter(Boolean).join('；');
       return {
         name: m.name, genre: m.genre, tags: (m.tags || []).slice(),
-        letter: initialOf(m.name), feature: featureOf(m)
+        letter: initialOf(m.name), initials: initialsOf(m.name), feature: featureOf(m),
+        setting: settingBrief, craft: craftBrief, thought: thoughtText,
+        settingText: settingText, craftText: craftText,
+        emotionText: emotionText, frameText: frameText, baseText: baseText,
+        searchText: [settingText, craftText, emotionText, frameText, baseText].join('；').toUpperCase()
       };
     });
     out.sort(function (a, b) {
@@ -3074,7 +3166,65 @@
       if (xa !== xb) return xa - xb;
       return a.name.localeCompare(b.name, 'zh-CN');
     });
+    INDEX_CACHE = out;
     return out;
+  }
+
+  function snippetOf(text, q) {
+    const s = String(text || ''), i = s.indexOf(q);
+    if (i < 0) return '';
+    const a = Math.max(0, i - 16), b = Math.min(s.length, i + q.length + 32);
+    return (a ? '…' : '') + s.slice(a, b) + (b < s.length ? '…' : '');
+  }
+
+  /* 统一检索：大写首字母缩写（SMFS → 神秘复苏）、书名汉字、设定、妙笔、思想、情感、剧情框架。
+   * 返回按相关度排序的结果，每项带命中类别与上下文片段。 */
+  function masterSearch(q, letter) {
+    const raw = String(q == null ? '' : q).trim();
+    const QU = raw && /^[A-Za-z0-9]+$/.test(raw) ? raw.toUpperCase() : '';
+    const out = [];
+    masterIndex().forEach(function (m, i) {
+      if (letter && m.letter !== letter) return;
+      if (!raw) { out.push({ m: m, score: 0, why: '', snippet: '', exact: false, order: i }); return; }
+      let score = 0, why = '', snippet = '', exact = false;
+      if (QU) {
+        if (m.initials === QU) { score = 100; exact = true; why = '全名首字母精确'; }
+        else if (QU.length === 1 && m.letter === QU) { score = 90; why = 'A–Z 分组'; }
+        else if (m.initials.indexOf(QU) === 0) { score = 80; why = '书名首字母前缀'; }
+        else if (m.initials.indexOf(QU) >= 0) { score = 65; why = '书名首字母含'; }
+        else if (m.searchText.indexOf(QU) >= 0) { score = 40; why = '设定／妙笔含'; }
+        else return;
+        snippet = '完整书名：' + m.name + '（' + m.initials + '）';
+      } else {
+        const hit = function (text, label, sc) {
+          if (score) return;
+          const t = String(text || '');
+          if (t.indexOf(raw) >= 0) { score = sc; why = label; snippet = snippetOf(t, raw); }
+        };
+        hit(m.name, '书名', 100);
+        hit(m.settingText, '设定', 88);
+        hit(m.craftText, '妙笔', 82);
+        hit(m.thought, '思想', 76);
+        hit(m.emotionText, '情感', 70);
+        hit(m.frameText, '剧情框架', 64);
+        hit(m.baseText, '题材／标签', 56);
+        hit(m.searchText, '设定／妙笔', 30);
+        if (!score) return;
+      }
+      out.push({ m: m, score: score, why: why, snippet: snippet, exact: exact, order: i });
+    });
+    if (raw) out.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
+    return out;
+  }
+
+  /* 缩写反查全名：SMFS → 神秘复苏，供搜索框一键补全 */
+  function masterResolve(q) {
+    const raw = String(q == null ? '' : q).trim();
+    if (!raw || !/^[A-Za-z]{2,}$/.test(raw)) return null;
+    const QU = raw.toUpperCase();
+    const hits = masterIndex().filter(function (m) { return m.initials === QU; });
+    if (!hits.length) return null;
+    return { abbr: QU, name: hits[0].name, initials: hits[0].initials, count: hits.length };
   }
 
   return {
@@ -3082,6 +3232,8 @@
     toTxt: toTxt, toMarkdown: toMarkdown, toOutlineMd: toOutlineMd,
     countChars: countChars, GENRES: GENRES,
     masterCatalog: masterCatalog, masterIndex: masterIndex, initialOf: initialOf,
+    initialsOf: initialsOf, letterOfChar: letterOfChar,
+    masterSearch: masterSearch, masterResolve: masterResolve,
     craftCatalog: function () {
       return Object.keys(CRAFT).map(function (k) {
         return { key: k, count: CRAFT[k].length };
