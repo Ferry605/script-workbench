@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#3a2a1a">
+<title>鸿篇工坊 · 长篇小说</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=ZCOOL+XiaoWei&display=swap');
+:root{--paper:#f1e6cf;--paper-dark:#e5d5b3;--ink:#2b2117;--ink-light:#5c4a36;--ink-mute:#8a7a64;--vermilion:#a82a2a;--border:#a98e69;--border-light:#c8b189;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Noto Serif SC","Songti SC","SimSun",serif;color:var(--ink);
+ background:#ece2c9;
+ background-image:radial-gradient(ellipse at 20% 10%,rgba(168,42,42,.04),transparent 40%),radial-gradient(ellipse at 80% 90%,rgba(43,33,23,.06),transparent 50%),repeating-linear-gradient(0deg,rgba(168,142,105,.03) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(168,142,105,.03) 0 1px,transparent 1px 4px);
+ min-height:100vh;padding-bottom:40px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0.08 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");opacity:.5}
+.container{max-width:860px;margin:0 auto;padding:18px;position:relative;z-index:1}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(241,230,207,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top));border-bottom:1px solid var(--border-light);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.topbar h1{font-family:"ZCOOL XiaoWei","Noto Serif SC",serif;font-size:19px;font-weight:600;letter-spacing:2px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar h1 .seal{display:inline-block;background:var(--vermilion);color:#f1e6cf;font-size:11px;padding:3px 7px;margin-left:8px;border-radius:3px;font-weight:700;letter-spacing:1px}
+.back{font-size:12px;color:var(--ink-light);text-decoration:none;border:1px solid var(--border);padding:6px 12px;border-radius:2px;background:rgba(255,255,255,.4);white-space:nowrap}
+.card{background:rgba(255,255,255,.55);border:1px solid var(--border-light);border-radius:2px;padding:20px;margin-bottom:16px;position:relative;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 2px 8px rgba(43,33,23,.04)}
+.card::before{content:"";position:absolute;top:6px;left:6px;right:6px;bottom:6px;border:1px solid rgba(168,142,105,.3);pointer-events:none}
+.card-title{font-size:15px;font-weight:600;margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed var(--border-light);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-title::before{content:"";display:inline-block;width:3px;height:14px;background:var(--vermilion);margin-right:8px;vertical-align:middle;flex-shrink:0}
+.card-title .meta{font-size:12px;font-weight:400;color:var(--ink-mute)}
+.btn{padding:9px 18px;border:none;border-radius:2px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:500;letter-spacing:1px;cursor:pointer;transition:all .15s;font-family:inherit;border:1px solid var(--ink)}
+.btn:active{transform:translateY(1px)}.btn.full{width:100%;padding:13px;font-size:14px}.btn.small{padding:5px 12px;font-size:11px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--border)}.btn.danger{background:var(--vermilion);color:var(--paper);border-color:var(--vermilion)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+label{display:block;font-size:12px;color:var(--ink-light);margin:12px 0 4px;letter-spacing:1px}
+label::before{content:"▸ ";color:var(--vermilion);font-size:10px}
+input,textarea,select{width:100%;background:rgba(255,255,255,.5);border:1px solid var(--border-light);border-radius:2px;padding:9px 11px;color:var(--ink);font-size:14px;font-family:inherit;outline:0}
+input:focus,textarea:focus,select:focus{border-color:var(--vermilion);background:rgba(255,255,255,.72)}
+textarea{resize:vertical;min-height:64px;line-height:1.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.hint{font-size:11px;color:var(--ink-mute);line-height:1.7;letter-spacing:.5px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.prog-wrap{margin-top:14px;display:none}
+.prog-bar{height:8px;background:rgba(43,33,23,.1);border-radius:2px;overflow:hidden;border:1px solid var(--border-light)}
+.prog-fill{height:100%;width:0;background:var(--vermilion);transition:width .3s}
+.prog-label{font-size:12px;color:var(--ink-light);margin-top:6px;display:flex;justify-content:space-between}
+.stat{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-light);margin-top:10px}
+.stat b{color:var(--vermilion);font-size:15px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid var(--border-light);padding-bottom:8px;flex-wrap:wrap}
+.tabs button{background:transparent;border:1px solid var(--border-light);padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--ink-light);border-radius:2px}
+.tabs button.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.view{display:none}.view.active{display:block}
+.vol{border-left:3px solid var(--ink);padding-left:14px;margin:16px 0}
+.vol h4{font-size:14px;color:var(--vermilion);margin-bottom:6px}
+.vol .thread{font-size:11px;color:var(--ink-mute);margin-bottom:8px}
+.ch{padding:6px 0;border-bottom:1px dotted var(--border-light);font-size:13px;cursor:pointer}
+.ch:hover{color:var(--vermilion)}
+.ch .syn{font-size:11px;color:var(--ink-mute);display:block}
+.chapter{margin-bottom:18px;padding-bottom:18px;border-bottom:1px dashed var(--border-light)}
+.chapter h4{font-size:15px;margin-bottom:4px}
+.chapter .plan{font-size:11px;color:var(--ink-mute);background:rgba(168,142,105,.08);padding:8px 10px;margin-bottom:10px;line-height:1.8}
+.chapter .body{font-size:13.5px;line-height:2;white-space:pre-wrap;word-break:break-word}
+.out{background:rgba(255,255,255,.5);border:1px solid var(--border-light);padding:14px;font-size:12.5px;line-height:1.8;white-space:pre-wrap;word-break:break-word;max-height:420px;overflow-y:auto}
+.toast{position:fixed;top:76px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 22px;font-size:13px;letter-spacing:1px;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90%;border-radius:2px}
+.toast.show{opacity:1}
+.empty{text-align:center;padding:36px 12px;color:var(--ink-mute);font-size:13px;border:1px dashed var(--border-light);letter-spacing:2px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.container{padding:12px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1><span>鸿篇工坊</span><span class="seal">长篇</span></h1>
+  <a class="back" href="./index.html">← 工作台</a>
+</div>
+<div class="container">
+
+<div class="card">
+  <div class="card-title"><span>起书 · 设定</span><span class="meta">构纲 → 规划 → 扩写 → 润色 → 交稿</span></div>
+  <div class="grid">
+    <div><label>书名</label><input id="fTitle" value="长夜行" placeholder="书名"></div>
+    <div><label>作者</label><input id="fAuthor" placeholder="署名（可空）"></div>
+  </div>
+  <label>题材</label>
+  <select id="fGenre">
+    <option>悬疑</option><option>玄幻</option><option>都市</option><option>科幻</option>
+    <option>历史</option><option>言情</option><option>武侠</option><option>默认</option>
+  </select>
+  <label>主题（一句话）</label>
+  <input id="fTheme" value="关于信任与背叛" placeholder="如：关于选择与担当">
+  <div class="grid">
+    <div><label>目标字数</label><input id="fWords" type="number" value="200000" min="10000" step="10000"></div>
+    <div><label>卷数</label><input id="fVols" type="number" value="5" min="1" max="12"></div>
+    <div><label>每卷章数</label><input id="fChap" type="number" value="12" min="2" max="60"></div>
+    <div><label>每章场景数</label><input id="fScene" type="number" value="4" min="2" max="8"></div>
+  </div>
+  <label>润色档位</label>
+  <select id="fPolish">
+    <option value="normal">精修（用词升级 + 标点规范）</option>
+    <option value="light">轻修（保留原味）</option>
+  </select>
+  <div class="hint" style="margin-top:10px">设定后点「起笔成书」。字数越多耗时越久，20 万字约数秒。生成全程在本机完成，不联网、不调用任何 AI 接口。</div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn" id="genBtn" onclick="startGen()">🖋 起笔成书</button>
+    <button class="btn ghost" onclick="clearAll()">🗑 重置</button>
+  </div>
+  <div class="prog-wrap" id="progWrap">
+    <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    <div class="prog-label"><span id="progMsg">准备中…</span><span id="progPct">0%</span></div>
+  </div>
+</div>
+
+<div id="resultArea" style="display:none">
+  <div class="card">
+    <div class="card-title"><span>成书 · 总览</span><span class="meta" id="bookMeta"></span></div>
+    <div class="stat" id="bookStat"></div>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <button class="active" data-view="outline" onclick="switchView('outline')">📜 大纲与规划</button>
+      <button data-view="chapters" onclick="switchView('chapters')">📖 正文分章</button>
+      <button data-view="export" onclick="switchView('export')">📤 交稿导出</button>
+    </div>
+
+    <div class="view active" id="view-outline"><div id="outlineBox"></div></div>
+    <div class="view" id="view-chapters"><div id="chaptersBox"></div></div>
+    <div class="view" id="view-export">
+      <div class="hint" style="margin-bottom:12px">择一格式导出。TXT 为完整成书（含目录与正文）；正文 MD / 大纲 MD 分门别类；JSON 为工程存档，可再导入续改。</div>
+      <div class="grid" style="gap:10px">
+        <button class="btn full" onclick="dl('txt')">💾 下载 TXT 成书</button>
+        <button class="btn ghost full" onclick="dl('md')">💾 下载正文 Markdown</button>
+        <button class="btn ghost full" onclick="dl('outline')">💾 下载大纲与规划 MD</button>
+        <button class="btn ghost full" onclick="dl('json')">💾 下载工程存档 JSON</button>
+      </div>
+      <label>导入工程存档</label>
+      <input type="file" id="jsonIn" accept=".json" onchange="importJson(event)" style="font-size:12px">
+      <div style="margin-top:14px">
+        <button class="btn ghost full" onclick="copyBook()">📋 复制全书到剪贴板</button>
+      </div>
+      <div class="hint" style="margin-top:10px">提示：几十万字的正文较大，复制/下载可能稍慢，请耐心等待。</div>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="./novel.js"></script>
+<script>
+var BOOK=null;
+function $(id){return document.getElementById(id);}
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2000);}
+function esc(s){return (s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+function cfg(){
+  return {
+    title:$('fTitle').value.trim()||'无题书', author:$('fAuthor').value.trim(),
+    genre:$('fGenre').value, theme:$('fTheme').value.trim()||'关于选择与担当',
+    targetWords:parseInt($('fWords').value,10)||200000,
+    volumes:parseInt($('fVols').value,10)||5,
+    chaptersPerVolume:parseInt($('fChap').value,10)||12,
+    scenesPerChapter:parseInt($('fScene').value,10)||4,
+    polish:$('fPolish').value
+  };
+}
+function fmt(n){return (n||0).toLocaleString('zh-CN');}
+
+function startGen(){
+  var c=cfg();
+  var btn=$('genBtn');btn.disabled=true;btn.textContent='🖋 成书中…';
+  $('progWrap').style.display='block';$('progFill').style.width='0%';$('progPct').textContent='0%';
+  // 让 UI 先渲染进度条，再执行同步重活
+  setTimeout(function(){
+    try{
+      BOOK=Novel.generate(c,function(p){
+        $('progFill').style.width=p.pct+'%';
+        $('progPct').textContent=p.pct+'%';
+        $('progMsg').textContent=p.msg||p.stage;
+      });
+      renderResult();
+      toast('✓ 成书 '+fmt(BOOK.meta.words)+' 字');
+    }catch(e){toast('出错：'+e.message);console.error(e);}
+    finally{btn.disabled=false;btn.textContent='🖋 起笔成书';}
+  },30);
+}
+
+function renderResult(){
+  $('resultArea').style.display='block';
+  $('bookMeta').textContent=BOOK.meta.genre+' · '+BOOK.meta.volumes+'卷'+BOOK.meta.chapters+'章';
+  $('bookStat').innerHTML=
+    '<span>字数 <b>'+fmt(BOOK.meta.words)+'</b></span>'+
+    '<span>卷 <b>'+BOOK.meta.volumes+'</b></span>'+
+    '<span>章 <b>'+BOOK.meta.chapters+'</b></span>'+
+    '<span>人物 <b>'+BOOK.characters.length+'</b></span>'+
+    '<span>伏笔线 <b>'+BOOK.outline.threads.length+'</b></span>';
+  renderOutline();renderChapters();
+  switchView('outline');
+  $('resultArea').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderOutline(){
+  var h='<div class="card" style="box-shadow:none;border:0;padding:0;margin:0">';
+  h+='<div style="font-size:13px;font-weight:600;margin-bottom:6px">人物列传</div>';
+  h+='<div class="hint" style="line-height:2">'+BOOK.characters.map(function(c){
+    return '<b style="color:var(--ink)">'+esc(c.name)+'</b>（'+esc(c.role)+'）：'+esc(c.trait)+'；想要'+esc(c.desire)+'；软肋'+esc(c.flaw)+'；弧光：'+esc(c.arc);
+  }).join('<br>')+'</div>';
+  h+='<div style="font-size:13px;font-weight:600;margin:14px 0 6px">伏笔线索</div>';
+  h+='<div class="hint">'+BOOK.outline.threads.map(function(t,i){return (i+1)+'. '+esc(t)}).join('<br>')+'</div>';
+  h+='</div>';
+  BOOK.outline.volumes.forEach(function(v){
+    h+='<div class="vol"><h4>'+esc(v.title)+'</h4><div class="thread">伏笔线：'+esc(v.thread)+'</div>';
+    v.chapters.forEach(function(ch){
+      h+='<div class="ch" onclick="jumpChapter('+ch.no+')">'+esc(ch.title)+'<span class="syn">'+esc(ch.synopsis)+'</span></div>';
+    });
+    h+='</div>';
+  });
+  $('outlineBox').innerHTML=h;
+}
+function renderChapters(){
+  var h='';
+  BOOK.chapters.forEach(function(ch){
+    h+='<div class="chapter" id="chap-'+ch.no+'">';
+    h+='<h4>'+esc(ch.title)+'</h4>';
+    var plan=ch.scenePlan.map(function(s,i){return '场景'+(i+1)+'['+s.role+']：'+s.beat+'；目标：'+s.goal}).join('<br>');
+    h+='<div class="plan">剧情规划<br>'+esc(plan)+'</div>';
+    h+='<div class="body">'+esc(ch.text)+'</div>';
+    h+='</div>';
+  });
+  $('chaptersBox').innerHTML=h;
+}
+function jumpChapter(no){
+  switchView('chapters');
+  setTimeout(function(){var el=$('chap-'+no);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},30);
+}
+function switchView(name){
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.view===name)});
+  document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id==='view-'+name)});
+}
+
+function dl(kind){
+  if(!BOOK){toast('请先成书');return;}
+  var name=BOOK.meta.title.replace(/[\\/:*?"<>|]/g,'_');
+  var data,mime,ext;
+  if(kind==='txt'){data=Novel.toTxt(BOOK);mime='text/plain;charset=utf-8';ext='txt';}
+  else if(kind==='md'){data=Novel.toMarkdown(BOOK);mime='text/markdown;charset=utf-8';ext='md';}
+  else if(kind==='outline'){data=Novel.toOutlineMd(BOOK);mime='text/markdown;charset=utf-8';ext='大纲.md';}
+  else if(kind==='json'){data=JSON.stringify(BOOK);mime='application/json;charset=utf-8';ext='json';}
+  var blob=new Blob(['\ufeff'+data],{type:mime});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download=name+'.'+ext;document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(url);
+  toast('✓ 已下载');
+}
+function importJson(e){
+  var f=e.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var b=JSON.parse(r.result);
+      if(!b.meta||!b.chapters)throw new Error('格式不符');
+      BOOK=b;renderResult();toast('✓ 已载入《'+BOOK.meta.title+'》');
+    }catch(err){toast('导入失败：'+err.message)}
+  };
+  r.readAsText(f,'utf-8');e.target.value='';
+}
+function copyBook(){
+  if(!BOOK){toast('请先成书');return;}
+  var txt=Novel.toTxt(BOOK);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){toast('✓ 已复制全书')},function(){fallbackCopy(txt)});
+  }else fallbackCopy(txt);
+}
+function fallbackCopy(txt){
+  var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('✓ 已复制全书')}catch(e){toast('复制失败，请用下载')}
+  document.body.removeChild(ta);
+}
+function clearAll(){
+  $('fTitle').value='长夜行';$('fAuthor').value='';$('fTheme').value='关于信任与背叛';
+  $('fWords').value='200000';$('fVols').value='5';$('fChap').value='12';$('fScene').value='4';
+  BOOK=null;$('resultArea').style.display='none';$('progWrap').style.display='none';toast('已重置');
+}
+</script>
+</body>
+</html>
