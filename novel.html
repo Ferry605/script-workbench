@@ -102,7 +102,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
     <option value="dragon">龙族情感 · 孤独、命运与温柔（龙族）</option>
     <option value="off">关闭（不用专项笔法）</option>
   </select>
-  <label>六十三部高分网文吸收</label>
+  <label>一百一十三部高分网文吸收</label>
   <select id="fMaster">
     <option value="on">标准（按题材吸收 2 部：设定／人物／剧情／笔法／情感／思想）</option>
     <option value="deep">深度（跨题材吸收 4 部，句子更密）</option>
@@ -125,7 +125,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
     <option value="normal">精修（用词升级 + 标点规范）</option>
     <option value="light">轻修（保留原味）</option>
   </select>
-  <div class="hint" style="margin-top:10px">设定后点「起笔成书」。字数越多耗时越久，20 万字约数秒。「笔法风格」吸收多部高分网文的描写手法（时间苍凉／细腻情感／牺牲蜕变／少年意气／体态气质／龙族情感）。「六十三部高分网文吸收」从诡秘之主、凡人修仙传、遮天、全职高手、雪中悍刀行、盗墓笔记、诛仙、庆余年、琅琊榜、斗罗大陆、吞噬星空、神墓、搜神记、佛本是道、飘邈之旅、求魔、赘婿、间客、将夜、回到明朝当王爷，以及悟空传、紫川、鬼吹灯、佣兵天下、亵渎、无限恐怖、兽血沸腾、极品家丁、星辰变、七界传说、恶魔法则、盘龙、仙逆、阳神、永生、修真世界、武动乾坤、傲世九重天、莽荒纪、完美世界、我欲封天、择天记、修真四万年、天才相师、一念永恒、五行天、惊悚乐园、元尊、飞剑问道、天道图书馆、修真聊天群、剑来、大王饶命、牧神记、圣墟、全球高武、我有一座冒险屋、第一序列、万族之劫、大奉打更人、择日飞升、光阴之外、十日终焉中按题材挑选，融入设定、人物原型、剧情框架、笔法、情感与思想六个维度。全部为原创句子，只借鉴情感与技法、不照搬原文。生成全程在本机完成，不联网、不调用任何 AI 接口。</div>
+  <div class="hint" style="margin-top:10px">设定后点「起笔成书」。字数越多耗时越久，20 万字约数秒。「笔法风格」吸收多部高分网文的描写手法（时间苍凉／细腻情感／牺牲蜕变／少年意气／体态气质／龙族情感）。「一百一十三部高分网文吸收」从诡秘之主、凡人修仙传、遮天、全职高手、雪中悍刀行、诛仙、庆余年、琅琊榜、大主宰、剑来、回到明朝当王爷等一百一十三部作品中按题材挑选，融入设定、人物原型、剧情框架、笔法、情感与思想六个维度；镜头留白、情节点、伏笔线索、暖色微光与小人物素材池同步加厚，让每一章可调用的养料更充足。全部为原创句子，只借鉴情感、结构与技法、不照搬原文。生成全程在本机完成，不联网、不调用任何 AI 接口。</div>
   <div class="row" style="margin-top:14px">
     <button class="btn" id="genBtn" onclick="startGen()">🖋 起笔成书</button>
     <button class="btn ghost" onclick="clearAll()">🗑 重置</button>
@@ -202,7 +202,7 @@ function renderMasterList(){
   var box=$('masterList');
   if(!box||!window.Novel||!Novel.masterCatalog)return;
   var mode=($('fMaster')&&$('fMaster').value)||'on';
-  if(mode==='off'){box.textContent='已关闭：本次只使用笔法风格，不吸收六十三部作品。';return;}
+  if(mode==='off'){box.textContent='已关闭：本次只使用笔法风格，不吸收一百一十三部作品。';return;}
   var list=Novel.masterCatalog();
   box.textContent='参考库（'+list.length+' 部）：'+list.map(function(m){return m.name;}).join('、')+'。生成时按题材自动挑选'+(mode==='deep'?'4':'2')+'部。';
 }
