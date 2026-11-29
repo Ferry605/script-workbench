@@ -105,8 +105,11 @@ function ctx(){
     product:pick(PRODUCTS),topic:pick(TOPICS),theme:pick(THEMES),twist:pick(TWISTS),
     pn:pick(['他','她']),dur:pick(DUR)
   };
-  base.c1=uc[0]||pick(NAMES);
-  base.c2=uc[1]||pick(NAMES.filter(n=>n!==base.c1));
+  // 组合式取名 + 同篇去重 + 跨篇记忆（name-engine.js）；用户在「人物」框填的名字优先级最高
+  const NG=(typeof window!=='undefined')?window.NAME_GEN:null;
+  const era='1990';
+  base.c1=uc[0]||(NG&&NG.take(1,{era:era,gender:base.pn==='他'?'m':'f'})[0])||pick(NAMES);
+  base.c2=uc[1]||(NG&&NG.take(1,{era:era,gender:base.pn==='他'?'f':'m',exclude:[base.c1]})[0])||pick(NAMES.filter(n=>n!==base.c1));
   base.secret=pick(SECRET_TPL)(base); // 秘密与物件绑定，全文逻辑闭环
   return base;
 }

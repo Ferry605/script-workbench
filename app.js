@@ -144,6 +144,15 @@ document.querySelectorAll('#langSwitch button').forEach(btn=>{
 applyI18N();
 }
 
+// ===== 退回上一个页面（无同站历史时回作品列表），Alt+← 同效 =====
+function goBack(){
+  if(history.length>1 && document.referrer && document.referrer.indexOf(location.origin+'/')===0){history.back();return;}
+  switchTab('list');
+}
+document.addEventListener('keydown',function(e){
+  if(e.altKey&&(e.key==='ArrowLeft'||e.keyCode===37)){e.preventDefault();goBack();}
+});
+
 // ===== 成稿 PDF：下载到手机文件 / 电脑另存为 / 分享到其它 APP =====
 function openPdf(src){
   if(typeof SWExport==='undefined'||!SWExport.choose){toast('PDF 模块未载入');return;}

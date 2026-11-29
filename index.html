@@ -436,9 +436,9 @@ body.lang-en .topbar h1{letter-spacing:1px}
 <details class="card pj" id="progressPanel">
 <summary>
   <span>🗂 古风·剧本工作台 · 营造进度</span>
-  <span class="pj-tag">六程已就 · 第七程待启</span>
+  <span class="pj-tag">七程已就 · 第八程待启</span>
 </summary>
-<div class="pj-bar"><i style="width:88%"></i></div>
+<div class="pj-bar"><i style="width:92%"></i></div>
 <div class="pj-step">
   <span class="pj-mark pj-ok">✓</span>
   <div class="pj-body">
@@ -482,9 +482,16 @@ body.lang-en .topbar h1{letter-spacing:1px}
   </div>
 </div>
 <div class="pj-step">
+  <span class="pj-mark pj-ok">✓</span>
+  <div class="pj-body">
+    <div class="pj-t">七 · 文笔：命名与句库换代</div>
+    <div class="pj-d">角色名由固定 70 个改为 254 姓 × 年代名池的组合式取名，同篇不同姓、不同尾字，跨篇记住最近 600 个名字，旧名整名／名／尾字三级拉黑；句库扩到 3–4 倍并主动注入正文，句级记住最近 400 条、命中即换；文稿检查编辑器新增「返回上一页」快捷键、文笔体检与开场／收束卡。</div>
+  </div>
+</div>
+<div class="pj-step">
   <span class="pj-mark pj-todo">○</span>
   <div class="pj-body">
-    <div class="pj-t">七 · 下一程（待启）</div>
+    <div class="pj-t">八 · 下一程（待启）</div>
     <div class="pj-d">古风专项素材（礼制、服化道、器物、节令）、分卷导出 EPUB、全书人名与伏笔一致性自检。</div>
   </div>
 </div>
@@ -684,6 +691,7 @@ body.lang-en .topbar h1{letter-spacing:1px}
 
 <div class="card" style="margin-top:16px">
 <div class="card-title" data-i18n="edTitle">文稿检查 · 旧版编辑器</div>
+<div style="margin:0 0 10px"><button class="btn ghost small" data-sw="backBtn" onclick="goBack()" title="Alt + ←">← 返回上一页</button></div>
 <div id="edDropzone" onclick="document.getElementById('edFileInput').click()" ondragover="event.preventDefault();this.style.borderColor='var(--vermilion)'" ondragleave="this.style.borderColor=''" ondrop="edHandleDrop(event)" style="border:2px dashed var(--ink-faint);border-radius:8px;padding:20px;text-align:center;cursor:pointer;color:var(--ink-mute);font-size:13px;transition:border-color .2s;line-height:1.8">
 <div style="font-size:28px;margin-bottom:6px">📂</div>
 <div data-i18n="edDropHint">拖拽文件到此处，或点击选择文件</div>
@@ -772,12 +780,14 @@ body.lang-en .topbar h1{letter-spacing:1px}
 </button>
 </div>
 
-<script src="./examples.js?v=6"></script>
-<script src="./styles.js?v=6"></script>
-<script src="./sw-lang.js?v=6"></script>
-<script src="./sw-export.js?v=6"></script>
-<script src="./i18n.js?v=6"></script>
-<script src="./gen.js?v=6"></script>
-<script src="./app.js?v=6"></script>
+<script src="./examples.js?v=7"></script>
+<script src="./styles.js?v=7"></script>
+<script src="./sw-lang.js?v=7"></script>
+<script src="./sw-export.js?v=7"></script>
+<script src="./i18n.js?v=7"></script>
+<script src="./name-engine.js?v=7"></script>
+<script src="./gen.js?v=7"></script>
+<script src="./sentence-bank.js?v=7"></script>
+<script src="./app.js?v=7"></script>
 </body>
 </html>

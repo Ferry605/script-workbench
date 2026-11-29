@@ -45,7 +45,10 @@
       ja: 'PDF はレイアウト済み画像ページです。スマホの「ファイル」へ保存、PC で名前を付けて保存、他アプリへ共有できます。文字をコピーしたい場合は TXT / Markdown をご利用ください。大きな作品では進捗を表示します。'
     },
     pdfBtn: { zh: '📕 PDF 成稿', en: '📕 Export PDF', ja: '📕 PDF 書き出し' },
-    pdfScope: { zh: '导出范围', en: 'Scope', ja: '書き出し範囲' }
+    pdfScope: { zh: '导出范围', en: 'Scope', ja: '書き出し範囲' },
+    backBtn: { zh: '← 返回上一页', en: '← Back', ja: '← 前のページへ' },
+    styleCheck: { zh: '📝 文笔体检', en: '📝 Style Check', ja: '📝 文体検査' },
+    planCard: { zh: '🎴 开场 / 收束卡', en: '🎴 Opening / Ending Cards', ja: '🎴 導入 / 結末カード' }
   };
 
   /* 中文原文 → EN / 日本語（自动扫描界面文本，前缀的 emoji / 符号会保留） */
@@ -128,7 +131,12 @@
     ['统一换行符', 'Normalize line breaks', '改行コードを統一'],
     ['将所有换行统一为 LF (Unix格式)', 'Convert all line breaks to LF', '改行をすべて LF に統一'],
     ['关闭', 'Close', '閉じる'],
-    ['查找...', 'Find...', '検索...'], ['替换为...', 'Replace with...', '置換後...']
+    ['查找...', 'Find...', '検索...'], ['替换为...', 'Replace with...', '置換後...'],
+    ['📋 复制报告', '📋 Copy report', '📋 報告をコピー'],
+    ['🎲 换一组', '🎲 Another set', '🎲 別の組'],
+    ['← 返回上一页', '← Back', '← 前のページへ'],
+    ['📝 文笔体检', '📝 Style Check', '📝 文体検査'],
+    ['🎴 开场 / 收束卡', '🎴 Opening / Ending Cards', '🎴 導入 / 結末カード']
   ];
   var TEXT_MAP = {};
   ROWS.forEach(function (r) { TEXT_MAP[r[0]] = { en: r[1], ja: r[2] }; });
