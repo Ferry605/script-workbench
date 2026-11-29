@@ -91,6 +91,16 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
     <div><label>每卷章数</label><input id="fChap" type="number" value="12" min="2" max="60"></div>
     <div><label>每章场景数</label><input id="fScene" type="number" value="4" min="2" max="8"></div>
   </div>
+  <label>笔法风格（吸收高分网文手法）</label>
+  <select id="fPen">
+    <option value="auto">自动匹配（按题材选笔法，推荐）</option>
+    <option value="time">时间苍凉 · 物是人非（穷鬼上下两千年）</option>
+    <option value="emotion">细腻情感 · 生活流（我的23岁女房客）</option>
+    <option value="sacrifice">牺牲蜕变 · 反爽文（神秘复苏）</option>
+    <option value="youth">少年意气 · 压抑爆发（斗破苍穹）</option>
+    <option value="physique">体态气质 · 三维刻画（逆天邪神）</option>
+    <option value="off">关闭（不用专项笔法）</option>
+  </select>
   <label>情节密度</label>
   <select id="fDensity">
     <option value="rich">丰富（主线 + 支线 + 小人物，多线交织）</option>
@@ -107,7 +117,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
     <option value="normal">精修（用词升级 + 标点规范）</option>
     <option value="light">轻修（保留原味）</option>
   </select>
-  <div class="hint" style="margin-top:10px">设定后点「起笔成书」。字数越多耗时越久，20 万字约数秒。开启「丰富 + 小人物高光」会让故事从简到繁、情节多线交织，并穿插让人记得住的配角情节。生成全程在本机完成，不联网、不调用任何 AI 接口。</div>
+  <div class="hint" style="margin-top:10px">设定后点「起笔成书」。字数越多耗时越久，20 万字约数秒。「笔法风格」吸收多部高分网文的描写手法（时间苍凉／细腻情感／牺牲蜕变／少年意气／体态气质），全部为原创句子、只借鉴技法不照搬原文；自动档会按题材搭配。生成全程在本机完成，不联网、不调用任何 AI 接口。</div>
   <div class="row" style="margin-top:14px">
     <button class="btn" id="genBtn" onclick="startGen()">🖋 起笔成书</button>
     <button class="btn ghost" onclick="clearAll()">🗑 重置</button>
@@ -170,6 +180,7 @@ function cfg(){
     scenesPerChapter:parseInt($('fScene').value,10)||4,
     density:$('fDensity')?$('fDensity').value:'rich',
     vignette:$('fVignette')?$('fVignette').value:'on',
+    penStyle:$('fPen')?$('fPen').value:'auto',
     polish:$('fPolish').value
   };
 }

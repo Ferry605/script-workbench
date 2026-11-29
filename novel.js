@@ -228,6 +228,91 @@
     '有人替值夜的人留了一盏灯，灯下压着一张字条：趁热吃。'
   ];
 
+  /* ============================================================
+   * 笔法素材池：吸收高分网文的描写手法，全部为原创句子。
+   * 只借鉴技法（白描/通感/留白/意象复调/压抑—爆发等），不照搬原文。
+   * ============================================================ */
+
+  /* ---- ① 时间苍凉（借鉴《穷鬼上下两千年》长生叙事）——
+   * 手法：物是人非、意象复调、生理反应代替心理、冷峻白描、短句爆破 */
+  const TIME_MARKS = ['一支用了很多年的旧笔', '一枚磨得发亮的铜钱', '一件洗到发白的长衫', '一张卷边的旧照片', '一只缺了口的茶碗', '一条走熟了的老街'];
+  const TIME_SPANS = ['三年', '五年', '十年', '二十年', '许多年', '半辈子'];
+  const TIME_FOLK = ['教他识字的人', '一起躲过雨的人', '那个总坐在门口的老人', '替他留过灯的人', '当年一同赶路的人'];
+  const PEN_TIME = [
+    c => c.tmark + '还在原处，只是当年用它的人，早已不在了。' + c.hero + '伸手碰了碰，指腹上沾了一层薄灰。',
+    c => c.tspan + '过去，' + c.place + '拆了又建，' + c.tfolk + '也换了一茬。只有那点说不清的旧味道，还没散。',
+    c => '后来' + c.hero + '才明白，那天是最后一次。可当时风照旧吹，谁都没回头多看一眼。',
+    c => '他记得那年的雪，记得那人把手拢在袖口里的样子。记了' + c.tspan + '，细节却一点没淡。',
+    c => c.hero + '站在原地，忽然胃里一阵翻涌，蹲下去干呕了两声。什么都没吐出来，眼泪倒先下来了。',
+    c => '有些人不是忽然不见的。是一年少一次见面，再一年少一句问候，最后就只剩清明时多摆的一副碗筷。',
+    c => c.tmark + '换过三回主人，' + c.hero + '每回路过都要看一眼。看的时候什么也不想，就是想看一眼。',
+    c => '活着就是不断目送。' + c.hero + '早已学会不在人前难过，只在夜里，把那件' + c.tmark + '摸一遍。'
+  ];
+
+  /* ---- ② 细腻情感（借鉴《我的23岁女房客》生活流）——
+   * 手法：嘴硬心软的对话、微表情、动作显影、留白不说破 */
+  const SOFT_GESTURES = ['把外套解下来搭在对方肩上', '把碗里的热汤推过去', '伸手把被角掖好', '默默多买了一人的份', '把伞往对方那边倾了倾'];
+  const PEN_EMOTION = [
+    c => c.other + '低着头，声音小得像蚊子叫，只应了一声"嗯"。',
+    c => c.hero + '嘴上数落着，手却' + pick(SOFT_GESTURES, c.pick) + '，动作快得像怕人看见。',
+    c => c.other + '撇了撇嘴，嘴上说不要，转身却把那样东西悄悄收进了口袋。',
+    c => c.other + '的眼眶一下红了，肩膀微微发抖，偏倔着不肯哭出声，只把脸别向一边。',
+    c => '话到一半，' + c.other + '忽然停住，转头看窗外，过了好一会儿才说："没什么。"',
+    c => c.hero + '递过去一杯热水，一个字没说。' + c.other + '接过来，两手捧着，指尖慢慢不抖了。',
+    c => c.other + '问了三遍"你真的没事吗"，' + c.hero + '答了三遍"没事"。第四遍，' + c.other + '不问了，只把灯调暗了一点。',
+    c => '那句话在嘴边转了一圈，又咽回去。最后只是伸手替' + c.hero + '把领口理了理。'
+  ];
+
+  /* ---- ③ 牺牲与蜕变（借鉴《神秘复苏》反爽文逻辑）——
+   * 手法：能力与代价绑定、蜕变要有可见证据、明知必死仍从容、去英雄化 */
+  const PEN_SACRIFICE = [
+    c => '每多用一次那力量，身上就有什么东西永久地少了一块。' + c.hero + '清楚，却从没对谁讲过。',
+    c => '他不再是那个遇事往后缩的人了。变的证据只有一处：那句"我来"，如今他说得比谁都顺口。',
+    c => '所有人都当他怕死。只有他自己知道，他只是把"怕"字压在了"做"字后面。',
+    c => '这一次他没有求谁。他只是把该做的做完，然后站在原地，等那件事落到自己头上。',
+    c => '活下来从不白给。' + c.hero + '付的价钱，是再也睡不成一个整觉。',
+    c => '他从不用"为了谁"这类字眼。可真到有人要挡在他前面时，他总是先一步站出去。',
+    c => '这世上没有不用还的强。' + c.hero + '早已把账算清，只是账本从来不给别人看。',
+    c => '他没有回头。不是不舍不得，是回头只会让接下来那步迈不出去。'
+  ];
+
+  /* ---- ④ 少年意气（借鉴《斗破苍穹》压抑—爆发节奏）——
+   * 手法：受辱立誓、短促宣言、由被轻视到翻盘的闭合循环 */
+  const PEN_YOUTH = [
+    c => '"给我一段时间。"' + c.hero + '把那句话折好收进心里，"到时候，今天这话我原样还给你。"',
+    c => '满屋子的人都在笑，' + c.hero + '也跟着笑。等笑够了，才慢慢站起来，说了句让全场安静下来的话。',
+    c => '他已经退无可退。可越是这样的时候，那背挺得越直。',
+    c => '那些难听的话，他一句都记着。不急着还，只是记着——这是少年人唯一的本钱。',
+    c => '一掌拍下去，桌上的茶碗跳起又落下。' + c.hero + '收回手，掌心还在发麻，脸上却没什么表情。',
+    c => '从被人指着鼻子笑话，到让那批人闭嘴，中间隔着多少个咬牙的夜，只有他自己数得清。',
+    c => '少年人别的没有，就有一口气。咽得下屈辱，就总有一天吐得出来。',
+    c => '他没有喊什么大话。只是把袖子往上挽了挽，走到场子中间，站定。'
+  ];
+
+  /* ---- ⑤ 体态气质（借鉴《逆天邪神》器物—动作—气息三维刻画）——
+   * 手法：极简衣着与极致反差、眼神特写、气息压迫、动态显形 */
+  const PEN_AURA = ['周身像罩着一层化不开的静', '袖口总带一股淡淡的药味', '身上是长年晒出来的暖意', '眉宇间压着一道浅浅的冷', '站定时连呼吸都听不见', '走动时衣角不带一点风'];
+  const PEN_PHYSIQUE = [
+    c => c.focus + '一身' + c.focusCloth + '，没有半点多余饰物，可站在那里，' + c.focusAppearance + '，让人不敢先去看他的脸。',
+    c => '他' + c.focusMark + '，指节分明。就是这双手，' + c.focusHabit + '的时候，谁也拦不住。',
+    c => c.focus + '不说话时，四周像是静了一层。等他开口，那点压迫感才慢慢散开。',
+    c => '那双眼睛很静，静得像封了冻的潭。可' + c.focus + '一抬眼，潭底压着的东西就露了出来。',
+    c => '他没摆半点架子，甚至有些散漫。可身上那股气，让离得近的人不自觉退了半步。',
+    c => c.focusAppearance + '，配着' + c.focusCloth + '，走在人群里本该不起眼。可' + c.focusHabit + '那一下，所有人都看了过来。'
+  ];
+
+  /* ---- 笔法选择映射：auto 按题材自动匹配，也可手动指定 ---- */
+  const PEN_STYLE = {
+    time: 'penTime', emotion: 'penEmotion', sacrifice: 'penSacrifice',
+    youth: 'penYouth', physique: 'penPhysique'
+  };
+  const PEN_BY_GENRE = {
+    '历史': ['penTime', 'penYouth'], '默认': ['penTime', 'penEmotion'],
+    '言情': ['penEmotion', 'penTime'], '都市': ['penEmotion', 'penYouth'],
+    '悬疑': ['penSacrifice', 'penTime'], '科幻': ['penSacrifice', 'penPhysique'],
+    '玄幻': ['penYouth', 'penPhysique'], '武侠': ['penYouth', 'penPhysique']
+  };
+
   /* ---- 镜头意象池：远景 + 留白，暗示事件走向，给读者遐想 ---- */
   const VISTA = {
     '玄幻': [
@@ -397,6 +482,12 @@
     ],
     /* 暖色微光：低谷里的善意与希望，让结构明亮、不压抑 */
     glimmer: GLIMMER.map(function (s) { return function () { return s; }; }),
+    /* 五大笔法句池（原创，吸收高分网文手法） */
+    penTime: PEN_TIME.map(function (s) { return function () { return s; }; }),
+    penEmotion: PEN_EMOTION.map(function (s) { return function () { return s; }; }),
+    penSacrifice: PEN_SACRIFICE.map(function (s) { return function () { return s; }; }),
+    penYouth: PEN_YOUTH.map(function (s) { return function () { return s; }; }),
+    penPhysique: PEN_PHYSIQUE.map(function (s) { return function () { return s; }; }),
     close: [
       c => c.hero + '望着' + c.object + '，心里那点犹豫，终于落了地。',
       c => '这一场忙乱下来，天色已经不早了。',
@@ -454,7 +545,7 @@
         belief: pick(BELIEFS, rnd), unspoken: pick(UNSPOKEN, rnd),
         signNervous: pick(SIGN_NERVOUS, rnd), signLie: pick(SIGN_LIE, rnd),
         signKind: pick(SIGN_KIND, rnd), petPhrase: pick(PETPHRASE, rnd),
-        dream: pick(LITTLE_DREAM, rnd)
+        dream: pick(LITTLE_DREAM, rnd), aura: pick(PEN_AURA, rnd)
       });
     }
     return list;
@@ -559,12 +650,22 @@
     const place = pick(world.places, rnd);
     const sceneCount = cfg.scenesPerChapter;
     const vistaPool = VISTA[cfg.genre] || VISTA['默认'];
+    // 笔法：auto 按题材匹配，手动指定则主用一套 + 一套辅助
+    const ps = cfg.penStyle || 'auto';
+    let activePens;
+    if (ps === 'off') activePens = [];
+    else if (ps === 'auto' || !PEN_STYLE[ps]) activePens = (PEN_BY_GENRE[cfg.genre] || ['penTime', 'penEmotion']).slice();
+    else {
+      const mainPen = PEN_STYLE[ps];
+      const aux = (PEN_BY_GENRE[cfg.genre] || []).filter(function (x) { return x !== mainPen; })[0] || 'penTime';
+      activePens = [mainPen, aux];
+    }
     // 把某个角色的细节展开成 portrait 句所需的字段
     function focusFields(who) {
       return {
         focus: who.name, focusAppearance: who.appearance, focusCloth: who.cloth,
         focusHabit: who.habit, focusVoice: who.voice, focusCarry: who.carry,
-        focusMark: who.mark,
+        focusMark: who.mark, focusAura: who.aura,
         focusBelief: who.belief, focusUnspoken: who.unspoken,
         focusSignNervous: who.signNervous, focusSignLie: who.signLie,
         focusSignKind: who.signKind, focusPet: who.petPhrase, focusDream: who.dream
@@ -580,6 +681,9 @@
       heroBelief: hero.belief, heroUnspoken: hero.unspoken,
       heroSignNervous: hero.signNervous, heroSignLie: hero.signLie, heroSignKind: hero.signKind,
       heroPet: hero.petPhrase, heroDream: hero.dream,
+      // 笔法变量：时间苍凉需要旧物/跨度/故人
+      tmark: pick(TIME_MARKS, rnd), tspan: pick(TIME_SPANS, rnd), tfolk: pick(TIME_FOLK, rnd),
+      activePens: activePens,
       pick: pick
     };
     const scenes = [];
@@ -616,27 +720,39 @@
       while (seen[txt] && guard < 20);
       seen[txt] = 1; return txt;
     }
-    // 场景开头：先铺陈环境，再给一段人物特写，让角色具体可辨
+    const pens = (c.activePens || []).slice();
+    // 场景开头：铺陈环境 → 人物特写 →（按概率）主笔法句，确保任何字数下笔法都能出现
     paras.push(sentence('scene'));
     paras.push(sentence('portrait'));
-    // 主体：场景/镜头/人物灵魂/暖色微光交织，配合动作、心理、对话推进
-    const order = [
+    let pens0 = 0, pens1 = 0;
+    if (pens[0] && rnd() < 0.6) { paras.push(sentence(pens[0])); pens0++; }
+    // 主体：场景/镜头/人物灵魂/暖色微光/笔法句交织，配合动作心理对话推进
+    const baseOrder = [
       'scene', 'detail', 'action', 'soul', 'cinematic', 'inner',
       'dialogue', 'scene', 'glimmer', 'cinematic', 'action', 'turn'
     ];
+    const order = baseOrder.slice();
+    if (pens.length) {
+      order.splice(3, 0, pens[0]);
+      if (pens[1]) order.splice(9, 0, pens[1]);
+    }
     let i = 0, guard = 0;
     let cinematics = 0, souls = 0, glimmers = 0;
+    const isPen = function (k) { return k === 'penTime' || k === 'penEmotion' || k === 'penSacrifice' || k === 'penYouth' || k === 'penPhysique'; };
     while (countChars(paras.join('')) < target && guard < 500) {
       let kind = order[i % order.length];
       if (kind === 'turn') kind = rnd() < 0.5 ? 'transition' : 'dialogue';
-      // 控制密度：空镜≤2、灵魂≤2、微光≤1，点到为止不堆砌
+      // 控制密度：空镜≤2、灵魂≤2、微光≤1、每种笔法≤2，点到为止不堆砌
       if (kind === 'cinematic' && cinematics >= 2) kind = 'detail';
       if (kind === 'soul' && souls >= 2) kind = 'inner';
       if (kind === 'glimmer' && (glimmers >= 1 || rnd() < 0.3)) kind = 'detail';
+      if (kind === pens[0] && pens0 >= 2) kind = 'detail';
+      if (pens[1] && kind === pens[1] && pens1 >= 2) kind = 'detail';
       let s = sentence(kind);
       if (kind === 'cinematic') cinematics++;
       if (kind === 'soul') souls++;
       if (kind === 'glimmer') glimmers++;
+      if (isPen(kind)) { if (kind === pens[0]) pens0++; else pens1++; }
       // 组段：把 1-3 句拼成一段
       let para = s;
       if (rnd() < 0.55) {
@@ -748,6 +864,7 @@
     cfg.scenesPerChapter = Math.max(2, Math.min(8, parseInt(cfg.scenesPerChapter, 10) || 4));
     cfg.tone = cfg.tone || '写实';
     cfg.vignette = cfg.vignette || 'on';   // on 常规 / few 少量 / off 关闭
+    cfg.penStyle = cfg.penStyle || 'auto'; // auto/time/emotion/sacrifice/youth/physique/off
 
     function report(stage, pct, extra) {
       if (progress) progress(Object.assign({ stage: stage, pct: Math.round(pct * 100) }, extra || {}));
@@ -795,7 +912,7 @@
         title: cfg.title, genre: cfg.genre, theme: cfg.theme, tone: cfg.tone,
         author: cfg.author || '', created: Date.now(),
         words: countChars(fullText), chapters: total, volumes: cfg.volumes,
-        targetWords: cfg.targetWords
+        targetWords: cfg.targetWords, penStyle: cfg.penStyle
       },
       world: world, characters: chars, outline: outline,
       chapters: chapters, fullText: fullText, version: 2
