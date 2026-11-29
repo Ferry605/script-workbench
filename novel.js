@@ -340,6 +340,257 @@
     c => '最暖的事往往很小：一杯热水，一句"我在"，一盏没关的灯。'
   ];
 
+  /* ============================================================
+   * 二十部高分网文 · 六维吸收库
+   * 只提炼笔法／情感／思想／设定／人物原型／剧情框架，全部原创重写，
+   * 不照搬任何原句。生成时按题材挑选 2~4 部融入世界、人物、大纲与正文。
+   * ============================================================ */
+  const MASTERWORKS = [
+    { name: '诡秘之主', genre: '悬疑', tags: ['序列', '谜题嵌套', '克苏鲁', '蒸汽朋克'],
+      pen: [
+        c => '他翻开那本旧笔记，第三页写着一行小字：如果你看到这里，说明已经迟了。' + c.hero + '抬头看了眼钟，分针正压在那一格上。',
+        c => '所有线索都指向同一个名字，可那个名字在很多年前就被划掉了。' + c.hero + '用指腹顺着划痕摸过去，纸面毛了一片。'
+      ],
+      emotion: [c => '他没有哭，只是把眼镜摘下来擦了很久，擦到最后才发现镜片上根本没有水气。'],
+      thought: ['世界从不缺秘密，缺的是愿意把秘密看到底的人', '看似偶然的线索，都是有人刻意留下的必然'],
+      setting: { places: ['灰雾笼罩的老宅', '挂满铜管的地下工坊', '雾都旧钟楼'], factions: ['隐秘结社', '调查局'], power: ['序列', '封印物', '仪式'], objects: ['一本写满批注的笔记', '一枚刻着陌生纹路的银币'] },
+      character: { trait: ['遇事先退半步，退完却把每一步都算清'], belief: ['他相信一切都有代价，唯独不肯承认自己也在价目表上'], dream: ['弄清那个被划掉的名字'] },
+      frame: { early: [c => '一件不起眼的怪事，被' + c.hero + '记进了本子'], mid: [c => '线索拼出一个名字，而那个名字早已被划去'], late: [c => '真相掀开一角，背后还压着更大的一层'], hook: [c => '本子翻到最后一页，只有一句：别相信记忆'] }
+    },
+    { name: '凡人修仙传', genre: '玄幻', tags: ['凡人流', '资源算计', '拟真修仙'],
+      pen: [
+        c => c.hero + '把那枚丹药掰成两半，先服了一半，坐等一个时辰。没有异样，才把另一半也吃了。',
+        c => '这本功法他翻了三遍，第三遍仍只记前两页。剩下的，得用一次真实的险境去换。'
+      ],
+      emotion: [c => '他望着那具倒下的身影，站了很久，最后只是弯腰把对方手里的储物袋解了下来。'],
+      thought: ['修为可以慢慢堆，命只有一条', '机会不是等来的，是算出来的'],
+      setting: { places: ['灵矿', '坊市', '门派药园'], factions: ['中小世家', '散修联盟'], power: ['灵石', '丹药', '符箓'], objects: ['一只旧储物袋', '一瓶编号模糊的丹药'] },
+      character: { trait: ['精于计算，从不肯多花一枚灵石'], belief: ['他信奉"稳"，宁可慢三步也不赌一次'], dream: ['攒够资源，换一次真正的选择权'] },
+      frame: { early: [c => c.hero + '凭一次谨慎，躲过了本该必死的一劫'], mid: [c => '一笔资源交易，把' + c.hero + '卷进了更大的局'], late: [c => '所有人都在抢的秘境，' + c.hero + '却先看出了陷阱'], hook: [c => '袋底那枚令牌，印证了一桩早该结束的旧账'] }
+    },
+    { name: '遮天', genre: '玄幻', tags: ['宏大宇宙', '群像', '问天式悲壮'],
+      pen: [
+        c => '九具龙尸拖着一口铜棺从星海深处驶来，' + c.hero + '站在荒野上，只觉得天地忽然小了。',
+        c => '那座古殿沉默了十万年，灯还亮着。守灯的人，早成了一堆白骨。'
+      ],
+      emotion: [c => '他们举杯敬那段回不去的岁月，酒还没喝完，身边的人就一个个不见了。'],
+      thought: ['岁月悠悠，谁能永生', '既然天地不仁，便自己走出一条路'],
+      setting: { places: ['生命禁区', '上古帝陵', '荒古圣山'], factions: ['太古族', '圣地', '荒古世家'], power: ['帝兵', '神源', '道纹'], objects: ['一块染血的帝兵残片', '一枚封着旧魂的玉坠'] },
+      character: { trait: ['明知不可为，偏要问一句凭什么'], belief: ['他信人定胜天，哪怕只胜一步'], dream: ['回到那个再也回不去的故乡'] },
+      frame: { early: [c => '一次天降异象，把' + c.hero + '从凡人变成了棋子'], mid: [c => '禁区开启，各路人马在同一片废墟里相遇'], late: [c => '远古的真相揭开，所有人都要为它付账'], hook: [c => '星空深处，又一口铜棺缓缓驶来'] }
+    },
+    { name: '全职高手', genre: '都市', tags: ['群像', '团队竞技', '低谷反弹'],
+      pen: [
+        c => '替补席上那人把外套搭在椅背，手指在桌沿敲了三下——第三节该换了，他一直数着。',
+        c => '全场都在喊那个名字，' + c.hero + '却只盯着计分板Last一栏，像在算一道题。'
+      ],
+      emotion: [c => '他们没说什么煽情的话，只是在下场前，把彼此的球衣袖子都扯平了。'],
+      thought: ['低谷不是终点，是重新开始的坐标', '真正的强大，是让身边的人也变强'],
+      setting: { places: ['训练基地', '旧网吧', '联赛赛场'], factions: ['俱乐部', '赞助商', '老队友圈'], power: ['战术', '手速', '经验'], objects: ['一副磨掉漆的护腕', '一张写满战术的旧纸'] },
+      character: { trait: ['话不多，却记得每个人的习惯'], belief: ['他相信团队胜过个人天才'], dream: ['把散了的人重新聚起来'] },
+      frame: { early: [c => c.hero + '从最底层重新开始，手里只剩一双手'], mid: [c => '一支临时拼起的队伍，开始赢下不该赢的比赛'], late: [c => '昔日对手站到同一边，局面彻底改写'], hook: [c => '名单上最后一个名字被划掉，轮到新人上场'] }
+    },
+    { name: '雪中悍刀行', genre: '武侠', tags: ['江湖庙堂双线', '写意群像', '藏拙'],
+      pen: [
+        c => '那人牵着劣马慢慢走，腰间一刀连鞘都旧了。可城门口的老卒看了，默默把路让开。',
+        c => '庙堂上的一封急报，和江湖里的一场雪，落在了同一天。'
+      ],
+      emotion: [c => '他替老卒把酒斟满，自己却只沾了沾唇——这一杯，是敬那些没能回来的人。'],
+      thought: ['江湖不在远处，在人的抉择里', '最锋利的刀，往往藏在最旧的鞘中'],
+      setting: { places: ['边关城墙', '江湖客栈', '世家府邸'], factions: ['宗室', '藩镇', '隐世高手'], power: ['刀谱', '内力', '旧部'], objects: ['一壶灌了雪的老酒', '一枚褪色的虎符'] },
+      character: { trait: ['装作纨绔，心里比谁都清楚'], belief: ['他信人情，也信人情背后的刀'], dream: ['护住那片总被人惦记的土地'] },
+      frame: { early: [c => c.hero + '被所有人当成废物，只有老仆悄悄摇头'], mid: [c => '江湖与庙堂的线，在同一个夜晚交叉'], late: [c => '旧部重聚，刀锋所指却不再是敌人'], hook: [c => '城门开时，雪里站着一位不请自来的人'] }
+    },
+    { name: '盗墓笔记', genre: '悬疑', tags: ['探险', '第一人称', '兄弟情', '留白'],
+      pen: [
+        c => '手电照过去，墓壁上有一行字。' + c.hero + '认得那笔迹，因为那是自己很多年前写的。',
+        c => '地图到这里就断了，剩下的路，是有人用脚印替他踩出来的。'
+      ],
+      emotion: [c => '他把最后一口氧气让了出去，自己贴着石壁往下滑，心里只想着那人别回头。'],
+      thought: ['有些路，走进去就再也回不来', '真正的恐惧，是发现自己早就在局中'],
+      setting: { places: ['塌陷的甬道', '积水墓室', '深山禁地'], factions: ['老九门后人', '雇佣队', '守墓人'], power: ['罗盘', '洛阳铲', '旧笔记'], objects: ['半截蜡烛', '一张手绘地图'] },
+      character: { trait: ['嘴上说着不来，脚步却比谁都快'], belief: ['他信约定，哪怕那约定没人记得'], dream: ['弄清那个始终没有答案的问题'] },
+      frame: { early: [c => '一封没有署名的话，把' + c.hero + '重新拉回旧地'], mid: [c => '三人队伍在地下失散，各走各的路'], late: [c => '门后站着的人，是以为早死了的那个'], hook: [c => '笔记的最后一页，写着今天的日期'] }
+    },
+    { name: '诛仙', genre: '玄幻', tags: ['古典仙侠', '宿命正邪', '遗憾'],
+      pen: [
+        c => '那口古井映不出人影，只映出' + c.hero + '很多年前的一句玩笑话。',
+        c => '正道的高墙上，刻着一段谁也不肯提的旧事。风一吹，灰落进了眼睛。'
+      ],
+      emotion: [c => '她没有回头，只把手里的铃铛放在石阶上。那声音后来响了很久，没人知道是谁在摇。'],
+      thought: ['天地不仁，万物不过刍狗', '正邪之间，隔着的往往只是一念'],
+      setting: { places: ['古井', '诛仙台', '碧瑶潭'], factions: ['名门正派', '魔教', '隐世一脉'], power: ['剑诀', '符箓', '灵兽'], objects: ['一只旧铃铛', '一截断剑'] },
+      character: { trait: ['身份注定被误解，却从不解释'], belief: ['他信人心比法术更靠不住'], dream: ['回到还没有发生那件事的时候'] },
+      frame: { early: [c => c.hero + '被逐出师门，只带走一柄旧剑'], mid: [c => '正邪两道同时找上门，要一个答案'], late: [c => '真相揭开，代价却落在最无辜的人身上'], hook: [c => '井水里浮出一张脸，和当年一模一样'] }
+    },
+    { name: '庆余年', genre: '历史', tags: ['权谋', '现代思想', '轻松幽默'],
+      pen: [
+        c => '满屋子人都在讲规矩，' + c.hero + '却笑了笑，把那本律例翻到了最没人看的一页。',
+        c => '朝堂上吵了半个时辰，真正决定这件事的人，此刻正在后院喂鱼。'
+      ],
+      emotion: [c => '老爷子把茶盏往桌上一搁，骂了一句，转身却替他把披风系紧了。'],
+      thought: ['规矩是给人守的，也是给人绕的', '权力最大的时候，往往最像一个笑话'],
+      setting: { places: ['宫墙之内', '京都街巷', '江南别院'], factions: ['皇族', '世家', '监察院'], power: ['权柄', '密档', '人情'], objects: ['一份泛黄的密档', '一枚不起眼的腰牌'] },
+      character: { trait: ['满嘴玩笑，心里比谁都清醒'], belief: ['他信人得先活着，才谈得上理想'], dream: ['弄清自己为何来到这里'] },
+      frame: { early: [c => c.hero + '在饭桌上随口一句话，惊动了整座城'], mid: [c => '两股势力同时拉拢，他谁也没答应'], late: [c => '旧案翻到最后，翻出了自己人的名字'], hook: [c => '那封密信落款处，写着最不该出现的人'] }
+    },
+    { name: '琅琊榜', genre: '历史', tags: ['权谋复仇', '病弱谋士', '赤子忠义'],
+      pen: [
+        c => '那盏炭盆烧了一夜，' + c.hero + '的手始终没暖过来。案上的棋局，却已收了半盘。',
+        c => '所有人都以为他在养病，只有他自己知道，这盘棋从七年前就开始下了。'
+      ],
+      emotion: [c => '他撑着要起身，手被按住。那人什么也没说，只把他的袖口重新掖好。'],
+      thought: ['机关算尽，为的是还一个清白', '最锋利的复仇，是让对方亲手认输'],
+      setting: { places: ['深宫', '侯府', '梅园'], factions: ['朝臣', '旧部', '江湖情报网'], power: ['人脉', '旧案卷宗', '声望'], objects: ['一卷翻烂的旧案', '一枚朱印'] },
+      character: { trait: ['病骨支离，眼神却从没软过'], belief: ['他信清白终究要有人讨回来'], dream: ['把那桩旧案翻到日光底下'] },
+      frame: { early: [c => c.hero + '以最不起眼的身份回到京城'], mid: [c => '每一步都算好，唯独漏算了一个人'], late: [c => '棋子全部落定，执棋的人却已油尽灯枯'], hook: [c => '案卷最后一页，压着一封没送出的信'] }
+    },
+    { name: '斗罗大陆', genre: '玄幻', tags: ['学院竞技', '团队成长', '天赋与努力'],
+      pen: [
+        c => '武魂台亮起时，' + c.hero + '摊开手心，那东西并不起眼，却在全场引起了骚动。',
+        c => '七个人站成一排，谁也没说话。可他们同时向前迈了一步，地面就震了一下。'
+      ],
+      emotion: [c => '输掉那场之后，他们没互相埋怨，只是把队服叠好，放回了柜子最里面。'],
+      thought: ['天赋决定起点，伙伴决定终点', '被看轻的人，最懂得怎么赢'],
+      setting: { places: ['学院斗魂场', '魂兽森林', '铁匠铺'], factions: ['学院', '武魂殿', '宗族'], power: ['魂环', '武魂', '魂导器'], objects: ['一枚魂环结晶', '一本皱巴巴的战术册'] },
+      character: { trait: ['被判定为废物，却偏要站上最强的场'], belief: ['他信努力可以追上天赋'], dream: ['让曾经笑他的人闭嘴'] },
+      frame: { early: [c => c.hero + '被断言没有前途，却收到一张入学通知'], mid: [c => '一支残缺的队伍，一路打进决赛'], late: [c => '最强的对手，竟是失散多年的亲人'], hook: [c => '庆功宴后，那枚魂环忽然裂了一道缝'] }
+    },
+    { name: '吞噬星空', genre: '科幻', tags: ['宇宙升级', '家族', '视野扩张'],
+      pen: [
+        c => '从舷窗望出去，那颗星球小得像一粒沙。' + c.hero + '忽然想起，自己曾为一条街的输赢争了三年。',
+        c => '战斗机器人停在半空，胸口那盏灯由蓝转红。留给他的时间，只剩三秒。'
+      ],
+      emotion: [c => '他把家人的影像调出来看了很久，然后关掉屏幕，转身走进舱门。'],
+      thought: ['站得越高，越知道自己的渺小', '活下去，本身就是最大的野心'],
+      setting: { places: ['轨道电梯', '荒星', '虚拟战斗舱'], factions: ['星际财团', '地球联盟', '异族'], power: ['基因药水', '机甲', '精神念力'], objects: ['一枚家族徽章', '一块磨损的战斗芯片'] },
+      character: { trait: ['把每一天都当成最后一天来练'], belief: ['他信实力才是唯一通用的语言'], dream: ['让家人再也不用躲'] },
+      frame: { early: [c => '一场意外，让' + c.hero + '看见了地球之外的世界'], mid: [c => '资源争夺战里，他第一次为家族出手'], late: [c => '更大的威胁降临，所有旧账都变得不重要'], hook: [c => '深空传回一段信号，用的是失传的语言'] }
+    },
+    { name: '神墓', genre: '玄幻', tags: ['悲壮逆天', '远古秘辛', '复活'],
+      pen: [
+        c => '他从墓中爬出来，天还是那片天，只是认识的人都成了传说。',
+        c => '万古之前的刻痕还在石壁上，一笔一划，都像在质问后来的人。'
+      ],
+      emotion: [c => '他跪在那座空坟前，把酒洒了一半，另一半留着——等那个再也不会回来的人。'],
+      thought: ['待到天崩地裂，吾辈逆天而行', '死者不属于过去，属于记得他们的人'],
+      setting: { places: ['神墓群', '远古战场', '禁地'], factions: ['古族', '邪道', '守墓人'], power: ['神兵', '古阵', '血脉'], objects: ['一块刻字的墓碑', '一缕不肯散的残魂'] },
+      character: { trait: ['从死亡里回来，什么都不怕了'], belief: ['他信债总要有人还'], dream: ['弄清自己为何能活过来'] },
+      frame: { early: [c => c.hero + '从一座古墓里醒来，发现世界已经换了模样'], mid: [c => '远古秘辛露头，各路人马争相灭口'], late: [c => '真相指向天穹之上，所有人都成了祭品'], hook: [c => '墓碑上的名字，忽然多了一个'] }
+    },
+    { name: '搜神记', genre: '武侠', tags: ['古雅文笔', '山海经重构', '上古神话'],
+      pen: [
+        c => '大荒的风带着腥气，' + c.hero + '站在山脊上，看见群兽像潮水一样退开。',
+        c => '那株古树活了千年，今夜第一次落叶。有人在树下等一场不会来的约。'
+      ],
+      emotion: [c => '她把最后一壶水留给了他，自己转身走进风里，衣袂上全是旧年的霜。'],
+      thought: ['山海之大，容不下一个承诺', '古人所谓神，不过是走得更远的人'],
+      setting: { places: ['大荒山泽', '古神祭祀地', '东海之滨'], factions: ['八族', '巫祝', '逐鹿者'], power: ['图腾', '巫术', '古兽'], objects: ['一枚兽骨符', '一卷残破的山海图'] },
+      character: { trait: ['言语古奥，行动却极快'], belief: ['他信诺言重于性命'], dream: ['走到山海图的尽头'] },
+      frame: { early: [c => '一部残图，把' + c.hero + '引向大荒深处'], mid: [c => '各族为一件古物开战，真相却指向天外'], late: [c => '神祇现世，凡人才明白自己从未被看见'], hook: [c => '图的背面，画着一片不属于这片天地的海'] }
+    },
+    { name: '佛本是道', genre: '玄幻', tags: ['洪荒流', '封神量劫', '宏大体系'],
+      pen: [
+        c => '紫霄宫的钟声隔着万千世界传来，' + c.hero + '抬头，看见天边有一道裂隙正在合拢。',
+        c => '那场量劫过去很久了，可战场上的血，至今没干。'
+      ],
+      emotion: [c => '他送走最后一个弟子，转身把山门合上。这一关，他打算一个人守。'],
+      thought: ['天道之下，众生皆为棋子', '既然要被算计，不如自己执棋'],
+      setting: { places: ['洪荒荒野', '紫霄宫', '幽冥血海'], factions: ['阐截二教', '妖族', '散修'], power: ['法宝', '道基', '因果'], objects: ['一枚先天灵宝碎片', '一卷记满因果的竹简'] },
+      character: { trait: ['看似与世无争，实则步步抢占先机'], belief: ['他信因果比拳头更狠'], dream: ['在量劫里活到最后'] },
+      frame: { early: [c => c.hero + '无意间卷入一场关乎量劫的争斗'], mid: [c => '各方大能纷纷落子，他发现自己只是棋盘一角'], late: [c => '旧怨总爆发，天道也未能置身事外'], hook: [c => '竹简最后一行写：下一劫，从此刻起'] }
+    },
+    { name: '飘邈之旅', genre: '玄幻', tags: ['修真开山', '境界体系', '星际修真'],
+      pen: [
+        c => '他盘膝坐在孤星上，四周没有一丝声响。突破的那一刻，连星光都暗了一暗。',
+        c => '那枚玉简里只有十二个字，' + c.hero + '读了十年，才敢动第一笔。'
+      ],
+      emotion: [c => '分别时他们互道保重，谁都知道，这一别可能就是几个星系的距离。'],
+      thought: ['境界越高，越明白自己知道得太少', '修行是无尽的远行，没有终点'],
+      setting: { places: ['修真星域', '洞府', '星际传送阵'], factions: ['修真门派', '散修同盟', '古老传承'], power: ['境界', '飞剑', '丹药'], objects: ['一枚玉简', '一柄无名飞剑'] },
+      character: { trait: ['喜欢把复杂的事写成最简单的口诀'], belief: ['他信每一步都算数'], dream: ['走到传说中的那片星域'] },
+      frame: { early: [c => '一次偶然的传送，把' + c.hero + '送到了陌生星域'], mid: [c => '为一件传承物，他与旧识站在了对面'], late: [c => '秘境深处藏着关于"上来"的答案'], hook: [c => '玉简忽然多出一行不属于他的字'] }
+    },
+    { name: '求魔', genre: '玄幻', tags: ['压抑悲壮', '宿命抗争', '代价'],
+      pen: [
+        c => '他把那盏灯吹灭，黑暗里只剩自己的呼吸。明天要付的代价，今夜先预支一半。',
+        c => '所有人都以为他得到了想要的，只有' + c.hero + '知道，那东西是用什么换来的。'
+      ],
+      emotion: [c => '他笑了一下，那笑里没有半点高兴——只是终于可以不用再装了。'],
+      thought: ['命是拿来逆的，不是拿来认的', '得到的同时，就已经开始失去'],
+      setting: { places: ['蛮荒圣地', '祭坛', '幽暗深渊'], factions: ['古宗', '邪修', '宿命之敌'], power: ['血契', '古符', '残魂'], objects: ['一枚刻满字的骨牌', '一盏长明的旧灯'] },
+      character: { trait: ['把痛苦咽下去，连眉头都不皱'], belief: ['他信命运可以被篡改'], dream: ['把失去的一样样拿回来'] },
+      frame: { early: [c => c.hero + '被迫签下一纸契约，从此再无退路'], mid: [c => '每一次变强，都伴随着一次不可逆的失去'], late: [c => '宿命摊牌，他终于看清幕后那只手'], hook: [c => '骨牌上最后一道刻痕，恰好是今天'] }
+    },
+    { name: '赘婿', genre: '历史', tags: ['商战家族', '市井烟火', '成长'],
+      pen: [
+        c => '账房里的算盘打了半宿，' + c.hero + '把最后一粒珠子拨回去——这一笔，得让对方先看见。',
+        c => '街上的人只看见他今日风光，没人记得他当初是从后门进的这家门。'
+      ],
+      emotion: [c => '她把刚温好的酒推过来，低声说了句"慢点"，语气像在说一件顶天大的事。'],
+      thought: ['生意是人情，人情也是生意', '从一个被看轻的位置，也能把局面翻过来'],
+      setting: { places: ['老街商铺', '后宅院落', '码头货栈'], factions: ['商号', '家族', '官府'], power: ['契约', '人脉', '账目'], objects: ['一本翻烂的账册', '一枚旧式算盘'] },
+      character: { trait: ['账算得极清，人情却从不糊涂'], belief: ['他信先立住脚，再谈别的'], dream: ['让这一家人都能挺直腰板'] },
+      frame: { early: [c => c.hero + '以一个最尴尬的身份，踏进了这户人家'], mid: [c => '一笔生意，让所有人重新打量他'], late: [c => '家族旧账被翻出，他成了唯一能收拾的人'], hook: [c => '账册最后一页，记着一笔谁都没提过的支出'] }
+    },
+    { name: '间客', genre: '科幻', tags: ['机甲', '自由与秩序', '个人坚持'],
+      pen: [
+        c => '驾驶舱里安静得只剩下心跳，' + c.hero + '数到三，把手推了上去。',
+        c => '议会在表决一件大事，而真正的决定，早已在几千公里外的一间机库里做出。'
+      ],
+      emotion: [c => '他把那枚旧徽章别回胸口，什么也没解释——懂的人自然懂。'],
+      thought: ['自由从来不是免费的', '一个人也可以对抗一整套秩序'],
+      setting: { places: ['机库', '轨道议会', '边境殖民星'], factions: ['议会', '财团', '独立势力'], power: ['机甲', '加密通讯', '身份认证'], objects: ['一枚磨损的徽章', '一段被删改的飞行记录'] },
+      character: { trait: ['认准的事，谁劝都不回头'], belief: ['他信总有些东西不能交易'], dream: ['把被夺走的答案要回来'] },
+      frame: { early: [c => c.hero + '被人当作棋子送去执行一趟必死任务'], mid: [c => '他发现所谓任务，只是一桩更大交易的一环'], late: [c => '一个人对着整套秩序，选择了不让步'], hook: [c => '飞行记录被恢复，上面的时间对不上'] }
+    },
+    { name: '将夜', genre: '玄幻', tags: ['书院', '烟火气', '大道'],
+      pen: [
+        c => '书院的晨钟敲了三下，' + c.hero + '才从树上下来，衣角沾着一片没化的霜。',
+        c => '那盏灯在窗里亮了很多年，今夜忽然灭了。山下的人抬头看了一眼，继续赶路。'
+      ],
+      emotion: [c => '夫子把碗里的茶喝干净，笑着说：去吧，那边有人等你。这一笑，把许多年的心事都笑没了。'],
+      thought: ['大道就在烟火里', '有些事不必赢，只要问心无愧'],
+      setting: { places: ['书院', '长安城', '荒原'], factions: ['书院', '朝廷', '冥王一脉'], power: ['大道', '符箓', '坐骑'], objects: ['一盏旧灯', '一本被翻卷的讲义'] },
+      character: { trait: ['看着散漫，关键时刻从不缺席'], belief: ['他信人间烟火胜过天上大道'], dream: ['护住书院那扇一直开着的门'] },
+      frame: { early: [c => c.hero + '被书院收留，成了最不像弟子的弟子'], mid: [c => '一桩旧案把书院和朝廷同时卷进来'], late: [c => '天上的人终于低头，凡人却不肯让路'], hook: [c => '那盏灯重新亮起时，山下多了一串脚印'] }
+    },
+    { name: '回到明朝当王爷', genre: '历史', tags: ['历史穿越', '朝堂市井', '经略天下'],
+      pen: [
+        c => '朝会上吵成一锅粥，' + c.hero + '却低头看着鞋尖——昨晚他已把答案写进了另一份折子。',
+        c => '市井里的吆喝声传进院子里，和远处的边报混在一起，听起来像两个时代。'
+      ],
+      emotion: [c => '老夫人把一碗热汤端上来，说了句"先喝口热的"，语气像在替他把整座朝堂都挡在门外。'],
+      thought: ['时势造人，人也能造时势', '想改变天下，先得让身边的人吃饱饭'],
+      setting: { places: ['皇城', '边镇', '江南市井'], factions: ['皇族', '文官集团', '边军'], power: ['奏折', '兵权', '粮道'], objects: ['一封未发的奏折', '一枚边关的旧印'] },
+      character: { trait: ['看着随和，手里却攥着旁人没有的筹码'], belief: ['他信先把事做成，再谈规矩'], dream: ['让这座城不再怕边关的烽火'] },
+      frame: { early: [c => c.hero + '以一个不起眼的身份，卷进了朝堂的漩涡'], mid: [c => '一件小事办得漂亮，从此再难脱身'], late: [c => '边关与朝堂同时告急，他必须选一边'], hook: [c => '那份没发出的奏折，被人悄悄递到了御案上'] }
+    }
+  ];
+
+  /* 按题材挑选 2~4 部：优先同题材，其余跨题材取经 */
+  function pickMasters(cfg) {
+    const rnd = mulberry32(hashSeed('masters' + cfg.title + cfg.genre + (cfg.theme || '')));
+    const mode = cfg.masterStyle || 'on';
+    if (mode === 'off') return [];
+    const n = mode === 'deep' ? 4 : 2;
+    const same = MASTERWORKS.filter(function (m) { return m.genre === cfg.genre; });
+    const rest = MASTERWORKS.filter(function (m) { return m.genre !== cfg.genre; });
+    const picked = [];
+    if (same.length) picked.push(same[Math.floor(rnd() * same.length)]);
+    while (picked.length < n && rest.length) picked.push(rest.splice(Math.floor(rnd() * rest.length), 1)[0]);
+    return picked;
+  }
+  function masterLinesFor(masters) {
+    const out = [];
+    masters.forEach(function (m) {
+      m.pen.forEach(function (f) { out.push(f); });
+      m.emotion.forEach(function (f) { out.push(f); });
+      m.thought.forEach(function (s) { out.push(function () { return s; }); });
+    });
+    return out;
+  }
+
   /* ---- 笔法选择映射：auto 按题材自动匹配，也可手动指定 ---- */
   const PEN_STYLE = {
     time: 'penTime', emotion: 'penEmotion', sacrifice: 'penSacrifice',
@@ -552,13 +803,25 @@
   function buildWorld(cfg) {
     const g = GENRES[cfg.genre] || GENRES['默认'];
     const rnd = mulberry32(hashSeed(cfg.title + cfg.genre + (cfg.theme || '')));
+    const masters = cfg._masters || [];
+    // 六维吸收①：把选中作品的设定元素并入世界素材池
+    const places = g.places.slice(), factions = g.factions.slice(),
+      power = g.power.slice(), objects = g.objects.slice(), conflicts = g.conflict.slice();
+    masters.forEach(function (m) {
+      const s = m.setting;
+      if (s.places) s.places.forEach(function (x) { places.push(x); });
+      if (s.factions) s.factions.forEach(function (x) { factions.push(x); });
+      if (s.power) s.power.forEach(function (x) { power.push(x); });
+      if (s.objects) s.objects.forEach(function (x) { objects.push(x); });
+    });
     return {
       genre: cfg.genre,
-      places: pickN(g.places, Math.min(4, g.places.length), rnd),
-      factions: pickN(g.factions, Math.min(3, g.factions.length), rnd),
-      power: g.power, conflicts: g.conflict,
-      objects: pickN(g.objects, Math.min(3, g.objects.length), rnd),
-      tone: cfg.tone || '写实', theme: cfg.theme || '关于选择与担当'
+      places: pickN(places, Math.min(5, places.length), rnd),
+      factions: pickN(factions, Math.min(4, factions.length), rnd),
+      power: power, conflicts: conflicts,
+      objects: pickN(objects, Math.min(4, objects.length), rnd),
+      tone: cfg.tone || '写实', theme: cfg.theme || '关于选择与担当',
+      masters: masters.map(function (m) { return m.name; })
     };
   }
   function makeName(rnd, used) {
@@ -571,9 +834,12 @@
     count = Math.max(3, Math.min(8, count || 5));
     const rnd = mulberry32(hashSeed('chars' + cfg.title + cfg.genre));
     const used = {}, list = [];
+    const masters = cfg._masters || [];
     for (let i = 0; i < count; i++) {
       const isHero = i === 0;
-      list.push({
+      // 六维吸收②：人物内核取自选中作品的人物原型
+      const mold = masters.length ? masters[i % masters.length].character : null;
+      const c = {
         id: 'c' + i, name: makeName(rnd, used),
         role: isHero ? '主角' : pick(ROLES, rnd),
         trait: pick(TRAITS, rnd), desire: pick(DESIRES, rnd), flaw: pick(FLAWS, rnd),
@@ -586,7 +852,14 @@
         signNervous: pick(SIGN_NERVOUS, rnd), signLie: pick(SIGN_LIE, rnd),
         signKind: pick(SIGN_KIND, rnd), petPhrase: pick(PETPHRASE, rnd),
         dream: pick(LITTLE_DREAM, rnd), aura: pick(PEN_AURA, rnd)
-      });
+      };
+      if (mold) {
+        if (mold.trait && mold.trait.length) c.trait = pick(mold.trait, rnd);
+        if (mold.belief && mold.belief.length && (isHero || rnd() < 0.5)) c.belief = pick(mold.belief, rnd);
+        if (mold.dream && mold.dream.length && rnd() < 0.6) c.dream = pick(mold.dream, rnd);
+        c.mold = masters[i % masters.length].name;
+      }
+      list.push(c);
     }
     return list;
   }
@@ -638,6 +911,21 @@
       '在最冷的那场雨里，有人递来了一把伞'
     ];
     const folks = LITTLE_FOLKS[cfg.genre] || LITTLE_FOLKS['默认'];
+
+    // 六维吸收③：把选中作品的剧情框架桥段并入各阶段情节池
+    const frameCtx = {
+      hero: chars[0].name, other: (chars[1] || chars[0]).name,
+      object: world.objects[0], place: world.places[0], theme: world.theme
+    };
+    (cfg._masters || []).forEach(function (m) {
+      [['early', EARLY], ['mid', MID], ['late', LATE], ['hook', HOOKS]].forEach(function (pair) {
+        const lines = m.frame[pair[0]] || [];
+        lines.forEach(function (f) {
+          const txt = typeof f === 'function' ? f(frameCtx) : f;
+          if (txt) pair[1].push(txt);
+        });
+      });
+    });
 
     for (let v = 0; v < volumes; v++) {
       const phase = Math.min(3, Math.floor(v / volumes * 4));
@@ -699,6 +987,11 @@
     else if (ps === 'dragon') activePens = ['penDragon', genreMain];
     else if (ps === 'auto' || !PEN_STYLE[ps]) activePens = [genreMain, 'penDragon'];
     else activePens = [PEN_STYLE[ps], 'penDragon'];
+    // 六维吸收④：选中作品的笔法/情感/思想句作为额外笔法池参与正文
+    if (ps !== 'off' && cfg._masters && cfg._masters.length) {
+      SENTENCES.penMaster = masterLinesFor(cfg._masters);
+      activePens.push('penMaster');
+    }
     // 把某个角色的细节展开成 portrait 句所需的字段
     function focusFields(who) {
       return {
@@ -763,8 +1056,8 @@
     // 场景开头：铺陈环境 → 人物特写 →（按概率）主笔法句，确保任何字数下笔法都能出现
     paras.push(sentence('scene'));
     paras.push(sentence('portrait'));
-    let pens0 = 0, pens1 = 0;
-    if (pens[0] && rnd() < 0.6) { paras.push(sentence(pens[0])); pens0++; }
+    const penCount = {};
+    if (pens[0] && rnd() < 0.6) { paras.push(sentence(pens[0])); penCount[pens[0]] = 1; }
     // 主体：场景/镜头/人物灵魂/暖色微光/笔法句交织，配合动作心理对话推进
     const baseOrder = [
       'scene', 'detail', 'action', 'soul', 'cinematic', 'inner',
@@ -774,10 +1067,11 @@
     if (pens.length) {
       order.splice(3, 0, pens[0]);
       if (pens[1]) order.splice(9, 0, pens[1]);
+      if (pens[2]) order.splice(11, 0, pens[2]);
     }
     let i = 0, guard = 0;
     let cinematics = 0, souls = 0, glimmers = 0;
-    const isPen = function (k) { return k === 'penTime' || k === 'penEmotion' || k === 'penSacrifice' || k === 'penYouth' || k === 'penPhysique' || k === 'penDragon'; };
+    const isPen = function (k) { return k === 'penTime' || k === 'penEmotion' || k === 'penSacrifice' || k === 'penYouth' || k === 'penPhysique' || k === 'penDragon' || k === 'penMaster'; };
     while (countChars(paras.join('')) < target && guard < 500) {
       let kind = order[i % order.length];
       if (kind === 'turn') kind = rnd() < 0.5 ? 'transition' : 'dialogue';
@@ -785,13 +1079,12 @@
       if (kind === 'cinematic' && cinematics >= 2) kind = 'detail';
       if (kind === 'soul' && souls >= 2) kind = 'inner';
       if (kind === 'glimmer' && (glimmers >= 1 || rnd() < 0.3)) kind = 'detail';
-      if (kind === pens[0] && pens0 >= 2) kind = 'detail';
-      if (pens[1] && kind === pens[1] && pens1 >= 2) kind = 'detail';
+      if (isPen(kind) && (penCount[kind] || 0) >= 2) kind = 'detail';
       let s = sentence(kind);
       if (kind === 'cinematic') cinematics++;
       if (kind === 'soul') souls++;
       if (kind === 'glimmer') glimmers++;
-      if (isPen(kind)) { if (kind === pens[0]) pens0++; else pens1++; }
+      if (isPen(kind)) penCount[kind] = (penCount[kind] || 0) + 1;
       // 组段：把 1-3 句拼成一段
       let para = s;
       if (rnd() < 0.55) {
@@ -904,6 +1197,8 @@
     cfg.tone = cfg.tone || '写实';
     cfg.vignette = cfg.vignette || 'on';   // on 常规 / few 少量 / off 关闭
     cfg.penStyle = cfg.penStyle || 'auto'; // auto/time/emotion/sacrifice/youth/physique/dragon/off
+    cfg.masterStyle = cfg.masterStyle || 'on'; // on 标准吸收 / deep 深度吸收 / off 关闭
+    cfg._masters = pickMasters(cfg);      // 六维吸收：按题材挑选作品
 
     function report(stage, pct, extra) {
       if (progress) progress(Object.assign({ stage: stage, pct: Math.round(pct * 100) }, extra || {}));
@@ -951,7 +1246,8 @@
         title: cfg.title, genre: cfg.genre, theme: cfg.theme, tone: cfg.tone,
         author: cfg.author || '', created: Date.now(),
         words: countChars(fullText), chapters: total, volumes: cfg.volumes,
-        targetWords: cfg.targetWords, penStyle: cfg.penStyle
+        targetWords: cfg.targetWords, penStyle: cfg.penStyle,
+        masterStyle: cfg.masterStyle, masters: world.masters || []
       },
       world: world, characters: chars, outline: outline,
       chapters: chapters, fullText: fullText, version: 2
@@ -966,6 +1262,9 @@
   function toMarkdown(project) {
     let md = '# 《' + project.meta.title + '》\n\n';
     md += '> 题材：' + project.meta.genre + '　主题：' + project.meta.theme + '　字数：约 ' + project.meta.words + ' 字\n\n';
+    if (project.meta.masters && project.meta.masters.length) {
+      md += '> 笔法吸收：' + project.meta.masters.join('、') + '\n\n';
+    }
     md += '## 目录\n\n';
     project.outline.volumes.forEach(function (v) {
       md += '\n### ' + v.title + '\n\n';
@@ -1011,9 +1310,15 @@
     return md;
   }
 
+  function masterCatalog() {
+    return MASTERWORKS.map(function (m) {
+      return { name: m.name, genre: m.genre, tags: m.tags.slice() };
+    });
+  }
+
   return {
     generate: generate, polish: polish, assemble: assemble,
     toTxt: toTxt, toMarkdown: toMarkdown, toOutlineMd: toOutlineMd,
-    countChars: countChars, GENRES: GENRES
+    countChars: countChars, GENRES: GENRES, masterCatalog: masterCatalog
   };
 });
