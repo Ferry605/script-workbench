@@ -52,7 +52,12 @@
     engineLabel: { zh: '创作引擎', en: 'Creation Engine', ja: '創作エンジン' },
     engineOptAi: { zh: 'AI 创作引擎（重新构思故事，推荐）', en: 'AI Engine (re-conceives the story, recommended)', ja: 'AI 創作エンジン（物語を再構想・推奨）' },
     engineOptLocal: { zh: '本地规则引擎（原版备用）', en: 'Local Rule Engine (legacy fallback)', ja: 'ローカル規則エンジン（旧版・予備）' },
-    aiProxyTitle: { zh: 'AI 后端代理 · 可选（接入真正的大模型）', en: 'AI Backend Proxy · optional (real LLM)', ja: 'AI バックエンド代理 · 任意（本物の LLM）' },
+    aiProxyTitle: { zh: '大模型连接 · 已接通（可选自定义代理）', en: 'Model Connection · ready (optional custom proxy)', ja: '大模型接続 · 接続済み（任意で独自代理も可）' },
+    aiChannelTip: {
+      zh: '已接通：起笔时会从由大模型撰写的 ai-packs.json 构思包里，按题材抽取 3–5 套彼此独立的结构构思参与评估选优，再由本机引擎完成故事圣经、动态剧情状态机与正文扩写。全程零密钥，不向第三方发送任何请求。若你有自己的模型服务，可在下面填后端代理地址并启用，系统会优先走它；<b>API Key 只放在后端环境变量，本页面不保存、也不发送任何密钥</b>。构思包或代理不可用时自动回退本机引擎，作品照常生成。',
+      en: 'Connected: each book draws 3–5 independent structural concepts from the model-written ai-packs.json, matched to the chosen genre, then the local engine evaluates them and builds the story bible, dynamic plot state machine and full prose. No keys, no third-party requests. If you run your own model service, fill in the proxy URL below and enable it — it takes priority; <b>the API key stays in server-side env vars only, this page never stores or sends any key</b>. If neither channel is available, creation falls back to the local engine automatically.',
+      ja: '接続済み：起筆時に大模型が執筆した ai-packs.json から、題材に合う独立した構造構想を 3〜5 案抽出して評価・選優し、物語聖書・動的プロット状態機械・本文執筆はローカルエンジンが担います。鍵は一切不要で、第三者への送信もありません。独自のモデルサービスをお使いの場合は下欄に代理アドレスを入力して有効化すると優先されます。<b>API キーはサーバー側の環境変数のみに置き、このページは保存も送信も行いません</b>。いずれの経路も使えない場合はローカルエンジンへ自動的に戻り、創作はそのまま続きます。'
+    },
     aiDossierTitle: { zh: 'AI 创作档案 · 本次构思', en: 'AI Dossier · this conception', ja: 'AI 創作記録 · 本次の構想' },
     aiEndpoint: { zh: '代理地址（/api/ai）', en: 'Proxy URL (/api/ai)', ja: '代理アドレス（/api/ai）' },
     aiEnable: { zh: '启用后端大模型代理', en: 'Enable backend LLM proxy', ja: 'バックエンド LLM 代理を有効にする' },

@@ -143,9 +143,9 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
     <option value="local" data-sw="engineOptLocal">本地规则引擎（原版备用）</option>
   </select>
   <details class="fold" id="aiSettings">
-    <summary><span class="fold-hd" data-sw="aiProxyTitle">AI 后端代理 · 可选（接入真正的大模型）</span><span class="fold-tip"></span></summary>
+    <summary><span class="fold-hd" data-sw="aiProxyTitle">大模型连接 · 已接通（可选自定义代理）</span><span class="fold-tip"></span></summary>
     <div class="fold-body">
-      <div class="hint" data-sw-skip style="margin-bottom:8px">默认不联网：每次起笔在本机重新设计故事结构（创意种子 → 3–5 套独立构思 → 方案评估选优 → 故事圣经 → 动态剧情状态机 → 连贯性检查 → 润色），相同书名、题材、主题、字数也会得到不同的核心冲突、人物关系、因果链、转折与结局。若要让构思阶段改由真正的大模型生成，请部署后端代理（仓库 server/ 下有 Node 与 Cloudflare Worker 两份示例），把地址填在下面；<b>API Key 只放在后端环境变量，本页面不保存、也不发送任何密钥</b>。代理不可达或返回不合规时自动回退本机引擎，作品照常生成。</div>
+      <div class="hint" data-sw="aiChannelTip" style="margin-bottom:8px">已接通：起笔时会从由大模型撰写的 ai-packs.json 构思包里，按题材抽取 3–5 套彼此独立的结构构思参与评估选优，再由本机引擎完成故事圣经、动态剧情状态机与正文扩写。全程零密钥，不向第三方发送任何请求。若你有自己的模型服务，可在下面填后端代理地址并启用，系统会优先走它；<b>API Key 只放在后端环境变量，本页面不保存、也不发送任何密钥</b>。构思包或代理不可用时自动回退本机引擎，作品照常生成。</div>
       <label data-sw="aiEndpoint">代理地址（/api/ai）</label>
       <input id="fEndpoint" data-sw-skip placeholder="如 https://your-proxy.example.com/api/ai">
       <label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="fAiEnabled" style="width:auto"><span data-sw="aiEnable">启用后端大模型代理</span></label>
@@ -278,7 +278,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.7}
 <script src="./sw-lang.js?v=8"></script>
 <script src="./sw-export.js?v=8"></script>
 <script src="./novel.js?v=8"></script>
-<script src="./ai-provider.js?v=8"></script>
+<script src="./ai-provider.js?v=9"></script>
 <script src="./ai-novel-engine.js?v=8"></script>
 <script>
 var BOOK=null;
@@ -469,7 +469,7 @@ function renderDossier(cp){
   var b=cp.bible;
   var h='创意种子 <b>'+esc(cp.seed.id)+'</b> · 独立构思 <b>'+cp.candidates+'</b> 套 · 评估后选中第 <b>'+cp.chosen+'</b> 套（创作价值 '+cp.score+'）'
    +' · 与历史作品结构相似度 <b>'+cp.similarity+'</b>'+(cp.retries>1?'（换种子重构思 '+cp.retries+' 次）':'')
-   +' · 历史作品 <b>'+cp.historyCount+'</b> 部 · 来源 '+(cp.source==='llm'?'后端大模型':'本机结构化引擎')+'<br>';
+   +' · 历史作品 <b>'+cp.historyCount+'</b> 部 · 来源 '+(cp.source==='llm'?'大模型构思':'本机结构化引擎')+'<br>';
   h+='核心概念：'+esc(b.concept)+'<br>';
   h+='核心冲突：'+esc(b.coreConflict)+'　人物关系：'+esc(b.relations)+'<br>';
   h+='因果链：'+esc(b.causality)+'　世界观规则：'+esc(b.worldRule)+'<br>';
@@ -489,7 +489,7 @@ function renderBookCard(){
   var a=BOOK.meta.ai,coh=a.coherence||{};
   card.style.display='block';
   $('aiBookInfo').innerHTML=
-    '创意种子 <b>'+esc(a.seed)+'</b> · '+a.candidates+' 套构思选出第 '+a.chosen+' 套 · 结构相似度 '+a.similarity+' · 来源 '+(a.source==='llm'?'后端大模型':'本机结构化引擎')+'<br>'
+    '创意种子 <b>'+esc(a.seed)+'</b> · '+a.candidates+' 套构思选出第 '+a.chosen+' 套 · 结构相似度 '+a.similarity+' · 来源 '+(a.source==='llm'?'大模型构思':'本机结构化引擎')+'<br>'
    +'核心冲突：'+esc(a.coreConflict)+'；人物关系：'+esc(a.relations)+'<br>'
    +'因果链：'+esc(a.causality)+'；结局：'+esc(a.endingType)+'<br>'
    +'关键转折：'+a.turningPoints.map(esc).join(' → ')+'<br>'
@@ -535,28 +535,38 @@ function runAI(c,btn){
     };
     loop();
   };
-  // 配置了后端代理时先让大模型参与构思；不可达自动回退本机引擎
-  if(window.AIProvider&&AIProvider.isConfigured()){
-    $('progMsg').textContent='后端大模型构思中…';
-    AIProvider.runPipeline({cfg:c,stages:['conceive','evaluate','bible','volumes','scenes']})
-      .then(function(){boot();},function(e){
-        $('aiProbe').textContent='代理未生效（'+((e&&e.message)||e)+'），已回退本机引擎。';
-        boot();
-      });
-  }else boot();
+  var withModel=function(){
+    // 自定义后端代理或大模型构思包就绪时，先让模型参与构思；不可达自动回退本机引擎
+    if(window.AIProvider&&AIProvider.isConfigured()){
+      $('progMsg').textContent='大模型构思中…';
+      AIProvider.runPipeline({cfg:c,stages:['conceive','evaluate','bible','volumes','scenes']})
+        .then(function(){boot();},function(e){
+          $('aiProbe').textContent='模型通道未生效（'+((e&&e.message)||e)+'），已回退本机引擎。';
+          boot();
+        });
+    }else boot();
+  };
+  // 先确保构思包已经载入，避免首次起笔时因异步加载而错过模型通道
+  if(window.AIProvider&&AIProvider.ensurePacks){
+    AIProvider.ensurePacks().then(withModel,withModel);
+  }else withModel();
 }
 function saveAiSettings(){
-  if(!window.AIProvider){toast('代理模块未载入');return;}
+  if(!window.AIProvider){toast('模型模块未载入');return;}
   AIProvider.configure({endpoint:$('fEndpoint').value.trim(),enabled:$('fAiEnabled').checked});
-  $('aiProbe').textContent=AIProvider.isConfigured()?'已保存：'+AIProvider.config().endpoint:'已关闭后端代理，使用本机结构化 AI 引擎。';
+  var c=AIProvider.config();
+  $('aiProbe').textContent=c.mode==='proxy'?'已保存自定义代理：'+c.endpoint
+    :(c.mode==='pack'?'✓ 已接通大模型构思包（'+c.packs+' 组），起笔自动参与构思。':'已关闭自定义代理，使用本机结构化 AI 引擎。');
   toast('✓ 设置已保存');
 }
 function probeAi(){
-  if(!window.AIProvider){toast('代理模块未载入');return;}
+  if(!window.AIProvider){toast('模型模块未载入');return;}
   saveAiSettings();
   $('aiProbe').textContent='测试中…';
   AIProvider.probe().then(function(r){
-    $('aiProbe').textContent=r.ok?'✓ 代理可用，起笔时由后端大模型参与构思。':'未启用：'+esc(r.reason||'')+'（本机引擎不受影响）';
+    $('aiProbe').textContent=r.ok
+      ? (r.mode==='proxy'?'✓ 自定义代理可用，起笔时优先由后端大模型参与构思。':'✓ 大模型构思包已接通：'+esc(r.detail||'')+'。')
+      : '未接通：'+esc(r.reason||'')+'（本机引擎不受影响）';
   });
 }
 function initAiUi(){
@@ -564,6 +574,12 @@ function initAiUi(){
     var c=AIProvider.config();
     if($('fEndpoint'))$('fEndpoint').value=c.endpoint||'';
     if($('fAiEnabled'))$('fAiEnabled').checked=!!c.enabled;
+    if(AIProvider.ensurePacks)AIProvider.ensurePacks().then(function(ok){
+      var cc=AIProvider.config();
+      if($('aiProbe')&&!cc.endpoint)$('aiProbe').textContent=ok
+        ? '✓ 已接通大模型构思包（'+cc.packs+' 组），按题材抽取 3–5 套参与评估选优。'
+        : '构思包未就绪：'+esc(cc.packError||'')+'（本机引擎不受影响）';
+    });
   }
   refreshCpBtn();
 }
