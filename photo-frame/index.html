@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffdad9">
-<title>ごゆるり まんぷくパーティー フォトフレーム</title>
+<title>悠哉饱腹派对 · 拍照相框</title>
 <style>
   :root{--pink:#ffdad9;--red:#e73828;--ink:#413535;--cream:#fff8ec}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;background:var(--pink);color:var(--ink);font-family:"M PLUS 1","Hiragino Maru Gothic ProN","Yu Gothic",-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+  body{margin:0;background:var(--pink);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;min-height:100vh}
   #app{max-width:393px;margin:0 auto;padding:0 0 34px;position:relative;overflow:hidden}
   .visual{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden}
-  .visual svg.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .visual svg.art{position:absolute;inset:0;width:100%;height:100%;display:block;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
   .corner{position:absolute;background:#fff;pointer-events:none}
   .c1{top:3.2%;right:-8%;width:22%;height:9%;border-radius:999px;transform:rotate(-18deg)}
   .c2{top:19%;right:-4%;width:9%;height:5%;border-radius:999px}
@@ -60,16 +60,16 @@
   <section id="top">
     <div class="visual">
       <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
-      <svg class="art" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-label="まんぷくパーティー">
+      <svg class="art" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-label="饱腹派对">
         <defs>
           <linearGradient id="kushi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b34a"/><stop offset="1" stop-color="#d9832b"/></linearGradient>
         </defs>
         <!-- 联名行（原创文字，排版照原版） -->
-        <text x="36" y="62" font-size="30" font-weight="900" fill="#3a2b22" font-family="serif">まんぷく工房</text>
+        <text x="36" y="62" font-size="30" font-weight="900" fill="#3a2b22">饱腹工坊</text>
         <rect x="196" y="48" width="17" height="17" rx="2" fill="#d8442f"/>
         <text x="222" y="65" font-size="27" font-weight="800" fill="#3a2b22">×</text>
-        <text x="252" y="63" font-size="31" font-weight="800" fill="#3a2b22" font-family="sans-serif">くまのなかまたち</text>
-        <text x="36" y="80" font-size="10" letter-spacing="1.5" fill="#7a6252">MANPUKU PHOTO FRAME</text>
+        <text x="252" y="63" font-size="31" font-weight="800" fill="#3a2b22">小熊和伙伴们</text>
+        <text x="36" y="80" font-size="10" letter-spacing="1.5" fill="#7a6252">悠哉派对 · 拍照相框</text>
         <!-- 炸串 -->
         <g>
           <ellipse cx="216" cy="330" rx="168" ry="66" fill="url(#kushi)" stroke="#b96822" stroke-width="5"/>
@@ -111,75 +111,75 @@
         <!-- 标题组 -->
         <g>
           <path d="M118 372q182-30 364 0l-10 40q-172-24-344 0z" fill="#e73828"/>
-          <text x="300" y="400" text-anchor="middle" font-size="23" font-weight="900" fill="#fff">みんなで ごゆるり</text>
-          <text x="300" y="465" text-anchor="middle" font-size="52" font-weight="900" fill="#fff" stroke="#e73828" stroke-width="12" paint-order="stroke" style="letter-spacing:-2px">まんぷくパーティー</text>
+          <text x="300" y="400" text-anchor="middle" font-size="23" font-weight="900" fill="#fff">大家一起 悠哉一下</text>
+          <text x="300" y="465" text-anchor="middle" font-size="52" font-weight="900" fill="#fff" stroke="#e73828" stroke-width="12" paint-order="stroke">饱腹派对</text>
           <rect x="166" y="482" width="268" height="58" rx="29" fill="#e73828"/>
           <rect x="173" y="489" width="254" height="44" rx="22" fill="none" stroke="#fff" stroke-width="2.5"/>
-          <text x="300" y="520" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">フォトフレーム</text>
+          <text x="300" y="520" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">拍照相框</text>
         </g>
-        <text x="512" y="392" font-size="19" font-weight="800" fill="#d84a3a" transform="rotate(8 512 392)">あげたて</text>
-        <text x="500" y="416" font-size="19" font-weight="800" fill="#d84a3a" transform="rotate(8 500 416)">サクサク</text>
-        <text x="500" y="580" text-anchor="end" font-size="12" fill="#9c7c7c">非公式レプリカ</text>
+        <text x="512" y="392" font-size="19" font-weight="800" fill="#d84a3a" transform="rotate(8 512 392)">现炸</text>
+        <text x="500" y="416" font-size="19" font-weight="800" fill="#d84a3a" transform="rotate(8 500 416)">酥脆</text>
+        <text x="500" y="580" text-anchor="end" font-size="12" fill="#9c7c7c">非官方复刻</text>
       </svg>
     </div>
     <div class="actions">
       <button class="btn primary" id="btnStart">
         <svg class="shape" viewBox="0 0 281 51" preserveAspectRatio="none"><path fill="#e73828" d="M8 9q34-9 66-6t64 3 62-4 66 5q7 1 7 10v22q0 9-8 10-32 5-65 3t-64-2-63 4-65-3Q0 50 0 42V18q0-8 8-9z"/></svg>
-        <span class="inner"></span><span class="txt">はじめる！<svg class="arw" viewBox="0 0 20 20"><path d="M3 10h12m-5-5 5 5-5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="inner"></span><span class="txt">开始拍照<svg class="arw" viewBox="0 0 20 20"><path d="M3 10h12m-5-5 5 5-5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </button>
       <button class="btn secondary" id="btnHow">
         <svg class="shape" viewBox="0 0 281 51" preserveAspectRatio="none"><path fill="#fff" stroke="#e73828" stroke-width="2" d="M8 9q34-9 66-6t64 3 62-4 66 5q7 1 7 10v22q0 9-8 10-32 5-65 3t-64-2-63 4-65-3Q0 50 0 42V18q0-8 8-9z"/></svg>
-        <span class="txt">使い方をみる<svg class="arw" viewBox="0 0 20 20"><path d="M3 10h12m-5-5 5 5-5 5" fill="none" stroke="#e73828" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="txt">玩法说明<svg class="arw" viewBox="0 0 20 20"><path d="M3 10h12m-5-5 5 5-5 5" fill="none" stroke="#e73828" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </button>
-      <span class="terms" id="btnTerms">利用規約</span>
+      <span class="terms" id="btnTerms">使用条款</span>
     </div>
     <div class="note">
-      <b>このコンテンツはスマートフォン専用です。</b><br>
-      推奨：iOS 18 以上 Safari ／ Android 15 以上 Chrome<br>
-      パソコンでは「写真を選ぶ」からお試しいただけます。アプリのインストール・会員登録は不要です。
+      <b>本内容仅支持手机使用。</b><br>
+      推荐：iOS 18 及以上 Safari ／ Android 15 及以上 Chrome<br>
+      电脑上可点「从相册选图」体验。无需下载 App，也不用注册。
     </div>
-    <div class="foot">当ページはレイアウトを再現した非公式レプリカです。公式のキャラクター画像・ロゴは使用していません。</div>
+    <div class="foot">本页面为还原排版的非官方复刻，未使用官方角色图片与标识。</div>
   </section>
 
   <!-- 拍照 -->
   <section id="cam" class="hidden">
-    <div class="bar"><button class="link" id="btnBack1">← もどる</button><span>カメラ</span><button class="link" id="btnFlip">切り替え</button></div>
+    <div class="bar"><button class="link" id="btnBack1">← 返回</button><span>相机</span><button class="link" id="btnFlip">切换镜头</button></div>
     <div class="stage">
       <video id="video" autoplay playsinline muted></video>
       <canvas class="frame" id="frameCanvas"></canvas>
     </div>
     <div class="row">
-      <button class="pill ghost" id="btnPick">写真を選ぶ</button>
-      <button class="pill" id="btnShoot">撮影する</button>
+      <button class="pill ghost" id="btnPick">从相册选图</button>
+      <button class="pill" id="btnShoot">拍照</button>
     </div>
-    <div class="note" id="camNote">カメラへのアクセスを許可してください。</div>
+    <div class="note" id="camNote">请允许使用摄像头。</div>
   </section>
 
   <!-- 结果 -->
   <section id="shot" class="hidden">
-    <div class="bar"><button class="link" id="btnBack2">← 撮り直す</button><span>できあがり</span><span></span></div>
-    <div class="stage"><img class="shotimg" id="result" alt="合成写真"></div>
+    <div class="bar"><button class="link" id="btnBack2">← 重拍</button><span>成片</span><span></span></div>
+    <div class="stage"><img class="shotimg" id="result" alt="合成照片"></div>
     <div class="row">
-      <button class="pill ghost" id="btnSave">保存する</button>
-      <button class="pill" id="btnShare">シェアする</button>
+      <button class="pill ghost" id="btnSave">保存图片</button>
+      <button class="pill" id="btnShare">分享</button>
     </div>
-    <div class="note">画像はこの端末の中だけで作られます。サーバーには送信されません。</div>
+    <div class="note">照片仅在本机生成，不会上传到服务器。</div>
   </section>
 
   <input type="file" id="file" accept="image/*" capture="environment">
 
   <div id="how" class="hidden">
     <div class="box">
-      <h2 id="howTitle">使い方</h2>
+      <h2 id="howTitle">玩法说明</h2>
       <div id="howBody"><ol>
-        <li>「はじめる！」をタップし、カメラの使用を許可します。</li>
-        <li>フレームを重ねたプレビューを見ながら位置を合わせます。</li>
-        <li>「撮影する」で写真を合成します。「切り替え」で前後のカメラを変更できます。</li>
-        <li>「保存する」で端末に保存、「シェアする」で友だちに送れます。</li>
-        <li>カメラが使えない場合は「写真を選ぶ」から既存の写真を使えます。</li>
+        <li>点「开始拍照」，允许使用摄像头。</li>
+        <li>看着叠加相框的预览，把位置对准。</li>
+        <li>点「拍照」合成照片；「切换镜头」可切换前后摄像头。</li>
+        <li>「保存图片」存到本机，「分享」可发给好友。</li>
+        <li>相机不可用时，点「从相册选图」用已有照片。</li>
       </ol></div>
-      <p class="note" style="text-align:left;padding:10px 0 0">推奨環境：iOS 18 以上 Safari ／ Android 15 以上 Chrome。写真は端末内で処理され、外部へ送信されません。当ページは非公式レプリカです。</p>
-      <button class="pill" id="btnCloseHow" style="margin-top:16px;width:100%">とじる</button>
+      <p class="note" style="text-align:left;padding:10px 0 0">推荐环境：iOS 18 及以上 Safari ／ Android 15 及以上 Chrome。照片在手机内处理，不会外传。本页面为非官方复刻。</p>
+      <button class="pill" id="btnCloseHow" style="margin-top:16px;width:100%">关闭</button>
     </div>
   </div>
 </div>
@@ -211,9 +211,9 @@
     }
   }
 
-  /* 相框：原版配色（粉 / 红 / 奶油），角色为自绘 */
+  /* 相框：原版配色（粉 / 红 / 奶油），角色为自绘，文字为中文 */
   function drawFrame(c,w,h){
-    var u=w/100; c.clearRect(0,0,w,h); c.save();
+    var u=w/100,CN='"PingFang SC","Microsoft YaHei",sans-serif'; c.clearRect(0,0,w,h); c.save();
     c.strokeStyle='rgba(255,255,255,.96)'; c.lineWidth=2.6*u; rr(c,2.4*u,2.4*u,95.2*u,95.2*u,5*u); c.stroke();
     c.strokeStyle='rgba(231,56,40,.55)'; c.lineWidth=.35*u; rr(c,4.4*u,4.4*u,91.2*u,91.2*u,4*u); c.stroke();
     // 顶部红弧
@@ -221,8 +221,8 @@
     c.moveTo(9*u,7*u); c.quadraticCurveTo(50*u,3*u,91*u,7*u); c.lineTo(91*u,19*u);
     c.quadraticCurveTo(50*u,15*u,9*u,19*u); c.closePath(); c.fill();
     c.fillStyle='#fff'; c.textAlign='center'; c.textBaseline='middle';
-    c.font='900 '+(4.2*u)+'px "M PLUS 1","Hiragino Maru Gothic ProN",sans-serif';
-    c.fillText('みんなで ごゆるり まんぷくパーティー',w/2,12*u);
+    c.font='900 '+(4.2*u)+'px '+CN;
+    c.fillText('大家一起 · 悠哉饱腹派对',w/2,12*u);
     // 彩旗
     var cols=['#e73828','#f2b34c','#9fc7a5','#a8b8dd','#e7a9c4'];
     c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=.2*u;
@@ -238,10 +238,10 @@
     // 底部红框白字
     c.fillStyle='#e73828'; rr(c,20*u,82*u,60*u,11*u,5.5*u); c.fill();
     c.strokeStyle='rgba(255,255,255,.9)'; c.lineWidth=.4*u; rr(c,21.4*u,83.4*u,57.2*u,8.2*u,4.2*u); c.stroke();
-    c.fillStyle='#fff'; c.font='900 '+(4.6*u)+'px "M PLUS 1","Hiragino Maru Gothic ProN",sans-serif';
-    c.fillText('フォトフレーム',w/2,87.5*u);
-    c.fillStyle='rgba(255,255,255,.9)'; c.font='700 '+(2.6*u)+'px sans-serif';
-    c.fillText('あげたて サクサク ♪  '+new Date().toLocaleDateString('ja-JP'),w/2,96*u);
+    c.fillStyle='#fff'; c.font='900 '+(4.6*u)+'px '+CN;
+    c.fillText('拍照相框',w/2,87.5*u);
+    c.fillStyle='rgba(255,255,255,.9)'; c.font='700 '+(2.6*u)+'px '+CN;
+    c.fillText('现炸酥脆 ♪  '+new Date().toLocaleDateString('zh-CN'),w/2,96*u);
     c.restore();
   }
 
@@ -257,16 +257,16 @@
   }
   async function startCam(){
     stopCam();
-    $('camNote').textContent='カメラを起動しています…';
+    $('camNote').textContent='正在启动相机…';
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-      $('camNote').textContent='このブラウザではカメラを使えません。「写真を選ぶ」をご利用ください。';return;
+      $('camNote').textContent='当前浏览器无法使用相机，请改用「从相册选图」。';return;
     }
     try{
       stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});
       var v=$('video');v.srcObject=stream;await v.play();
-      paintFrame();$('camNote').textContent='フレームを合わせて「撮影する」を押してください。';
+      paintFrame();$('camNote').textContent='对准相框后点「拍照」。';
     }catch(e){
-      $('camNote').textContent='カメラを開けませんでした。「写真を選ぶ」から写真を選んでください。';
+      $('camNote').textContent='无法打开相机，请从「从相册选图」里选一张照片。';
     }
   }
   function compose(source,isMirror){
@@ -286,9 +286,11 @@
     $('result').src=lastUrl;show('shot');
   }
 
+  var HOW='<ol><li>点「开始拍照」，允许使用摄像头。</li><li>看着叠加相框的预览，把位置对准。</li><li>点「拍照」合成照片；「切换镜头」可切换前后摄像头。</li><li>「保存图片」存到本机，「分享」可发给好友。</li><li>相机不可用时，点「从相册选图」用已有照片。</li></ol>';
+  var TERMS='<ol><li>本页面为个人娱乐用的非官方复刻，与官方活动无关。</li><li>拍摄的照片仅在本机处理，不会上传或保存到服务器。</li><li>未使用官方角色图片、标识与商标。</li><li>非推荐环境下，显示或保存行为可能略有差异。</li></ol>';
   $('btnStart').onclick=function(){show('cam');startCam();};
-  $('btnHow').onclick=function(){$('howTitle').textContent='使い方';$('howBody').innerHTML='<ol><li>「はじめる！」をタップし、カメラの使用を許可します。</li><li>フレームを重ねたプレビューを見ながら位置を合わせます。</li><li>「撮影する」で写真を合成します。「切り替え」で前後のカメラを変更できます。</li><li>「保存する」で端末に保存、「シェアする」で友だちに送れます。</li><li>カメラが使えない場合は「写真を選ぶ」から既存の写真を使えます。</li></ol>';$('how').classList.remove('hidden');};
-  $('btnTerms').onclick=function(){$('howTitle').textContent='利用規約';$('howBody').innerHTML='<ol><li>当ページは個人的な楽しみのための非公式レプリカです。公式のキャンペーンとは関係ありません。</li><li>撮影した画像はお使いの端末内で処理され、サーバーへ送信・保存されません。</li><li>公式キャラクター画像・ロゴ・商標は使用していません。</li><li>推奨環境以外では、表示や保存動作が一部異なる場合があります。</li></ol>';$('how').classList.remove('hidden');};
+  $('btnHow').onclick=function(){$('howTitle').textContent='玩法说明';$('howBody').innerHTML=HOW;$('how').classList.remove('hidden');};
+  $('btnTerms').onclick=function(){$('howTitle').textContent='使用条款';$('howBody').innerHTML=TERMS;$('how').classList.remove('hidden');};
   $('btnCloseHow').onclick=function(){$('how').classList.add('hidden');};
   $('how').onclick=function(e){if(e.target===this)this.classList.add('hidden');};
   $('btnBack1').onclick=function(){stopCam();show('top');};
@@ -296,7 +298,7 @@
   $('btnFlip').onclick=function(){facing=facing==='user'?'environment':'user';startCam();};
   $('btnShoot').onclick=function(){
     var v=$('video');
-    if(!v.videoWidth){toast('カメラがまだ準備できていません');return;}
+    if(!v.videoWidth){toast('相机还没准备好');return;}
     compose(v,facing==='user');
   };
   $('btnPick').onclick=function(){$('file').click();};
@@ -311,7 +313,7 @@
   $('btnSave').onclick=function(){
     if(!lastUrl)return;
     var a=document.createElement('a');a.href=lastUrl;a.download='manpuku-photo-'+Date.now()+'.png';a.click();
-    toast('保存しました');
+    toast('已保存');
   };
   $('btnShare').onclick=async function(){
     if(!lastUrl)return;
@@ -319,11 +321,11 @@
       var blob=await (await fetch(lastUrl)).blob();
       var file=new File([blob],'manpuku-photo.png',{type:'image/png'});
       if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
-        await navigator.share({files:[file],title:'まんぷくパーティー フォトフレーム',text:'写真を撮ったよ♪'});return;
+        await navigator.share({files:[file],title:'悠哉饱腹派对 · 拍照相框',text:'拍了张照片♪'});return;
       }
-      if(navigator.share){await navigator.share({title:'まんぷくパーティー フォトフレーム',url:location.href});return;}
+      if(navigator.share){await navigator.share({title:'悠哉饱腹派对 · 拍照相框',url:location.href});return;}
     }catch(e){}
-    $('btnSave').click();toast('共有に対応していないため保存しました');
+    $('btnSave').click();toast('当前设备不支持分享，已改为保存');
   };
   window.addEventListener('resize',function(){if(!$('cam').classList.contains('hidden'))paintFrame();});
 })();
