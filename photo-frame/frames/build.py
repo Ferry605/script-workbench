@@ -1,65 +1,48 @@
 """把用户提供的 5 张原图拆成两层（不重绘任何内容，全部是原图像素）：
   frame-N.webp   = 原图，仅把中间照片窗挖成透明（毒液随窗一起移出）
   sticker-N.webp = 从原图分离出的毒液/食物前景，透明背景，可拖动换位置
-  ../home.webp   = 用户提供的首页参考图（已去掉右下角 AI 生成水印）
-原始 jpg 原封不动保留在 frames/ 目录；只重建每张图右下角那一小条水印行，其余像素原样。
+  ../home.webp   = 用户提供的首页参考图（右下角水印用同色背景覆盖）
+
+去水印采用「整条底边裁掉再等比回缩」：水印全部落在最底部 5% 的装饰边内，
+裁掉后不留任何 inpaint 残影、色块或条纹；除这一条底边外，其余像素全部是原图。
+首页图水印所在处本身是纯粉色，直接用上方同色像素覆盖，尺寸不变以免热区错位。
+原始 jpg 原封不动保留在 frames/ 目录。
 """
 import os
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw
-from numpy.lib.stride_tricks import sliding_window_view
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 W, H = 720, 1109          # 跟随用户原图比例 (≈0.649)，保证图片等比不变形
 S = 2                      # mask 超采样，边缘抗锯齿
 
-# 右下角「豆包 AI 生成」水印所在行（相对整图坐标）；0 = 首页参考图
-WM_BOX = {
-    0: (.760, .930, 1.0, 1.0),
-    1: (.760, .930, 1.0, 1.0),
-    2: (.760, .950, 1.0, 1.0),
-    3: (.760, .940, 1.0, 1.0),
-    4: (.760, .940, 1.0, 1.0),
-    5: (.760, .950, 1.0, 1.0),
-}
+# 各图上沿：水印文字上沿再上移一点，确保整条水印被完整裁掉
+CUT = {1: .948, 2: .952, 3: .938, 4: .948, 5: .952}
 HOME_SRC = r'C:\Users\Lenovo\Documents\xwechat_files\wxid_e12cpislq17222_f051\temp\RWTemp\2026-12\06627fcc2f07818926050478066031f1\6b5cda3dc1bd58aee387cb13e6c08937.jpg'
 
 
-def row_colors(target, step=24):
-    """每行主导背景色：量化后取像素最多的一类，再取该类均值。"""
-    bh = target.shape[0]
-    q = (target // step) * step
-    out = np.zeros((bh, 3), np.float32)
-    for j in range(bh):
-        keys, cnt = np.unique(q[j], axis=0, return_counts=True)
-        main = keys[int(np.argmax(cnt))]
-        sel = np.all(q[j] == main, axis=1)
-        out[j] = target[j][sel].mean(axis=0)
-    k = 9
-    p = np.pad(out, ((k // 2, k // 2), (0, 0)), mode='edge')
-    return np.median(sliding_window_view(p, k, axis=0), axis=-1)
+def strip_bottom(bgr, cut):
+    """裁掉含水印的底边，再等比回缩到原尺寸：无修补像素、无残影。"""
+    h = bgr.shape[0]
+    return cv2.resize(bgr[:max(1, int(cut * h)), :], (W, H), interpolation=cv2.INTER_AREA)
 
 
-def remove_watermark(bgr, box):
-    """用该行自身的背景色重建最底部水印行：AI 水印像素被整块覆盖，原图其它部分不动。"""
+def clean_home_corner(bgr):
+    """首页右下角是纯粉背景：用上方同色像素整块覆盖水印，尺寸与热区坐标保持不变。"""
     h, w = bgr.shape[:2]
-    x0, y0 = int(box[0] * w), int(box[1] * h)
-    x1, y1 = int(box[2] * w), min(h, int(box[3] * h))
-    target = bgr[y0:y1, x0:x1]
-    bh, bw = target.shape[:2]
-    bg = np.repeat(row_colors(target)[:, None, :], bw, axis=1).astype(np.uint8)
-    # 只恢复中性灰的竖边框列（黑色触手不算，避免复制出黑块）
-    above = bgr[max(0, y0 - 34):max(0, y0 - 6), x0:x1]
-    mx = above.max(axis=2).astype(np.int16)
-    mn = above.min(axis=2).astype(np.int16)
-    neutral = ((mx - mn) < 30) & (mn > 70) & (mx < 180)
-    col_gray = neutral.mean(axis=0) > .68
-    above_col = np.median(above, axis=0).astype(np.uint8)
-    bg[:, col_gray, :] = above_col[col_gray][None, :, :]
+    y0, x0 = int(.945 * h), int(.735 * w)
+    above = bgr[y0 - 30:y0 - 6, x0:w]
+    g = cv2.cvtColor(above, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    s = above.max(2).astype(np.float32) - above.min(2).astype(np.float32)
+    sel = (g > 150) & (s < 70)
+    if sel.sum() < 200:
+        sel = np.ones(g.shape, bool)
+    base = np.median(above[sel], axis=0).astype(np.uint8)
     out = bgr.copy()
-    out[y0:y1, x0:x1] = bg
+    out[y0:h, x0:w] = base
     return out
+
 
 # 每张图中间「照片窗」相对坐标 + 毒液贴纸所在的矩形（相对坐标，用于 GrabCut）
 CFG = [
@@ -97,17 +80,14 @@ def cut_sticker(bgr, rgb, cfg, win):
     rx, ry, rw, rh = int(x0 * W), int(y0 * H), int((x1 - x0) * W), int((y1 - y0) * H)
 
     mask = np.full((H, W), cv2.GC_BGD, np.uint8)
-    # 矩形内先标可能前景，照片窗之外强制背景
     mask[ry:ry + rh, rx:rx + rw] = cv2.GC_PR_FGD
     mask[win < 128] = cv2.GC_BGD
-    # 矩形边缘一圈给确定的背景种子，让 GrabCut 学到灰底颜色
     mask[ry:ry + 10, rx:rx + rw] = cv2.GC_PR_BGD
     bgd = np.zeros((1, 65), np.float64)
     fgd = np.zeros((1, 65), np.float64)
     cv2.grabCut(bgr, mask, None, bgd, fgd, 7, cv2.GC_INIT_WITH_MASK)
     fg = ((mask == cv2.GC_FGD) | (mask == cv2.GC_PR_FGD)).astype(np.uint8)
 
-    # 只保留面积足够大的连通块，去掉 JPEG 零星噪点
     cnt, lab, stats, _ = cv2.connectedComponentsWithStats(fg, 8)
     keep = np.zeros_like(fg)
     for i in range(1, cnt):
@@ -125,24 +105,20 @@ def split(idx, cfg):
     bgr0 = cv2.imread(src, cv2.IMREAD_COLOR)
     if bgr0 is None:
         raise RuntimeError('读不到 ' + src)
-    # 先去掉原图右下角的 AI 生成水印，再按原比例拆层
-    bgr0 = remove_watermark(bgr0, WM_BOX[idx])
-    bgr = cv2.resize(bgr0, (W, H), interpolation=cv2.INTER_AREA)
+    # 裁掉含 AI 水印的底边并等比回缩，其余像素全部来自原图
+    bgr = strip_bottom(bgr0, CUT[idx])
     rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
     win = window_mask(cfg)
 
-    # 相框层：窗内透明，其余完全是原图像素
     frame = np.dstack([rgb, 255 - win]).astype(np.uint8)
     Image.fromarray(frame, 'RGBA').save(
         os.path.join(ROOT, 'frame-%d.webp' % idx), 'WEBP', quality=88, method=6)
 
-    # 毒液层：从原图分离，透明背景
     a = cut_sticker(bgr, rgb, cfg, win)
     sticker = np.dstack([rgb, a]).astype(np.uint8)
     Image.fromarray(sticker, 'RGBA').save(
         os.path.join(ROOT, 'sticker-%d.webp' % idx), 'WEBP', quality=90, method=6)
 
-    # 对照图：左=原图，右=灰底(模拟照片)+相框+毒液
     comp = Image.fromarray(np.full((H, W, 3), 216, np.uint8), 'RGB').convert('RGBA')
     comp.alpha_composite(Image.fromarray(frame, 'RGBA'))
     comp.alpha_composite(Image.fromarray(sticker, 'RGBA'))
@@ -158,14 +134,13 @@ def split(idx, cfg):
 
 
 def build_home():
-    """首页参考图：只去掉右下角水印，整张按原样输出。"""
     if not os.path.exists(HOME_SRC):
         print('home: 跳过（本机未找到首页参考图，使用已提交的 home.webp）')
         return
     bgr = cv2.imread(HOME_SRC, cv2.IMREAD_COLOR)
     if bgr is None:
         return
-    bgr = remove_watermark(bgr, WM_BOX[0])
+    bgr = clean_home_corner(bgr)
     out = os.path.join(ROOT, '..', 'home.webp')
     Image.fromarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)).save(
         out, 'WEBP', quality=88, method=6)
