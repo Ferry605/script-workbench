@@ -2,332 +2,393 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#ffdad9">
 <title>悠哉饱腹派对 · 拍照相框</title>
 <style>
-  :root{--pink:#ffdad9;--red:#e73828;--ink:#413535;--cream:#fff8ec}
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;background:var(--pink);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;min-height:100vh}
-  #app{max-width:393px;margin:0 auto;padding:0 0 34px;position:relative;overflow:hidden}
-  .visual{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden}
-  .visual svg.art{position:absolute;inset:0;width:100%;height:100%;display:block;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
-  .corner{position:absolute;background:#fff;pointer-events:none}
-  .c1{top:3.2%;right:-8%;width:22%;height:9%;border-radius:999px;transform:rotate(-18deg)}
-  .c2{top:19%;right:-4%;width:9%;height:5%;border-radius:999px}
-  .c3{bottom:16%;left:-6%;width:8%;height:5%;border-radius:999px}
-  .c4{bottom:3%;left:2%;width:17%;height:9%;border-radius:999px;transform:rotate(12deg)}
-  /* 原版手绘感按钮 */
-  .actions{padding:2px 22px 0;text-align:center}
-  .btn{display:block;width:100%;border:0;background:none;cursor:pointer;font-family:inherit;font-weight:900;position:relative;color:#fff;letter-spacing:.05em}
-  .btn .shape{position:absolute;inset:0;width:100%;height:100%}
-  .btn .inner{position:absolute;inset:5px 9px;border:1.6px solid rgba(255,255,255,.85);border-radius:40% 46% 44% 48%/58% 52% 48% 56%}
-  .btn .txt{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:100%;font-size:17px;text-shadow:0 1px 0 rgba(150,20,10,.25)}
-  .btn .arw{width:16px;height:16px;flex:none}
-  .btn.primary{height:56px;margin-bottom:13px}
-  .btn.secondary{height:56px;color:var(--red)}
-  .btn.secondary .inner{border-color:var(--red)}
-  .btn:active{transform:translateY(2px)}
-  .terms{display:inline-block;margin-top:14px;font-size:12px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-  .note{font-size:11px;line-height:1.9;color:#7d6363;text-align:center;padding:16px 24px 0}
-  .note b{font-weight:700}
-  .foot{font-size:10px;color:#a98c8c;text-align:center;margin-top:12px}
-  /* 相机 */
-  #cam,#shot{padding:16px 18px 0;text-align:center}
-  .stage{position:relative;width:100%;aspect-ratio:3/4;background:#fff1ef;border-radius:16px;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 16px rgba(160,90,80,.18)}
-  .stage video,.stage img.shotimg{width:100%;height:100%;object-fit:cover;display:block}
-  #video{transform:scaleX(-1)}
-  .stage canvas.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .row{display:flex;gap:10px;margin-top:16px}
-  .bar{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;font-size:13px;font-weight:800}
-  .link{background:none;border:0;color:var(--red);font:inherit;font-weight:800;cursor:pointer;padding:6px}
-  .pill{border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:900;font-size:14px;color:#fff;background:var(--red);cursor:pointer;flex:1}
-  .pill.ghost{background:#fff;color:var(--red);border:2px solid var(--red)}
-  #how{position:fixed;inset:0;background:rgba(65,53,53,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
-  #how .box{background:#fffaf3;border-radius:22px;padding:22px;max-width:400px;width:100%;max-height:82vh;overflow:auto}
-  #how h2{margin:0 0 12px;font-size:19px;color:var(--red)}
-  #how ol{margin:0;padding-left:20px;font-size:13.5px;line-height:2}
-  .hidden{display:none!important}
-  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:10;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
-  .toast.on{opacity:1}
-  input[type=file]{display:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:none}
+:root{--u:1px;--pink:#ffdad9;--red:#e73828;--ink:#413535;--yellow:#ffd54a;--line:#6a6a6a}
+body{background:var(--pink);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.hidden{display:none!important}
+.screen{position:fixed;inset:0;background:var(--pink);overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.board{width:calc(393 * var(--u));height:100%;margin:0 auto;position:relative;overflow:hidden}
+/* 首屏：官方 393x711 基准，主视觉 top48 / h424，按钮区 bottom60 / gap10 */
+#titleVisual{position:absolute;top:calc(48 * var(--u));left:0;width:100%;height:calc(424 * var(--u));overflow:hidden}
+#titleVisual svg{width:100%;height:100%;display:block;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.corner{position:absolute;background:#fff;pointer-events:none;border-radius:999px}
+.c1{top:3%;right:-9%;width:23%;height:9%;transform:rotate(-18deg)}
+.c2{top:19%;right:-4%;width:9%;height:5%}
+.c3{bottom:16%;left:-6%;width:8%;height:5%}
+.c4{bottom:3%;left:2%;width:17%;height:9%;transform:rotate(12deg)}
+#titleActions{position:absolute;left:0;right:0;bottom:calc(60 * var(--u));display:flex;flex-direction:column;align-items:center;gap:calc(10 * var(--u))}
+.btn{position:relative;width:calc(281.17 * var(--u));height:calc(51.05 * var(--u));border:0;background:none;cursor:pointer;font-family:inherit;font-weight:900;color:#fff;letter-spacing:.04em;min-height:44px}
+.btn svg.shape{position:absolute;inset:0;width:100%;height:100%}
+.btn .inner{position:absolute;inset:calc(5 * var(--u)) calc(9 * var(--u));border:calc(1.6 * var(--u)) solid rgba(255,255,255,.85);border-radius:40% 46% 44% 48%/58% 52% 48% 56%}
+.btn .txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:calc(10 * var(--u));font-size:calc(18 * var(--u));text-shadow:0 1px 0 rgba(150,20,10,.25)}
+.btn .arw{width:calc(16 * var(--u));height:calc(16 * var(--u));flex:none}
+.btn.sec{color:var(--red)}
+.btn.sec .inner{border-color:var(--red)}
+.btn:active{transform:translateY(calc(2 * var(--u)))}
+.small{font-size:calc(10 * var(--u));line-height:1.65;font-weight:500;color:#7d6363;text-align:center;max-width:calc(345 * var(--u))}
+.terms{font-size:calc(12 * var(--u));font-weight:700;text-decoration:underline;text-underline-offset:calc(3 * var(--u));cursor:pointer;padding:calc(8 * var(--u))}
+/* 相框选择页：官方 205x365 预览 */
+#selectScreen .board{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(14 * var(--u))}
+.selTitle{font-size:calc(20 * var(--u));font-weight:900;color:var(--red);margin:0}
+.selPreview{width:calc(205 * var(--u));height:calc(365 * var(--u));background:#fff;box-shadow:calc(4 * var(--u)) calc(4 * var(--u)) 0 #0000001a;display:block}
+.selRow{display:flex;gap:calc(10 * var(--u));align-items:center;justify-content:center}
+.selItem{width:calc(48 * var(--u));height:calc(48 * var(--u));min-width:44px;min-height:44px;border-radius:calc(10 * var(--u));border:calc(3 * var(--u)) solid #fff;box-shadow:0 0 0 calc(1 * var(--u)) #d9b8b8;cursor:pointer;font:inherit;font-size:calc(15 * var(--u));font-weight:900;color:#fff}
+.selItem.on{box-shadow:0 0 0 calc(3 * var(--u)) var(--red)}
+/* 相机页：官方预览 329x586、outline 10、padding 24、gap 30 */
+.photoContent{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:calc(30 * var(--u));padding:calc(24 * var(--u)) calc(24 * var(--u)) 0}
+.preview{position:relative;width:calc(329 * var(--u));height:calc(586 * var(--u));background:#d9d9d9;outline:calc(10 * var(--u)) solid var(--line);flex-shrink:0;margin-top:auto;overflow:hidden}
+.preview video,.preview canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#video{object-fit:cover;transform:scaleX(-1)}
+#fFixed{pointer-events:none}
+#fChara{touch-action:none;transform-origin:50% 50%;will-change:transform;cursor:grab}
+#fChara:active{cursor:grabbing}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.on{animation:fl .42s ease-out}
+@keyframes fl{0%{opacity:.95}100%{opacity:0}}
+.camError{position:absolute;inset:0;background:#d9d9d9e6;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(16 * var(--u));padding:calc(24 * var(--u));z-index:3}
+.camError p{margin:0;font-size:calc(14 * var(--u));line-height:1.6;text-align:center;font-weight:500}
+.retry{padding:calc(8 * var(--u)) calc(24 * var(--u));border-radius:calc(20 * var(--u));color:#fff;background:var(--red);border:0;font:inherit;font-size:calc(14 * var(--u));font-weight:700;cursor:pointer;min-height:44px}
+.photoActions{width:calc(345 * var(--u));height:calc(71 * var(--u));display:flex;flex-direction:column;align-items:center;gap:calc(10 * var(--u));flex-shrink:0;margin-top:auto}
+.photoControls{position:relative;flex:1;width:100%}
+.shutter{position:absolute;bottom:0;left:calc(143 * var(--u));width:calc(60 * var(--u));height:calc(60 * var(--u));min-width:48px;min-height:48px;border:0;border-radius:50%;background:var(--red);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 calc(3 * var(--u)) #fff inset}
+.shutter:active{transform:scale(.94)}
+.mini{position:absolute;bottom:0;width:calc(46 * var(--u));height:calc(46 * var(--u));min-width:44px;min-height:44px;border:0;background:none;cursor:pointer;font:inherit;font-size:calc(11 * var(--u));font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:center}
+#btnBack1{left:calc(5 * var(--u))}#btnFlip{right:calc(6 * var(--u))}
+.spacer{width:100%;height:calc(10 * var(--u))}
+.frameBar{position:absolute;left:0;right:0;top:calc(6 * var(--u));display:flex;gap:calc(6 * var(--u));justify-content:center;z-index:4}
+.frameDot{width:calc(26 * var(--u));height:calc(26 * var(--u));min-width:26px;min-height:26px;border-radius:50%;border:calc(2 * var(--u)) solid #fff;cursor:pointer;padding:0}
+.frameDot.on{box-shadow:0 0 0 calc(2 * var(--u)) var(--red)}
+/* 结果页：官方成品 205.56x357.83 */
+#resultScreen .board{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(10 * var(--u))}
+#resultImg{width:calc(205.56 * var(--u));height:calc(357.83 * var(--u));object-fit:contain;display:block}
+.resNote{font-size:calc(11 * var(--u));font-weight:500;color:#7d6363;margin:0}
+.resRow{display:flex;gap:calc(10 * var(--u));align-items:center;justify-content:center;flex-wrap:wrap}
+.pillBtn{min-width:44px;min-height:44px;padding:0 calc(20 * var(--u));height:calc(48 * var(--u));border-radius:calc(24 * var(--u));border:0;background:var(--red);color:#fff;font:inherit;font-size:calc(14 * var(--u));font-weight:800;cursor:pointer}
+.pillBtn.ghost{background:#fff;color:var(--red);border:calc(2 * var(--u)) solid var(--red)}
+.pillBtn:active{transform:translateY(calc(2 * var(--u)))}
+/* 弹层 / 遮罩 / 横屏 / loading */
+#modal{position:fixed;inset:0;background:rgba(65,53,53,.55);z-index:40;display:flex;align-items:center;justify-content:center;padding:calc(20 * var(--u))}
+.modalBox{background:#fffaf3;border-radius:calc(22 * var(--u));padding:calc(22 * var(--u));max-width:calc(360 * var(--u));width:100%;max-height:80vh;overflow:auto}
+.modalBox h2{margin:0 0 calc(12 * var(--u));font-size:calc(19 * var(--u));color:var(--red)}
+.modalBox ol{margin:0;padding-left:calc(20 * var(--u));font-size:calc(13 * var(--u));line-height:1.9}
+.modalBox .note{font-size:calc(11 * var(--u));line-height:1.8;color:#7d6363;text-align:left;padding-top:calc(10 * var(--u))}
+#toast{position:fixed;left:50%;bottom:calc(26 * var(--u));transform:translateX(-50%);background:var(--ink);color:#fff;padding:calc(10 * var(--u)) calc(18 * var(--u));border-radius:999px;font-size:calc(12 * var(--u));z-index:50;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1}
+#loading{position:fixed;inset:0;background:rgba(65,53,53,.4);z-index:55;display:flex;align-items:center;justify-content:center}
+.spin{width:calc(40 * var(--u));height:calc(40 * var(--u));border:calc(4 * var(--u)) solid #fff;border-top-color:var(--red);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#rotate{position:fixed;inset:0;background:var(--pink);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(18 * var(--u));padding:0 calc(50 * var(--u))}
+.rotIcon{width:calc(76 * var(--u));height:calc(110 * var(--u));border:calc(5 * var(--u)) solid var(--red);border-radius:calc(12 * var(--u));position:relative}
+.rotIcon:after{content:"";position:absolute;bottom:calc(-12 * var(--u));left:50%;transform:translateX(-50%);width:calc(24 * var(--u));height:calc(4 * var(--u));background:var(--red);border-radius:999px}
+.rotText{font-size:calc(14 * var(--u));font-weight:700;text-align:center;line-height:1.8;margin:0}
+input[type=file]{display:none}
 </style>
 </head>
 <body>
-<div id="app">
 
-  <!-- 首屏：按原版构图复刻（角色为自绘原创形象，未使用官方素材） -->
-  <section id="top">
-    <div class="visual">
+<!-- 首屏 -->
+<div class="screen" id="titleScreen">
+  <div class="board">
+    <div id="titleVisual">
       <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
-      <svg class="art" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-label="饱腹派对">
-        <defs>
-          <linearGradient id="kushi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b34a"/><stop offset="1" stop-color="#d9832b"/></linearGradient>
-        </defs>
-        <!-- 联名行（原创文字，排版照原版） -->
+      <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="饱腹派对">
+        <defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b34a"/><stop offset="1" stop-color="#d9832b"/></linearGradient></defs>
         <text x="36" y="62" font-size="30" font-weight="900" fill="#3a2b22">饱腹工坊</text>
         <rect x="196" y="48" width="17" height="17" rx="2" fill="#d8442f"/>
         <text x="222" y="65" font-size="27" font-weight="800" fill="#3a2b22">×</text>
         <text x="252" y="63" font-size="31" font-weight="800" fill="#3a2b22">小熊和伙伴们</text>
         <text x="36" y="80" font-size="10" letter-spacing="1.5" fill="#7a6252">悠哉派对 · 拍照相框</text>
-        <!-- 炸串 -->
-        <g>
-          <ellipse cx="216" cy="330" rx="168" ry="66" fill="url(#kushi)" stroke="#b96822" stroke-width="5"/>
-          <g fill="#e8a441" opacity=".85"><circle cx="110" cy="305" r="9"/><circle cx="160" cy="345" r="7"/><circle cx="230" cy="300" r="8"/><circle cx="290" cy="345" r="9"/><circle cx="120" cy="350" r="6"/><circle cx="255" cy="360" r="6"/></g>
-          <path d="M186 388c-14 22-6 44 8 58 12 12 10 28-2 36" fill="none" stroke="#8a4a20" stroke-width="20" stroke-linecap="round"/>
-          <rect x="376" y="326" width="200" height="9" rx="4" fill="#8a4a20"/>
-        </g>
-        <!-- 大熊（原创：圆耳 + 围巾） -->
-        <g>
-          <ellipse cx="105" cy="243" rx="72" ry="48" fill="#c58a3c"/>
-          <circle cx="88" cy="168" r="27" fill="#c58a3c"/><circle cx="88" cy="168" r="13" fill="#f0c869"/>
-          <circle cx="230" cy="168" r="27" fill="#c58a3c"/><circle cx="230" cy="168" r="13" fill="#f0c869"/>
-          <circle cx="159" cy="205" r="82" fill="#d99f4b"/>
-          <ellipse cx="159" cy="228" rx="47" ry="35" fill="#fbe9c9"/>
-          <circle cx="126" cy="196" r="8" fill="#4a382b"/><circle cx="192" cy="196" r="8" fill="#4a382b"/>
-          <ellipse cx="159" cy="219" rx="10" ry="7" fill="#4a382b"/>
-          <path d="M159 226v10m0 0q-12 10-22 0m22 0q12 10 22 0" fill="none" stroke="#4a382b" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M103 255q56 22 112 0" fill="none" stroke="#e73828" stroke-width="12" stroke-linecap="round"/>
-        </g>
-        <!-- 两只小熊 + 小鸡 -->
-        <g>
-          <circle cx="352" cy="246" r="20" fill="#8b5e3c"/><circle cx="400" cy="246" r="20" fill="#8b5e3c"/>
-          <circle cx="376" cy="270" r="43" fill="#a9744a"/>
-          <ellipse cx="376" cy="283" rx="23" ry="17" fill="#f4ddba"/>
-          <circle cx="362" cy="262" r="5" fill="#43312a"/><circle cx="390" cy="262" r="5" fill="#43312a"/>
-          <circle cx="376" cy="277" r="5" fill="#43312a"/>
-          <ellipse cx="376" cy="316" rx="20" ry="17" fill="#a9744a"/>
-          <circle cx="462" cy="239" r="18" fill="#f7eee0"/><circle cx="496" cy="239" r="18" fill="#f7eee0"/>
-          <circle cx="479" cy="264" r="41" fill="#fff8ec"/>
-          <circle cx="466" cy="258" r="5" fill="#43312a"/><circle cx="492" cy="258" r="5" fill="#43312a"/>
-          <circle cx="479" cy="273" r="5" fill="#d9635a"/>
-          <ellipse cx="479" cy="311" rx="19" ry="16" fill="#fff8ec"/>
-          <circle cx="452" cy="196" r="24" fill="#f6d34e"/>
-          <circle cx="446" cy="190" r="3.5" fill="#43312a"/><circle cx="458" cy="190" r="3.5" fill="#43312a"/>
-          <path d="M444 200q8 8 16 0" fill="none" stroke="#43312a" stroke-width="3" stroke-linecap="round"/>
-          <path d="M452 172l8-10 8 10z" fill="#e98b34"/>
-          <circle cx="466" cy="160" r="12" fill="#c47a34"/>
-        </g>
-        <!-- 标题组 -->
-        <g>
-          <path d="M118 372q182-30 364 0l-10 40q-172-24-344 0z" fill="#e73828"/>
-          <text x="300" y="400" text-anchor="middle" font-size="23" font-weight="900" fill="#fff">大家一起 悠哉一下</text>
-          <text x="300" y="465" text-anchor="middle" font-size="52" font-weight="900" fill="#fff" stroke="#e73828" stroke-width="12" paint-order="stroke">饱腹派对</text>
-          <rect x="166" y="482" width="268" height="58" rx="29" fill="#e73828"/>
-          <rect x="173" y="489" width="254" height="44" rx="22" fill="none" stroke="#fff" stroke-width="2.5"/>
-          <text x="300" y="520" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">拍照相框</text>
-        </g>
+        <g><ellipse cx="216" cy="330" rx="168" ry="66" fill="url(#kg)" stroke="#b96822" stroke-width="5"/>
+        <g fill="#e8a441" opacity=".85"><circle cx="110" cy="305" r="9"/><circle cx="160" cy="345" r="7"/><circle cx="230" cy="300" r="8"/><circle cx="290" cy="345" r="9"/><circle cx="120" cy="350" r="6"/><circle cx="255" cy="360" r="6"/></g>
+        <path d="M186 388c-14 22-6 44 8 58 12 12 10 28-2 36" fill="none" stroke="#8a4a20" stroke-width="20" stroke-linecap="round"/>
+        <rect x="376" y="326" width="200" height="9" rx="4" fill="#8a4a20"/></g>
+        <g><ellipse cx="105" cy="243" rx="72" ry="48" fill="#c58a3c"/>
+        <circle cx="88" cy="168" r="27" fill="#c58a3c"/><circle cx="88" cy="168" r="13" fill="#f0c869"/>
+        <circle cx="230" cy="168" r="27" fill="#c58a3c"/><circle cx="230" cy="168" r="13" fill="#f0c869"/>
+        <circle cx="159" cy="205" r="82" fill="#d99f4b"/><ellipse cx="159" cy="228" rx="47" ry="35" fill="#fbe9c9"/>
+        <circle cx="126" cy="196" r="8" fill="#4a382b"/><circle cx="192" cy="196" r="8" fill="#4a382b"/>
+        <ellipse cx="159" cy="219" rx="10" ry="7" fill="#4a382b"/>
+        <path d="M159 226v10m0 0q-12 10-22 0m22 0q12 10 22 0" fill="none" stroke="#4a382b" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M103 255q56 22 112 0" fill="none" stroke="#e73828" stroke-width="12" stroke-linecap="round"/></g>
+        <g><circle cx="352" cy="246" r="20" fill="#8b5e3c"/><circle cx="400" cy="246" r="20" fill="#8b5e3c"/>
+        <circle cx="376" cy="270" r="43" fill="#a9744a"/><ellipse cx="376" cy="283" rx="23" ry="17" fill="#f4ddba"/>
+        <circle cx="362" cy="262" r="5" fill="#43312a"/><circle cx="390" cy="262" r="5" fill="#43312a"/><circle cx="376" cy="277" r="5" fill="#43312a"/>
+        <circle cx="462" cy="239" r="18" fill="#f7eee0"/><circle cx="496" cy="239" r="18" fill="#f7eee0"/>
+        <circle cx="479" cy="264" r="41" fill="#fff8ec"/><circle cx="466" cy="258" r="5" fill="#43312a"/><circle cx="492" cy="258" r="5" fill="#43312a"/>
+        <circle cx="479" cy="273" r="5" fill="#d9635a"/><circle cx="452" cy="196" r="24" fill="#f6d34e"/>
+        <circle cx="446" cy="190" r="3.5" fill="#43312a"/><circle cx="458" cy="190" r="3.5" fill="#43312a"/>
+        <path d="M444 200q8 8 16 0" fill="none" stroke="#43312a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M452 172l8-10 8 10z" fill="#e98b34"/></g>
+        <g><path d="M118 372q182-30 364 0l-10 40q-172-24-344 0z" fill="#e73828"/>
+        <text x="300" y="400" text-anchor="middle" font-size="23" font-weight="900" fill="#fff">大家一起 悠哉一下</text>
+        <text x="300" y="465" text-anchor="middle" font-size="52" font-weight="900" fill="#e73828" stroke="#ffd54a" stroke-width="12" paint-order="stroke">饱腹派对</text>
+        <rect x="166" y="482" width="268" height="58" rx="29" fill="#e73828"/>
+        <rect x="173" y="489" width="254" height="44" rx="22" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <text x="300" y="520" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">拍照相框</text></g>
         <text x="512" y="392" font-size="19" font-weight="800" fill="#d84a3a" transform="rotate(8 512 392)">现炸</text>
         <text x="500" y="416" font-size="19" font-weight="800" fill="#d84a3a" transform="rotate(8 500 416)">酥脆</text>
         <text x="500" y="580" text-anchor="end" font-size="12" fill="#9c7c7c">非官方复刻</text>
       </svg>
     </div>
-    <div class="actions">
-      <button class="btn primary" id="btnStart">
-        <svg class="shape" viewBox="0 0 281 51" preserveAspectRatio="none"><path fill="#e73828" d="M8 9q34-9 66-6t64 3 62-4 66 5q7 1 7 10v22q0 9-8 10-32 5-65 3t-64-2-63 4-65-3Q0 50 0 42V18q0-8 8-9z"/></svg>
-        <span class="inner"></span><span class="txt">开始拍照<svg class="arw" viewBox="0 0 20 20"><path d="M3 10h12m-5-5 5 5-5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </button>
-      <button class="btn secondary" id="btnHow">
-        <svg class="shape" viewBox="0 0 281 51" preserveAspectRatio="none"><path fill="#fff" stroke="#e73828" stroke-width="2" d="M8 9q34-9 66-6t64 3 62-4 66 5q7 1 7 10v22q0 9-8 10-32 5-65 3t-64-2-63 4-65-3Q0 50 0 42V18q0-8 8-9z"/></svg>
-        <span class="txt">玩法说明<svg class="arw" viewBox="0 0 20 20"><path d="M3 10h12m-5-5 5 5-5 5" fill="none" stroke="#e73828" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </button>
+    <div id="titleActions">
+      <button class="btn" id="btnStart"><svg class="shape" viewBox="0 0 281 51" preserveAspectRatio="none"><path fill="#e73828" d="M8 9q34-9 66-6t64 3 62-4 66 5q7 1 7 10v22q0 9-8 10-32 5-65 3t-64-2-63 4-65-3Q0 50 0 42V18q0-8 8-9z"/></svg><span class="inner"></span><span class="txt">开始拍照<svg class="arw" viewBox="0 0 20 20"><path d="M3 10h12m-5-5 5 5-5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button class="btn sec" id="btnHow"><svg class="shape" viewBox="0 0 281 51" preserveAspectRatio="none"><path fill="#fff" stroke="#e73828" stroke-width="2" d="M8 9q34-9 66-6t64 3 62-4 66 5q7 1 7 10v22q0 9-8 10-32 5-65 3t-64-2-63 4-65-3Q0 50 0 42V18q0-8 8-9z"/></svg><span class="txt">玩法说明<svg class="arw" viewBox="0 0 20 20"><path d="M3 10h12m-5-5 5 5-5 5" fill="none" stroke="#e73828" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       <span class="terms" id="btnTerms">使用条款</span>
-    </div>
-    <div class="note">
-      <b>本内容仅支持手机使用。</b><br>
-      推荐：iOS 18 及以上 Safari ／ Android 15 及以上 Chrome<br>
-      电脑上可点「从相册选图」体验。无需下载 App，也不用注册。
-    </div>
-    <div class="foot">本页面为还原排版的非官方复刻，未使用官方角色图片与标识。</div>
-  </section>
-
-  <!-- 拍照 -->
-  <section id="cam" class="hidden">
-    <div class="bar"><button class="link" id="btnBack1">← 返回</button><span>相机</span><button class="link" id="btnFlip">切换镜头</button></div>
-    <div class="stage">
-      <video id="video" autoplay playsinline muted></video>
-      <canvas class="frame" id="frameCanvas"></canvas>
-    </div>
-    <div class="row">
-      <button class="pill ghost" id="btnPick">从相册选图</button>
-      <button class="pill" id="btnShoot">拍照</button>
-    </div>
-    <div class="note" id="camNote">请允许使用摄像头。</div>
-  </section>
-
-  <!-- 结果 -->
-  <section id="shot" class="hidden">
-    <div class="bar"><button class="link" id="btnBack2">← 重拍</button><span>成片</span><span></span></div>
-    <div class="stage"><img class="shotimg" id="result" alt="合成照片"></div>
-    <div class="row">
-      <button class="pill ghost" id="btnSave">保存图片</button>
-      <button class="pill" id="btnShare">分享</button>
-    </div>
-    <div class="note">照片仅在本机生成，不会上传到服务器。</div>
-  </section>
-
-  <input type="file" id="file" accept="image/*" capture="environment">
-
-  <div id="how" class="hidden">
-    <div class="box">
-      <h2 id="howTitle">玩法说明</h2>
-      <div id="howBody"><ol>
-        <li>点「开始拍照」，允许使用摄像头。</li>
-        <li>看着叠加相框的预览，把位置对准。</li>
-        <li>点「拍照」合成照片；「切换镜头」可切换前后摄像头。</li>
-        <li>「保存图片」存到本机，「分享」可发给好友。</li>
-        <li>相机不可用时，点「从相册选图」用已有照片。</li>
-      </ol></div>
-      <p class="note" style="text-align:left;padding:10px 0 0">推荐环境：iOS 18 及以上 Safari ／ Android 15 及以上 Chrome。照片在手机内处理，不会外传。本页面为非官方复刻。</p>
-      <button class="pill" id="btnCloseHow" style="margin-top:16px;width:100%">关闭</button>
+      <div class="small"><b>本内容仅支持手机竖屏使用。</b><br>推荐：iOS 18 及以上 Safari ／ Android 15 及以上 Chrome<br>无需下载 App，也不用注册。</div>
     </div>
   </div>
 </div>
-<div class="toast" id="toast"></div>
+
+<!-- 相框选择 -->
+<div class="screen hidden" id="selectScreen">
+  <div class="board">
+    <h2 class="selTitle">选一个相框</h2>
+    <canvas class="selPreview" id="selCanvas" width="720" height="1280"></canvas>
+    <div class="selRow" id="selRow"></div>
+    <button class="btn" id="btnGoCam"><svg class="shape" viewBox="0 0 281 51" preserveAspectRatio="none"><path fill="#e73828" d="M8 9q34-9 66-6t64 3 62-4 66 5q7 1 7 10v22q0 9-8 10-32 5-65 3t-64-2-63 4-65-3Q0 50 0 42V18q0-8 8-9z"/></svg><span class="inner"></span><span class="txt">用这个拍照<svg class="arw" viewBox="0 0 20 20"><path d="M3 10h12m-5-5 5 5-5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    <button class="terms" id="btnSelBack">← 返回首页</button>
+  </div>
+</div>
+
+<!-- 相机 -->
+<div class="screen hidden" id="camScreen">
+  <div class="board">
+    <div class="photoContent">
+      <div class="preview" id="preview">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="fFixed" width="720" height="1280"></canvas>
+        <canvas id="fChara" width="720" height="1280"></canvas>
+        <div class="flash" id="flash"></div>
+        <div class="frameBar" id="frameBar"></div>
+        <div class="camError hidden" id="camError"><p id="camErrorText">无法使用相机，请允许摄像头权限后重试，或从相册选一张照片。</p><button class="retry" id="btnRetry">重试</button><button class="retry" id="btnPick" style="background:#fff;color:#e73828">从相册选图</button></div>
+      </div>
+      <div class="photoActions">
+        <div class="photoControls">
+          <button class="mini" id="btnBack1">← 返回</button>
+          <button class="shutter" id="btnShoot" aria-label="拍照"></button>
+          <button class="mini" id="btnFlip">切换</button>
+        </div>
+        <div class="spacer"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 结果 -->
+<div class="screen hidden" id="resultScreen">
+  <div class="board">
+    <img id="resultImg" alt="合成照片">
+    <p class="resNote">照片仅在本机生成，不会上传服务器</p>
+    <div class="resRow">
+      <button class="pillBtn" id="btnSave">保存图片</button>
+      <button class="pillBtn ghost" id="btnShare">分享</button>
+    </div>
+    <div class="resRow">
+      <button class="pillBtn ghost" id="btnRetake">重拍</button>
+      <button class="pillBtn ghost" id="btnChangeFrame">换相框</button>
+    </div>
+    <button class="terms" id="btnResultBack">← 返回首页</button>
+  </div>
+</div>
+
+<input type="file" id="file" accept="image/*">
+
+<div id="modal" class="hidden"><div class="modalBox"><h2 id="modalTitle">玩法说明</h2><div id="modalBody"></div><p class="note">推荐环境：iOS 18 及以上 Safari ／ Android 15 及以上 Chrome。本页面为非官方复刻，未使用官方角色图片与标识。</p><button class="pillBtn" id="btnCloseModal" style="width:100%;margin-top:calc(14 * var(--u))">关闭</button></div></div>
+<div id="toast"></div>
+<div id="loading" class="hidden"><div class="spin"></div></div>
+<div id="rotate" class="hidden"><div class="rotIcon"></div><p class="rotText">请竖屏使用<br>本相框仅支持竖屏拍摄</p></div>
 
 <script>
 (function(){
-  function $(id){return document.getElementById(id);}
-  function show(id){['top','cam','shot'].forEach(function(k){$(k).classList.toggle('hidden',k!==id);});}
-  var toastTimer;
-  function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(function(){e.classList.remove('on');},2200);}
-  function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
-  function circle(c,x,y,r){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}
-  function bear(c,cx,cy,r,coat,muzzle){
-    c.fillStyle=coat; circle(c,cx-r*.72,cy-r*.74,r*.36); circle(c,cx+r*.72,cy-r*.74,r*.36);
-    c.fillStyle='#f0c869'; circle(c,cx-r*.72,cy-r*.74,r*.17); circle(c,cx+r*.72,cy-r*.74,r*.17);
-    c.fillStyle=coat; circle(c,cx,cy,r);
-    c.fillStyle=muzzle; c.beginPath();c.ellipse(cx,cy+r*.2,r*.55,r*.42,0,0,Math.PI*2);c.fill();
-    c.fillStyle='#43312a'; circle(c,cx-r*.35,cy-r*.12,r*.09); circle(c,cx+r*.35,cy-r*.12,r*.09); circle(c,cx,cy+r*.06,r*.11);
-    c.strokeStyle='#43312a'; c.lineWidth=r*.055; c.beginPath();c.arc(cx,cy+r*.08,r*.36,.15*Math.PI,.85*Math.PI);c.stroke();
-  }
-  function kushi(c,x,y,u){
-    c.strokeStyle='#a9682c'; c.lineWidth=.45*u;
-    for(var i=0;i<3;i++){
-      var sx=x+i*2.2*u;
-      c.beginPath();c.moveTo(sx,y);c.lineTo(sx,y+7*u);c.stroke();
-      c.fillStyle=['#f2b34c','#dd8450','#e8c46a'][i];
-      circle(c,sx,y+2.2*u,1.25*u); circle(c,sx,y+5*u,1.25*u);
-    }
-  }
+function $(id){return document.getElementById(id);}
+var W=720,H=1280,CN='"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+var SCREENS=['titleScreen','selectScreen','camScreen','resultScreen'];
+function show(id){SCREENS.forEach(function(k){$(k).classList.toggle('hidden',k!==id);});}
+var tt;
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on');},2200);}
 
-  /* 相框：原版配色（粉 / 红 / 奶油），角色为自绘，文字为中文 */
-  function drawFrame(c,w,h){
-    var u=w/100,CN='"PingFang SC","Microsoft YaHei",sans-serif'; c.clearRect(0,0,w,h); c.save();
-    c.strokeStyle='rgba(255,255,255,.96)'; c.lineWidth=2.6*u; rr(c,2.4*u,2.4*u,95.2*u,95.2*u,5*u); c.stroke();
-    c.strokeStyle='rgba(231,56,40,.55)'; c.lineWidth=.35*u; rr(c,4.4*u,4.4*u,91.2*u,91.2*u,4*u); c.stroke();
-    // 顶部红弧
-    c.fillStyle='#e73828'; c.beginPath();
-    c.moveTo(9*u,7*u); c.quadraticCurveTo(50*u,3*u,91*u,7*u); c.lineTo(91*u,19*u);
-    c.quadraticCurveTo(50*u,15*u,9*u,19*u); c.closePath(); c.fill();
-    c.fillStyle='#fff'; c.textAlign='center'; c.textBaseline='middle';
-    c.font='900 '+(4.2*u)+'px '+CN;
-    c.fillText('大家一起 · 悠哉饱腹派对',w/2,12*u);
-    // 彩旗
-    var cols=['#e73828','#f2b34c','#9fc7a5','#a8b8dd','#e7a9c4'];
-    c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=.2*u;
-    c.beginPath();c.moveTo(8*u,22*u);c.quadraticCurveTo(50*u,26*u,92*u,22*u);c.stroke();
-    for(var i=0;i<9;i++){
-      c.fillStyle=cols[i%cols.length];
-      var x=(13+i*9.3)*u,y=23.5*u,s=2*u;
-      c.beginPath();c.moveTo(x,y);c.lineTo(x+s,y);c.lineTo(x+s/2,y+s*1.5);c.closePath();c.fill();
-    }
-    bear(c,15*u,34*u,5.2*u,'#d99f4b','#fbe9c9');
-    bear(c,85*u,34*u,4.4*u,'#fff8ec','#fff');
-    kushi(c,76*u,25*u,u);
-    // 底部红框白字
-    c.fillStyle='#e73828'; rr(c,20*u,82*u,60*u,11*u,5.5*u); c.fill();
-    c.strokeStyle='rgba(255,255,255,.9)'; c.lineWidth=.4*u; rr(c,21.4*u,83.4*u,57.2*u,8.2*u,4.2*u); c.stroke();
-    c.fillStyle='#fff'; c.font='900 '+(4.6*u)+'px '+CN;
-    c.fillText('拍照相框',w/2,87.5*u);
-    c.fillStyle='rgba(255,255,255,.9)'; c.font='700 '+(2.6*u)+'px '+CN;
-    c.fillText('现炸酥脆 ♪  '+new Date().toLocaleDateString('zh-CN'),w/2,96*u);
-    c.restore();
-  }
+/* 官方同款等比例适配：min(100vw/393, 100vh/711) */
+function fit(){
+  var vw=document.documentElement.clientWidth,vh=window.innerHeight;
+  var u=Math.min(vw/393,vh/711);
+  document.documentElement.style.setProperty('--u',u+'px');
+  document.documentElement.style.setProperty('--vh',(vh/100)+'px');
+  checkRotate();
+}
+function checkRotate(){
+  var touch=(navigator.maxTouchPoints>0)||/iPhone|Android|Mobile/i.test(navigator.userAgent);
+  $('rotate').classList.toggle('hidden',!(touch&&window.innerWidth>window.innerHeight));
+}
+fit();
+window.addEventListener('resize',fit);window.addEventListener('orientationchange',fit);
+document.addEventListener('dblclick',function(e){e.preventDefault();});
+document.addEventListener('gesturestart',function(e){e.preventDefault();});
+document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault();},{passive:false});
 
-  var stream=null,facing='user',lastUrl='';
-  function stopCam(){if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}}
-  function paintFrame(){
-    var v=$('video'),fc=$('frameCanvas');
-    if(!v.videoWidth){fc.width=900;fc.height=1200;}else{
-      var ratio=v.videoHeight/v.videoWidth;
-      fc.width=Math.round(v.videoWidth);fc.height=Math.round(v.videoWidth*Math.max(1.15,Math.min(1.6,ratio)));
-    }
-    drawFrame(fc.getContext('2d'),fc.width,fc.height);
-  }
-  async function startCam(){
-    stopCam();
-    $('camNote').textContent='正在启动相机…';
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-      $('camNote').textContent='当前浏览器无法使用相机，请改用「从相册选图」。';return;
-    }
-    try{
-      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});
-      var v=$('video');v.srcObject=stream;await v.play();
-      paintFrame();$('camNote').textContent='对准相框后点「拍照」。';
-    }catch(e){
-      $('camNote').textContent='无法打开相机，请从「从相册选图」里选一张照片。';
-    }
-  }
-  function compose(source,isMirror){
-    var fc=$('frameCanvas'),out=document.createElement('canvas');
-    var w=900,h=Math.round(900*(fc.height/fc.width||4/3));
-    out.width=w;out.height=h;var c=out.getContext('2d');
-    var iw=source.videoWidth||source.naturalWidth,ih=source.videoHeight||source.naturalHeight;
-    var scale=Math.max(w/iw,h/ih),dw=iw*scale,dh=ih*scale;
-    c.save();
-    if(isMirror){c.translate(w,0);c.scale(-1,1);}
-    c.drawImage(source,(w-dw)/2,(h-dh)/2,dw,dh);
-    c.restore();
-    var tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;
-    drawFrame(tmp.getContext('2d'),w,h);
-    c.drawImage(tmp,0,0);
-    lastUrl=out.toDataURL('image/png');
-    $('result').src=lastUrl;show('shot');
-  }
+/* 五款自绘相框：官方 750 基准等比到 720x1280 输出 */
+var FRAMES=[
+ {n:'1',main:'#e73828',sub:'#ffd54a',top:'大家一起 · 悠哉饱腹派对',bears:[[.15,.34,.055,'#d99f4b','#fbe9c9'],[.85,.34,.045,'#fff8ec','#fff']],kushi:[.76,.25]},
+ {n:'2',main:'#f0842f',sub:'#fff0a8',top:'热乎乎的饱腹派对',bears:[[.22,.30,.062,'#a9744a','#f4ddba'],[.80,.40,.040,'#f6d34e','#fff3c4']],kushi:[.14,.60]},
+ {n:'3',main:'#d7556b',sub:'#ffd9e2',top:'和小熊一起拍照吧',bears:[[.50,.30,.075,'#d99f4b','#fbe9c9']],kushi:[.80,.62]},
+ {n:'4',main:'#3f9e86',sub:'#c8f0d8',top:'悠哉午后 · 拍照相框',bears:[[.18,.42,.050,'#c58a3c','#f0c869'],[.82,.28,.055,'#fff8ec','#fff']],kushi:[.50,.66]},
+ {n:'5',main:'#6a72c4',sub:'#d9ddff',top:'饱腹派对 · 纪念一张',bears:[[.30,.34,.055,'#d99f4b','#fbe9c9'],[.70,.46,.048,'#a9744a','#f4ddba']],kushi:[.50,.22]}
+];
+var idx=0;
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function circle(c,x,y,r){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}
+function bear(c,cx,cy,r,coat,muzzle){
+  c.fillStyle=coat;circle(c,cx-r*.72,cy-r*.74,r*.36);circle(c,cx+r*.72,cy-r*.74,r*.36);
+  c.fillStyle='#f0c869';circle(c,cx-r*.72,cy-r*.74,r*.17);circle(c,cx+r*.72,cy-r*.74,r*.17);
+  c.fillStyle=coat;circle(c,cx,cy,r);
+  c.fillStyle=muzzle;c.beginPath();c.ellipse(cx,cy+r*.2,r*.55,r*.42,0,0,Math.PI*2);c.fill();
+  c.fillStyle='#43312a';circle(c,cx-r*.35,cy-r*.12,r*.09);circle(c,cx+r*.35,cy-r*.12,r*.09);circle(c,cx,cy+r*.06,r*.11);
+  c.strokeStyle='#43312a';c.lineWidth=r*.055;c.beginPath();c.arc(cx,cy+r*.08,r*.36,.15*Math.PI,.85*Math.PI);c.stroke();
+}
+function kushi(c,x,y,u){
+  c.strokeStyle='#a9682c';c.lineWidth=.45*u;
+  for(var i=0;i<3;i++){var sx=x+i*2.2*u;c.beginPath();c.moveTo(sx,y);c.lineTo(sx,y+7*u);c.stroke();
+    c.fillStyle=['#f2b34c','#dd8450','#e8c46a'][i];circle(c,sx,y+2.2*u,1.25*u);circle(c,sx,y+5*u,1.25*u);}
+}
+/* 固定层：外框、顶部红弧、彩旗、底部标签 */
+function drawFixed(c,f){
+  var u=W/100;c.clearRect(0,0,W,H);c.save();
+  c.strokeStyle='rgba(255,255,255,.96)';c.lineWidth=2.6*u;rr(c,2.4*u,2.4*u,95.2*u,95.2*u,5*u);c.stroke();
+  c.strokeStyle=f.main;c.globalAlpha=.55;c.lineWidth=.35*u;rr(c,4.4*u,4.4*u,91.2*u,91.2*u,4*u);c.stroke();c.globalAlpha=1;
+  c.fillStyle=f.main;c.beginPath();c.moveTo(9*u,7*u);c.quadraticCurveTo(50*u,3*u,91*u,7*u);c.lineTo(91*u,19*u);c.quadraticCurveTo(50*u,15*u,9*u,19*u);c.closePath();c.fill();
+  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font='900 '+(4.2*u)+'px '+CN;c.fillText(f.top,W/2,12*u);
+  var cols=[f.main,'#f2b34c','#9fc7a5','#a8b8dd',f.sub];
+  c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=.2*u;c.beginPath();c.moveTo(8*u,22*u);c.quadraticCurveTo(50*u,26*u,92*u,22*u);c.stroke();
+  for(var i=0;i<9;i++){c.fillStyle=cols[i%cols.length];var x=(13+i*9.3)*u,y=23.5*u,s=2*u;c.beginPath();c.moveTo(x,y);c.lineTo(x+s,y);c.lineTo(x+s/2,y+s*1.5);c.closePath();c.fill();}
+  c.fillStyle=f.main;rr(c,20*u,82*u,60*u,11*u,5.5*u);c.fill();
+  c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=.4*u;rr(c,21.4*u,83.4*u,57.2*u,8.2*u,4.2*u);c.stroke();
+  c.fillStyle='#fff';c.font='900 '+(4.6*u)+'px '+CN;c.fillText('拍照相框',W/2,87.5*u);
+  c.fillStyle='rgba(255,255,255,.92)';c.font='700 '+(2.6*u)+'px '+CN;c.fillText('现炸酥脆 ♪  '+new Date().toLocaleDateString('zh-CN'),W/2,96*u);
+  c.restore();
+}
+/* 可拖拽层：角色与串炸 */
+function drawChara(c,f){
+  c.clearRect(0,0,W,H);c.save();
+  f.bears.forEach(function(b){bear(c,b[0]*W,b[1]*H,b[2]*W,b[3],b[4]);});
+  kushi(c,f.kushi[0]*W,f.kushi[1]*H,W/100);
+  [[.13,.76],[.87,.76],[.13,.46],[.87,.46]].forEach(function(p,i){c.fillStyle=i%2?'rgba(255,255,255,.85)':f.main;circle(c,p[0]*W,p[1]*H,1.5*W/100);});
+  c.restore();
+}
+var fixed=$('fFixed').getContext('2d'),chara=$('fChara').getContext('2d'),selCtx=$('selCanvas').getContext('2d');
+function paintFrames(){var f=FRAMES[idx];drawFixed(fixed,f);drawChara(chara,f);drawFixed(selCtx,f);drawChara(selCtx,f);
+  Array.prototype.forEach.call($('selRow').children,function(b,i){b.classList.toggle('on',i===idx);});
+  Array.prototype.forEach.call($('frameBar').children,function(b,i){b.classList.toggle('on',i===idx);});}
+FRAMES.forEach(function(f,i){
+  var b=document.createElement('button');b.className='selItem';b.style.background=f.main;b.textContent=f.n;b.onclick=function(){idx=i;paintFrames();};$('selRow').appendChild(b);
+  var d=document.createElement('button');d.className='frameDot';d.style.background=f.main;d.title='相框'+f.n;d.onclick=function(){idx=i;paintFrames();toast('已切换到相框 '+f.n);};$('frameBar').appendChild(d);
+});
+paintFrames();
 
-  var HOW='<ol><li>点「开始拍照」，允许使用摄像头。</li><li>看着叠加相框的预览，把位置对准。</li><li>点「拍照」合成照片；「切换镜头」可切换前后摄像头。</li><li>「保存图片」存到本机，「分享」可发给好友。</li><li>相机不可用时，点「从相册选图」用已有照片。</li></ol>';
-  var TERMS='<ol><li>本页面为个人娱乐用的非官方复刻，与官方活动无关。</li><li>拍摄的照片仅在本机处理，不会上传或保存到服务器。</li><li>未使用官方角色图片、标识与商标。</li><li>非推荐环境下，显示或保存行为可能略有差异。</li></ol>';
-  $('btnStart').onclick=function(){show('cam');startCam();};
-  $('btnHow').onclick=function(){$('howTitle').textContent='玩法说明';$('howBody').innerHTML=HOW;$('how').classList.remove('hidden');};
-  $('btnTerms').onclick=function(){$('howTitle').textContent='使用条款';$('howBody').innerHTML=TERMS;$('how').classList.remove('hidden');};
-  $('btnCloseHow').onclick=function(){$('how').classList.add('hidden');};
-  $('how').onclick=function(e){if(e.target===this)this.classList.add('hidden');};
-  $('btnBack1').onclick=function(){stopCam();show('top');};
-  $('btnBack2').onclick=function(){show('cam');startCam();};
-  $('btnFlip').onclick=function(){facing=facing==='user'?'environment':'user';startCam();};
-  $('btnShoot').onclick=function(){
-    var v=$('video');
-    if(!v.videoWidth){toast('相机还没准备好');return;}
-    compose(v,facing==='user');
-  };
-  $('btnPick').onclick=function(){$('file').click();};
-  $('file').onchange=function(){
-    var f=this.files&&this.files[0];if(!f)return;
-    var img=new Image();img.onload=function(){
-      var fc=$('frameCanvas');fc.width=900;fc.height=Math.round(900*(img.naturalHeight/img.naturalWidth));
-      drawFrame(fc.getContext('2d'),fc.width,fc.height);
-      compose(img,false);URL.revokeObjectURL(img.src);
-    };img.src=URL.createObjectURL(f);
-  };
-  $('btnSave').onclick=function(){
-    if(!lastUrl)return;
-    var a=document.createElement('a');a.href=lastUrl;a.download='manpuku-photo-'+Date.now()+'.png';a.click();
-    toast('已保存');
-  };
-  $('btnShare').onclick=async function(){
-    if(!lastUrl)return;
-    try{
-      var blob=await (await fetch(lastUrl)).blob();
-      var file=new File([blob],'manpuku-photo.png',{type:'image/png'});
-      if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
-        await navigator.share({files:[file],title:'悠哉饱腹派对 · 拍照相框',text:'拍了张照片♪'});return;
-      }
-      if(navigator.share){await navigator.share({title:'悠哉饱腹派对 · 拍照相框',url:location.href});return;}
-    }catch(e){}
-    $('btnSave').click();toast('当前设备不支持分享，已改为保存');
-  };
-  window.addEventListener('resize',function(){if(!$('cam').classList.contains('hidden'))paintFrame();});
+/* 手势：单指拖拽、双指缩放旋转，阻尼 + 0.5~1.5 边界 */
+var TG={x:0,y:0,s:1,r:0},TR={x:0,y:0,s:1,r:0},raf=0;
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function tick(){
+  var k=.22,done=true;
+  ['x','y','s','r'].forEach(function(p){var d=TG[p]-TR[p];if(Math.abs(d)>0.0005){TR[p]+=d*k;done=false;}else TR[p]=TG[p];});
+  $('fChara').style.transform='translate('+(TR.x/W*100)+'%,'+(TR.y/H*100)+'%) scale('+TR.s+') rotate('+TR.r+'rad)';
+  if(!done)raf=requestAnimationFrame(tick);else raf=0;
+}
+function kick(){if(!raf)raf=requestAnimationFrame(tick);}
+var pts=new Map(),last=null;
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+function ang(a,b){return Math.atan2(b.y-a.y,b.x-a.x);}
+$('fChara').addEventListener('pointerdown',function(e){e.currentTarget.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});last=null;});
+$('fChara').addEventListener('pointermove',function(e){
+  if(!pts.has(e.pointerId))return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  var a=Array.from(pts.values()),rect=$('preview').getBoundingClientRect();
+  if(a.length===1){
+    if(last&&last.x!==undefined){TG.x=clamp(TG.x+(a[0].x-last.x)/rect.width*W,-W*.35,W*.35);TG.y=clamp(TG.y+(a[0].y-last.y)/rect.height*H,-H*.35,H*.35);}
+    last={x:a[0].x,y:a[0].y};
+  }else if(a.length>=2){
+    if(last&&last.d){TG.s=clamp(TG.s*dist(a[0],a[1])/last.d,.5,1.5);TG.r+=ang(a[0],a[1])-last.a;}
+    last={d:dist(a[0],a[1]),a:ang(a[0],a[1])};
+  }
+  kick();
+});
+function endPtr(e){pts.delete(e.pointerId);last=null;}
+$('fChara').addEventListener('pointerup',endPtr);$('fChara').addEventListener('pointercancel',endPtr);
+
+/* 相机：前置默认、1920x1080 ideal、playsinline + muted */
+var stream=null,facing='user',still=null,lastUrl='';
+function stopCam(){if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}}
+async function startCam(){
+  stopCam();$('camError').classList.add('hidden');
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camFail('当前浏览器不支持相机，请从相册选图。');return;}
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080}},audio:false});
+    var v=$('video');v.srcObject=stream;v.playsInline=true;v.muted=true;v.setAttribute('playsinline','');await v.play();still=null;
+  }catch(e){camFail('无法使用相机，请允许摄像头权限后重试，或从相册选一张照片。');}
+}
+function camFail(msg){$('camErrorText').textContent=msg;$('camError').classList.remove('hidden');}
+function flash(){var e=$('flash');e.classList.remove('on');void e.offsetWidth;e.classList.add('on');}
+
+/* 合成：官方 720x1280、JPEG */
+function compose(){
+  var s=still||$('video'),iw=s.videoWidth||s.naturalWidth,ih=s.videoHeight||s.naturalHeight;
+  if(!iw||!ih){toast('画面还没准备好');return null;}
+  var out=document.createElement('canvas');out.width=W;out.height=H;var c=out.getContext('2d');
+  var sc=Math.max(W/iw,H/ih),dw=iw*sc,dh=ih*sc;
+  c.save();if(!still&&facing==='user'){c.translate(W,0);c.scale(-1,1);}
+  c.drawImage(s,(W-dw)/2,(H-dh)/2,dw,dh);c.restore();
+  c.save();c.translate(W/2+TR.x,H/2+TR.y);c.rotate(TR.r);c.scale(TR.s,TR.s);c.drawImage($('fChara'),-W/2,-H/2,W,H);c.restore();
+  c.drawImage($('fFixed'),0,0);
+  return out;
+}
+function capture(){
+  if(!still&&!$('video').videoWidth){toast('相机还没准备好');return;}
+  flash();$('loading').classList.remove('hidden');
+  setTimeout(function(){
+    var out=compose();$('loading').classList.add('hidden');
+    if(!out){toast('拍照失败，请重试');return;}
+    lastUrl=out.toDataURL('image/jpeg',.95);
+    $('resultImg').src=lastUrl;stopCam();show('resultScreen');
+  },220);
+}
+
+/* 导航与按钮 */
+$('btnStart').onclick=function(){show('selectScreen');};
+$('btnSelBack').onclick=function(){show('titleScreen');};
+$('btnGoCam').onclick=function(){show('camScreen');TG={x:0,y:0,s:1,r:0};kick();startCam();};
+$('btnBack1').onclick=function(){stopCam();show('selectScreen');};
+$('btnFlip').onclick=function(){facing=facing==='user'?'environment':'user';startCam();};
+$('btnShoot').onclick=capture;
+$('btnRetry').onclick=startCam;
+$('btnPick').onclick=function(){$('file').click();};
+$('file').onchange=function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var img=new Image();img.onload=function(){still=img;$('camError').classList.add('hidden');toast('已载入照片，点快门合成');URL.revokeObjectURL(img.src);};img.src=URL.createObjectURL(f);
+};
+$('btnRetake').onclick=function(){show('camScreen');startCam();};
+$('btnChangeFrame').onclick=function(){show('selectScreen');};
+$('btnResultBack').onclick=function(){show('titleScreen');};
+$('btnSave').onclick=function(){
+  if(!lastUrl)return;var a=document.createElement('a');a.href=lastUrl;a.download='manpuku-photo-'+Date.now()+'.jpg';a.click();toast('已保存');
+};
+$('btnShare').onclick=async function(){
+  if(!lastUrl)return;
+  try{var blob=await (await fetch(lastUrl)).blob();var file=new File([blob],'manpuku-photo.jpg',{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({files:[file],title:'悠哉饱腹派对 · 拍照相框',text:'拍了张照片♪'});return;}
+    if(navigator.share){await navigator.share({title:'悠哉饱腹派对 · 拍照相框',url:location.href});return;}
+  }catch(e){}
+  $('btnSave').click();toast('当前设备不支持分享，已改为保存');
+};
+var HOW='<ol><li>点「开始拍照」，选一款相框。</li><li>允许使用摄像头（默认前置）。</li><li>可用手指拖动、双指缩放或旋转相框里的角色。</li><li>点红色快门合成照片，可保存或分享。</li><li>相机不可用时，可从相册选图。</li></ol>';
+var TERMS='<ol><li>本页面为个人娱乐用的非官方复刻，与官方活动无关。</li><li>照片仅在本机处理，不会上传或保存到服务器。</li><li>未使用官方角色图片、标识与商标。</li><li>仅支持手机竖屏，推荐 iOS 18+ Safari / Android 15+ Chrome。</li></ol>';
+function openModal(t,b){$('modalTitle').textContent=t;$('modalBody').innerHTML=b;$('modal').classList.remove('hidden');}
+$('btnHow').onclick=function(){openModal('玩法说明',HOW);};
+$('btnTerms').onclick=function(){openModal('使用条款',TERMS);};
+$('btnCloseModal').onclick=function(){$('modal').classList.add('hidden');};
+$('modal').onclick=function(e){if(e.target===this)this.classList.add('hidden');};
 })();
 </script>
 </body>
