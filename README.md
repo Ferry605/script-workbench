@@ -30,5 +30,13 @@ AI 辅助剧本/故事/文案生成工具
 - 「创作引擎」可切回原版本地规则引擎备用；TXT / Markdown / 大纲 MD / JSON 存档 / PDF 五种导出对两种引擎完全一致。
 - 生成引擎：`novel.js`（原版，UMD，可在 Node 下 require 测试）+ `ai-novel-engine.js`（AI 引擎，独立模块）+ `ai-provider.js`（三通道模型适配）+ `ai-packs.json`（大模型构思包）。
 
+## 摄影工坊 · 原图相框拍照
+入口：https://Ferry605.github.io/script-workbench/photo-frame/ （手机竖屏）
+
+- 五款相框直接套用用户提供的 5 张原图，未重绘、未生成任何新图案：`frames/frame-N.jpg` 为原图备份，`frames/frame-N.webp` 是原图仅把中间照片窗挖成透明后的相框层。
+- 毒液／食物前景用 GrabCut 从原图分离为独立透明层 `frames/sticker-N.webp`；拍照时单指拖动换位置、双指缩放旋转，切换相框自动归位，合成时始终处于最上层。
+- 画布 720×1109、预览 329×507 跟随原图 1184×1824 比例，等比不拉伸；导出 720×1109 JPEG。竖屏锁定、安全区避让、前置默认、iOS Safari 兼容、保存与分享均保留。
+- `frames/build.py` 可重跑分层（需 Pillow / NumPy / OpenCV）。
+
 ## 访问
 直接打开 https://Ferry605.github.io/script-workbench/ 即可使用
