@@ -33,10 +33,12 @@ AI 辅助剧本/故事/文案生成工具
 ## 摄影工坊 · 原图相框拍照
 入口：https://Ferry605.github.io/script-workbench/photo-frame/ （手机竖屏）
 
+- 首页直接套用你提供的首页参考图 `home.webp`（按 393×711 视口等比铺满），图上「拍照相框 / 开始拍照 / 玩法说明 / 使用条款」为透明点击热区。
 - 五款相框直接套用用户提供的 5 张原图，未重绘、未生成任何新图案：`frames/frame-N.jpg` 为原图备份，`frames/frame-N.webp` 是原图仅把中间照片窗挖成透明后的相框层。
+- 首页与五款原图右下角的水印已在 `frames/build.py` 中去除：只重建最底部那一小条背景色，其余像素全部保持原样。
 - 毒液／食物前景用 GrabCut 从原图分离为独立透明层 `frames/sticker-N.webp`；拍照时单指拖动换位置、双指缩放旋转，切换相框自动归位，合成时始终处于最上层。
 - 画布 720×1109、预览 329×507 跟随原图 1184×1824 比例，等比不拉伸；导出 720×1109 JPEG。竖屏锁定、安全区避让、前置默认、iOS Safari 兼容、保存与分享均保留。
-- `frames/build.py` 可重跑分层（需 Pillow / NumPy / OpenCV）。
+- `frames/build.py` 可重跑分层并重新生成 `home.webp`（需 Pillow / NumPy / OpenCV）。
 
 ## 访问
 直接打开 https://Ferry605.github.io/script-workbench/ 即可使用

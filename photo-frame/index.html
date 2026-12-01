@@ -13,7 +13,17 @@ body{background:var(--pink);color:var(--ink);font-family:"Noto Sans SC","PingFan
 .hidden{display:none!important}
 .screen{position:fixed;inset:0;background:var(--pink);overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .board{width:calc(393 * var(--u));height:100%;margin:0 auto;position:relative;overflow:hidden}
-/* 首屏：官方 393x711 基准，主视觉 top48 / h424，按钮区 bottom60 / gap10 */
+/* 首屏：直接套用你提供的首页图（已去除 AI 水印），透明热区对齐图上按钮 */
+#titleScreen{background:#fdd5de}
+#titleVisual,#titleActions{display:none!important}
+.homeWrap{position:absolute;top:0;left:0;width:calc(393 * var(--u));height:calc(711 * var(--u));overflow:hidden}
+.homeBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.hot{position:absolute;border:0;background:transparent;padding:0;cursor:pointer;min-height:0}
+.hot:active{background:rgba(255,255,255,.22)}
+#hotFrames{left:25.3%;width:49.4%;top:57.5%;height:5.5%;border-radius:999px}
+#hotStart{left:13.5%;width:73%;top:64%;height:7%;border-radius:999px}
+#hotHow{left:13.5%;width:73%;top:72.5%;height:7%;border-radius:999px}
+#hotTerms{left:42.5%;width:15%;top:81.8%;height:4.2%;border-radius:999px}
 #titleVisual{position:absolute;top:calc(48 * var(--u));left:0;width:100%;height:calc(424 * var(--u));overflow:hidden}
 #titleVisual svg{width:100%;height:100%;display:block;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 .corner{position:absolute;background:#fff;pointer-events:none;border-radius:999px}
@@ -94,6 +104,13 @@ input[type=file]{display:none}
 <!-- 首屏 -->
 <div class="screen" id="titleScreen">
   <div class="board">
+    <div class="homeWrap">
+      <img class="homeBg" src="./home.webp" alt="摄影工坊 · 摄影派对">
+      <button class="hot" id="hotFrames" aria-label="拍照相框"></button>
+      <button class="hot" id="hotStart" aria-label="开始拍照"></button>
+      <button class="hot" id="hotHow" aria-label="玩法说明"></button>
+      <button class="hot" id="hotTerms" aria-label="使用条款"></button>
+    </div>
     <div id="titleVisual">
       <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
       <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="摄影派对">
@@ -226,7 +243,7 @@ input[type=file]{display:none}
 
 <input type="file" id="file" accept="image/*">
 
-<div id="modal" class="hidden"><div class="modalBox"><h2 id="modalTitle">玩法说明</h2><div id="modalBody"></div><p class="note">推荐环境：iOS 18 及以上 Safari ／ Android 15 及以上 Chrome。五款相框图片由你提供并按原样使用，毒液为原图分离出的可移动图层；照片仅在本机处理。</p><button class="pillBtn" id="btnCloseModal" style="width:100%;margin-top:calc(14 * var(--u))">关闭</button></div></div>
+<div id="modal" class="hidden"><div class="modalBox"><h2 id="modalTitle">玩法说明</h2><div id="modalBody"></div><p class="note">推荐环境：iOS 18 及以上 Safari ／ Android 15 及以上 Chrome。首页与五款相框图片由你提供并按原样套用（已去除原图水印），毒液为原图分离出的可移动图层；照片仅在本机处理。</p><button class="pillBtn" id="btnCloseModal" style="width:100%;margin-top:calc(14 * var(--u))">关闭</button></div></div>
 <div id="toast"></div>
 <div id="loading" class="hidden"><div class="spin"></div></div>
 <div id="rotate" class="hidden"><div class="rotIcon"></div><p class="rotText">请竖屏使用<br>本相框仅支持竖屏拍摄</p></div>
@@ -361,7 +378,11 @@ function capture(){
 }
 
 /* 导航与按钮 */
-$('btnStart').onclick=function(){show('selectScreen');};
+$('hotFrames').onclick=function(){show('selectScreen');};
+$('hotStart').onclick=function(){
+  if(!ready){toast('相框加载中，请稍候');return;}
+  show('camScreen');TG={x:0,y:0,s:1,r:0};kick();startCam();
+};
 $('btnSelBack').onclick=function(){show('titleScreen');};
 $('btnGoCam').onclick=function(){show('camScreen');TG={x:0,y:0,s:1,r:0};kick();startCam();};
 $('btnBack1').onclick=function(){stopCam();show('selectScreen');};
@@ -387,11 +408,11 @@ $('btnShare').onclick=async function(){
   }catch(e){}
   $('btnSave').click();toast('当前设备不支持分享，已改为保存');
 };
-var HOW='<ol><li>点「开始拍照」，从你提供的 5 张原图里选一款相框。</li><li>允许使用摄像头（默认前置）。</li><li>毒液是从原图里单独分离出来的：单指拖动换位置，双指缩放 / 旋转，拍照前自己摆到合适的地方。</li><li>点红色快门合成照片，可保存或分享。</li><li>相机不可用时，可从相册选图。</li></ol>';
-var TERMS='<ol><li>五款相框图片由你提供，按原样使用，未重绘或生成任何新图案；图上的原有字样与水印会一并显示。</li><li>毒液贴纸是从你原图里分离出的独立图层，可单独移动、缩放、旋转。</li><li>照片与相框仅在本机合成，不会上传或保存到服务器。</li><li>本页为个人娱乐用途，与任何官方活动无关；仅支持手机竖屏，推荐 iOS 18+ Safari / Android 15+ Chrome。</li></ol>';
+var HOW='<ol><li>点「拍照相框」从你提供的 5 张原图里选一款，或点「开始拍照」直接用当前相框拍摄。</li><li>允许使用摄像头（默认前置）。</li><li>毒液是从原图里单独分离出来的：单指拖动换位置，双指缩放 / 旋转，拍照前自己摆到合适的地方。</li><li>点红色快门合成照片，可保存或分享。</li><li>相机不可用时，可从相册选图。</li></ol>';
+var TERMS='<ol><li>首页与五款相框图片均由你提供并按原样套用，未重绘或生成任何新图案；图片上的原有水印已去除。</li><li>毒液贴纸是从你原图里分离出的独立图层，可单独移动、缩放、旋转。</li><li>照片与相框仅在本机合成，不会上传或保存到服务器。</li><li>本页为个人娱乐用途，与任何官方活动无关；仅支持手机竖屏，推荐 iOS 18+ Safari / Android 15+ Chrome。</li></ol>';
 function openModal(t,b){$('modalTitle').textContent=t;$('modalBody').innerHTML=b;$('modal').classList.remove('hidden');}
-$('btnHow').onclick=function(){openModal('玩法说明',HOW);};
-$('btnTerms').onclick=function(){openModal('使用条款',TERMS);};
+$('hotHow').onclick=function(){openModal('玩法说明',HOW);};
+$('hotTerms').onclick=function(){openModal('使用条款',TERMS);};
 $('btnCloseModal').onclick=function(){$('modal').classList.add('hidden');};
 $('modal').onclick=function(e){if(e.target===this)this.classList.add('hidden');};
 })();
