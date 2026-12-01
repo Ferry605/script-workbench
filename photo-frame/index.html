@@ -101,8 +101,8 @@ input[type=file]{display:none}
         <text x="36" y="62" font-size="30" font-weight="900" fill="#3a2b22">摄影工坊</text>
         <g><rect x="196" y="48" width="20" height="14" rx="3" fill="#d8442f"/><rect x="202" y="45" width="8" height="4" rx="1.5" fill="#d8442f"/><circle cx="206" cy="55" r="3.4" fill="#fff"/></g>
         <text x="222" y="65" font-size="27" font-weight="800" fill="#3a2b22">×</text>
-        <text x="252" y="63" font-size="31" font-weight="800" fill="#3a2b22">小熊摄影队</text>
-        <text x="36" y="80" font-size="10" letter-spacing="1.5" fill="#7a6252">摄影派对 · 拍照相框</text>
+        <text x="252" y="63" font-size="31" font-weight="800" fill="#3a2b22">小熊与毒液</text>
+        <text x="36" y="80" font-size="10" letter-spacing="1.5" fill="#7a6252">摄影派对 · 毒液伙伴</text>
         <g>
           <path d="M132 218q-24-38 6-62M468 218q24-38-6-62" fill="none" stroke="#a9682c" stroke-width="9" stroke-linecap="round"/>
           <rect x="118" y="208" width="364" height="150" rx="24" fill="#413535"/>
@@ -121,7 +121,7 @@ input[type=file]{display:none}
           <circle cx="300" cy="284" r="52" fill="none" stroke="#413535" stroke-width="3"/>
           <g fill="#fff" opacity=".8"><circle cx="300" cy="222" r="3"/><circle cx="362" cy="284" r="3"/><circle cx="300" cy="346" r="3"/><circle cx="238" cy="284" r="3"/></g>
         </g>
-        <g>
+        <g transform="translate(-48,0)">
           <ellipse cx="240" cy="192" rx="17" ry="11" fill="#d99f4b"/>
           <ellipse cx="360" cy="192" rx="17" ry="11" fill="#d99f4b"/>
           <circle cx="262" cy="104" r="19" fill="#d99f4b"/><circle cx="338" cy="104" r="19" fill="#d99f4b"/>
@@ -132,6 +132,19 @@ input[type=file]{display:none}
           <ellipse cx="300" cy="151" rx="7" ry="5" fill="#4a382b"/>
           <path d="M300 156v8m0 0q-8 7-15 0m15 0q8 7 15 0" fill="none" stroke="#4a382b" stroke-width="3" stroke-linecap="round"/>
           <circle cx="262" cy="150" r="7" fill="#e98b6b" opacity=".6"/><circle cx="338" cy="150" r="7" fill="#e98b6b" opacity=".6"/>
+        </g>
+        <!-- 相机上方的毒液：黑色共生体触手 + 毒液头 -->
+        <g>
+          <path d="M474 218q36-30 26-66t-36-18" fill="none" stroke="#17161c" stroke-width="13" stroke-linecap="round"/>
+          <path d="M126 216q-32-26-22-58" fill="none" stroke="#17161c" stroke-width="12" stroke-linecap="round"/>
+          <path d="M348 210q-12-34 16-46" fill="none" stroke="#17161c" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="404" cy="146" r="44" fill="#17161c" stroke="#fff" stroke-width="6"/>
+          <path d="M365 132q22-26 40-8-8 20-40 8z" fill="#fff"/>
+          <path d="M443 132q-22-26-40-8 8 20 40 8z" fill="#fff"/>
+          <path d="M374 160q30 30 60 0-30 14-60 0z" fill="#3a1016"/>
+          <g fill="#fff"><path d="M378 160l7 12 7-12z"/><path d="M392 164l7 12 7-12z"/><path d="M406 164l7 12 7-12z"/><path d="M420 160l7 12 7-12z"/></g>
+          <ellipse cx="404" cy="178" rx="11" ry="6" fill="#e0473f"/>
+          <path d="M452 206q22-18 14-40" fill="none" stroke="#17161c" stroke-width="9" stroke-linecap="round"/>
         </g>
         <g fill="#ffd54a">
           <path d="M156 156l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
@@ -213,7 +226,7 @@ input[type=file]{display:none}
 
 <input type="file" id="file" accept="image/*">
 
-<div id="modal" class="hidden"><div class="modalBox"><h2 id="modalTitle">玩法说明</h2><div id="modalBody"></div><p class="note">推荐环境：iOS 18 及以上 Safari ／ Android 15 及以上 Chrome。摄影工坊为原创手绘主题，未使用任何官方角色图片与标识。</p><button class="pillBtn" id="btnCloseModal" style="width:100%;margin-top:calc(14 * var(--u))">关闭</button></div></div>
+<div id="modal" class="hidden"><div class="modalBox"><h2 id="modalTitle">玩法说明</h2><div id="modalBody"></div><p class="note">推荐环境：iOS 18 及以上 Safari ／ Android 15 及以上 Chrome。摄影工坊为原创手绘主题，毒液风格角色与装饰均为自绘，未使用任何官方角色图片与标识。</p><button class="pillBtn" id="btnCloseModal" style="width:100%;margin-top:calc(14 * var(--u))">关闭</button></div></div>
 <div id="toast"></div>
 <div id="loading" class="hidden"><div class="spin"></div></div>
 <div id="rotate" class="hidden"><div class="rotIcon"></div><p class="rotText">请竖屏使用<br>本相框仅支持竖屏拍摄</p></div>
@@ -245,65 +258,174 @@ document.addEventListener('dblclick',function(e){e.preventDefault();});
 document.addEventListener('gesturestart',function(e){e.preventDefault();});
 document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault();},{passive:false});
 
-/* 五款自绘相框：官方 750 基准等比到 720x1280 输出 */
+/* 五款毒液主题相框：按参考图版式自绘（原创手绘，不搬官方素材），中间照片窗保持通透 */
 var FRAMES=[
- {n:'1',main:'#e73828',sub:'#ffd54a',top:'大家一起 · 摄影派对',bears:[[.15,.34,.055,'#d99f4b','#fbe9c9'],[.85,.34,.045,'#fff8ec','#fff']],cam:[.76,.25]},
- {n:'2',main:'#f0842f',sub:'#fff0a8',top:'咔嚓一声 · 摄影派对',bears:[[.22,.30,.062,'#a9744a','#f4ddba'],[.80,.40,.040,'#f6d34e','#fff3c4']],cam:[.14,.60]},
- {n:'3',main:'#d7556b',sub:'#ffd9e2',top:'和小熊一起拍照吧',bears:[[.50,.30,.075,'#d99f4b','#fbe9c9']],cam:[.80,.62]},
- {n:'4',main:'#3f9e86',sub:'#c8f0d8',top:'光影午后 · 拍照相框',bears:[[.18,.42,.050,'#c58a3c','#f0c869'],[.82,.28,.055,'#fff8ec','#fff']],cam:[.50,.66]},
- {n:'5',main:'#6a72c4',sub:'#d9ddff',top:'摄影派对 · 纪念一张',bears:[[.30,.34,.055,'#d99f4b','#fbe9c9'],[.70,.46,.048,'#a9744a','#f4ddba']],cam:[.50,.22]}
+ {n:'1',style:'friend',name:'毒液伙伴',main:'#1c1a22',accent:'#8ce04a',title:'摄影工坊 × 毒液伙伴',foot:'毒液伙伴 · 拍照相框'},
+ {n:'2',style:'burger',name:'毒液 × 汉堡',main:'#d7332c',accent:'#8ce04a',title:'毒液 × 汉堡',foot:'拍照相框'},
+ {n:'3',style:'choco',name:'毒液巧克力',main:'#d7332c',accent:'#f7b733',title:'毒液巧克力 × 拍照相框',foot:'毒液巧克力 · 拍照相框'},
+ {n:'4',style:'hug',name:'毒液抱抱',main:'#9aa1a8',accent:'#f5a623',title:'摄影工坊 × 毒液',foot:'摄影工坊 × 毒液抱抱'},
+ {n:'5',style:'sleep',name:'毒液 × 好眠',main:'#2b2433',accent:'#ffd75e',title:'毒液 × 好眠',foot:'拍照相框'}
 ];
-var idx=0;
+var idx=0,NOW=new Date().toLocaleDateString('zh-CN');
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function circle(c,x,y,r){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}
-function bear(c,cx,cy,r,coat,muzzle){
-  c.fillStyle=coat;circle(c,cx-r*.72,cy-r*.74,r*.36);circle(c,cx+r*.72,cy-r*.74,r*.36);
-  c.fillStyle='#f0c869';circle(c,cx-r*.72,cy-r*.74,r*.17);circle(c,cx+r*.72,cy-r*.74,r*.17);
-  c.fillStyle=coat;circle(c,cx,cy,r);
-  c.fillStyle=muzzle;c.beginPath();c.ellipse(cx,cy+r*.2,r*.55,r*.42,0,0,Math.PI*2);c.fill();
-  c.fillStyle='#43312a';circle(c,cx-r*.35,cy-r*.12,r*.09);circle(c,cx+r*.35,cy-r*.12,r*.09);circle(c,cx,cy+r*.06,r*.11);
-  c.strokeStyle='#43312a';c.lineWidth=r*.055;c.beginPath();c.arc(cx,cy+r*.08,r*.36,.15*Math.PI,.85*Math.PI);c.stroke();
-}
-function cameraIcon(c,x,y,u,main){
-  var w=7*u,h=5*u;c.save();
-  c.fillStyle='#413535';rr(c,x,y,w,h,.9*u);c.fill();rr(c,x+1.7*u,y-1.1*u,2.6*u,1.2*u,.4*u);c.fill();
-  c.fillStyle=main||'#e73828';circle(c,x+w*.5,y+h*.5,1.75*u);
-  c.fillStyle='#ffd54a';circle(c,x+w*.5,y+h*.5,1.2*u);
-  c.fillStyle='#2b3a55';circle(c,x+w*.5,y+h*.5,.75*u);
-  c.fillStyle='#fff';rr(c,x+.5*u,y+.7*u,1.3*u,.9*u,.25*u);c.fill();
+function spark(c,x,y,s,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y-s);c.quadraticCurveTo(x+s*.18,y-s*.18,x+s,y);c.quadraticCurveTo(x+s*.18,y+s*.18,x,y+s);c.quadraticCurveTo(x-s*.18,y+s*.18,x-s,y);c.quadraticCurveTo(x-s*.18,y-s*.18,x,y-s);c.fill();}
+function star5(c,x,y,r,col){c.fillStyle=col;c.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;i?c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q):c.moveTo(x+Math.cos(a)*q,y+Math.sin(a)*q);}c.closePath();c.fill();}
+function waveLine(c,y,amp,per,col,lw){c.strokeStyle=col;c.lineWidth=lw;c.lineCap='round';c.beginPath();for(var x=0;x<=W;x+=3){var yy=y+Math.sin(x/per*Math.PI*2)*amp;x?c.lineTo(x,yy):c.moveTo(x,yy);}c.stroke();}
+function waveTop(c,y0,col,amp,per){c.fillStyle=col;c.beginPath();c.moveTo(0,0);c.lineTo(W,0);c.lineTo(W,y0);for(var x=W;x>=0;x-=3)c.lineTo(x,y0+Math.sin(x/per*Math.PI*2)*amp);c.closePath();c.fill();}
+function waveBottom(c,y0,col,amp,per){c.fillStyle=col;c.beginPath();c.moveTo(0,H);c.lineTo(W,H);c.lineTo(W,y0);for(var x=W;x>=0;x-=3)c.lineTo(x,y0+Math.sin(x/per*Math.PI*2)*amp);c.closePath();c.fill();}
+function scallop(c,bw,col,r){c.fillStyle=col;c.fillRect(0,0,W,bw*.5);c.fillRect(0,H-bw*.5,W,bw*.5);c.fillRect(0,0,bw*.5,H);c.fillRect(W-bw*.5,0,bw*.5,H);
+  for(var x=bw*.5;x<=W-bw*.5;x+=2*r){circle(c,x,bw*.5,r);circle(c,x,H-bw*.5,r);}
+  for(var y=bw*.5;y<=H-bw*.5;y+=2*r){circle(c,bw*.5,y,r);circle(c,W-bw*.5,y,r);}}
+function frameEdge(c,bw,col){c.fillStyle=col;c.fillRect(0,0,W,bw);c.fillRect(0,H-bw,W,bw);c.fillRect(0,0,bw,H);c.fillRect(W-bw,0,bw,H);}
+function tent(c,x,y,dx,dy,w,col){c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x+dx*.15,y+dy*.55,x+dx*.8,y+dy*.18,x+dx,y+dy);c.stroke();c.fillStyle=col;circle(c,x+dx,y+dy,w*.46);}
+/* 原创手绘的共生体小怪物：白描边贴纸 + 白色大眼 + 尖牙 + 红舌 */
+function venomHead(c,cx,cy,r,body,opt){
+  opt=opt||{};var w=opt.white||'#fff';c.save();
+  c.fillStyle=w;c.beginPath();c.ellipse(cx,cy,r*1.06,r*.98,0,0,Math.PI*2);c.fill();
+  c.fillStyle=body;c.beginPath();c.ellipse(cx,cy,r*.96,r*.88,0,0,Math.PI*2);c.fill();
+  c.fillStyle='rgba(255,255,255,.2)';c.beginPath();c.ellipse(cx-r*.38,cy-r*.5,r*.26,r*.12,-.4,0,Math.PI*2);c.fill();
+  if(opt.sleep){
+    c.strokeStyle=w;c.lineWidth=r*.075;c.lineCap='round';
+    c.beginPath();c.arc(cx-r*.4,cy-r*.2,r*.26,.2*Math.PI,.8*Math.PI);c.stroke();
+    c.beginPath();c.arc(cx+r*.4,cy-r*.2,r*.26,.2*Math.PI,.8*Math.PI);c.stroke();
+    c.lineWidth=r*.055;c.beginPath();c.arc(cx,cy+r*.28,r*.28,.15*Math.PI,.85*Math.PI);c.stroke();
+  }else{
+    c.fillStyle=w;
+    c.beginPath();c.moveTo(cx-r*.8,cy-r*.36);c.quadraticCurveTo(cx-r*.16,cy-r*.72,cx-r*.04,cy-r*.04);c.quadraticCurveTo(cx-r*.34,cy-r*.18,cx-r*.8,cy-r*.36);c.fill();
+    c.beginPath();c.moveTo(cx+r*.8,cy-r*.36);c.quadraticCurveTo(cx+r*.16,cy-r*.72,cx+r*.04,cy-r*.04);c.quadraticCurveTo(cx+r*.34,cy-r*.18,cx+r*.8,cy-r*.36);c.fill();
+    c.fillStyle=opt.mouth||'#3a0d14';c.beginPath();c.moveTo(cx-r*.66,cy+r*.22);c.quadraticCurveTo(cx,cy+r*.92,cx+r*.66,cy+r*.22);c.quadraticCurveTo(cx,cy+r*.46,cx-r*.66,cy+r*.22);c.closePath();c.fill();
+    c.fillStyle=w;
+    for(var i=0;i<7;i++){var t=(i+.5)/7,x=cx-r*.6+t*r*1.2,y=cy+r*.26+Math.sin(t*Math.PI)*r*.08;
+      c.beginPath();c.moveTo(x-r*.08,y);c.lineTo(x+r*.08,y);c.lineTo(x,y+r*.18);c.closePath();c.fill();}
+    c.fillStyle=opt.tongue||'#e0473f';c.beginPath();c.ellipse(cx,cy+r*.68,r*.2,r*.11,0,0,Math.PI*2);c.fill();
+  }
   c.restore();
 }
-/* 固定层：完整包住 720x1280 全画面的白色相框、顶部红弧、彩旗、底部标签 */
-function drawFixed(c,f){
-  var u=W/100,pad=2.4*u;c.clearRect(0,0,W,H);c.save();
-  /* 外框用画布真实宽高闭合，四边等距；不再把高度按宽度单位算导致只包住上半幅 */
-  c.strokeStyle='rgba(255,255,255,.96)';c.lineWidth=2.6*u;
-  rr(c,pad,pad,W-2*pad,H-2*pad,5*u);c.stroke();
-  c.strokeStyle=f.main;c.globalAlpha=.55;c.lineWidth=.35*u;
-  rr(c,pad*1.8,pad*1.8,W-3.6*pad,H-3.6*pad,4*u);c.stroke();c.globalAlpha=1;
-  c.fillStyle=f.main;c.beginPath();c.moveTo(9*u,7*u);c.quadraticCurveTo(50*u,3*u,91*u,7*u);c.lineTo(91*u,19*u);c.quadraticCurveTo(50*u,15*u,9*u,19*u);c.closePath();c.fill();
-  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font='900 '+(4.2*u)+'px '+CN;c.fillText(f.top,W/2,12*u);
-  var cols=[f.main,'#f2b34c','#9fc7a5','#a8b8dd',f.sub];
-  c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=.2*u;c.beginPath();c.moveTo(8*u,22*u);c.quadraticCurveTo(50*u,26*u,92*u,22*u);c.stroke();
-  for(var i=0;i<9;i++){c.fillStyle=cols[i%cols.length];var x=(13+i*9.3)*u,y=23.5*u,s=2*u;c.beginPath();c.moveTo(x,y);c.lineTo(x+s,y);c.lineTo(x+s/2,y+s*1.5);c.closePath();c.fill();}
-  /* 底部标签与日期贴画布底边，与顶部横幅一起围成完整一圈 */
-  var by=H-22*u;
-  c.fillStyle=f.main;rr(c,20*u,by,60*u,11*u,5.5*u);c.fill();
-  c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=.4*u;rr(c,21.4*u,by+1.4*u,57.2*u,8.2*u,4.2*u);c.stroke();
-  c.fillStyle='#fff';c.font='900 '+(4.6*u)+'px '+CN;c.fillText('拍照相框',W/2,by+5.5*u);
-  c.fillStyle='rgba(255,255,255,.92)';c.font='700 '+(2.6*u)+'px '+CN;c.fillText('咔嚓留影 ♪  '+new Date().toLocaleDateString('zh-CN'),W/2,H-8*u);
+function venomBody(c,cx,cy,r,body,opt){
+  opt=opt||{};var w=opt.white||'#fff';c.save();
+  c.fillStyle=w;c.beginPath();c.ellipse(cx,cy+r*1.2,r*.78,r*.98,0,0,Math.PI*2);c.fill();
+  c.fillStyle=body;c.beginPath();c.ellipse(cx,cy+r*1.2,r*.68,r*.88,0,0,Math.PI*2);c.fill();
+  c.fillStyle=w;c.beginPath();c.ellipse(cx-r*.42,cy+r*2.02,r*.28,r*.2,0,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(cx+r*.42,cy+r*2.02,r*.28,r*.2,0,0,Math.PI*2);c.fill();
+  c.fillStyle=body;c.beginPath();c.ellipse(cx-r*.42,cy+r*2.02,r*.21,r*.13,0,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(cx+r*.42,cy+r*2.02,r*.21,r*.13,0,0,Math.PI*2);c.fill();
+  c.strokeStyle=w;c.lineWidth=r*.44;c.lineCap='round';c.beginPath();c.moveTo(cx-r*.6,cy+r*.9);c.lineTo(cx-r*1.05,cy+r*1.35);c.stroke();c.beginPath();c.moveTo(cx+r*.6,cy+r*.9);c.lineTo(cx+r*1.05,cy+r*1.35);c.stroke();
+  c.strokeStyle=body;c.lineWidth=r*.3;c.beginPath();c.moveTo(cx-r*.6,cy+r*.9);c.lineTo(cx-r*1.05,cy+r*1.35);c.stroke();c.beginPath();c.moveTo(cx+r*.6,cy+r*.9);c.lineTo(cx+r*1.05,cy+r*1.35);c.stroke();
+  c.strokeStyle=w;c.lineWidth=r*.07;c.beginPath();c.moveTo(cx,cy+r*.35);c.lineTo(cx,cy+r*1.9);c.stroke();
+  for(var j=0;j<3;j++){var yy=cy+r*(.7+j*.42);c.beginPath();c.moveTo(cx,yy);c.lineTo(cx-r*.5,yy+r*.18);c.stroke();c.beginPath();c.moveTo(cx,yy);c.lineTo(cx+r*.5,yy+r*.18);c.stroke();}
+  venomHead(c,cx,cy,r,body,opt);c.restore();
+}
+function choco(c,x,y,w,h){c.fillStyle='#6b3520';rr(c,x,y,w,h,h*.05);c.fill();c.fillStyle='#8a4a2c';rr(c,x,y,w,h*.16,h*.06);c.fill();c.strokeStyle='#3f1c0e';c.lineWidth=h*.035;
+  for(var i=1;i<4;i++){c.beginPath();c.moveTo(x+w*i/4,y);c.lineTo(x+w*i/4,y+h);c.stroke();}c.beginPath();c.moveTo(x,y+h*.52);c.lineTo(x+w,y+h*.52);c.stroke();}
+function cheese(c,x,y,s){c.fillStyle='#ffd24a';rr(c,x,y,s,s,s*.16);c.fill();c.fillStyle='#e8a92c';circle(c,x+s*.3,y+s*.35,s*.11);circle(c,x+s*.7,y+s*.66,s*.13);}
+function burger(c,cx,cy,R){c.save();
+  c.fillStyle='#d98b40';c.beginPath();c.ellipse(cx,cy+R*.5,R*.92,R*.28,0,0,Math.PI*2);c.fill();
+  c.fillStyle='#6b3a22';c.beginPath();c.ellipse(cx,cy+R*.24,R*.96,R*.2,0,0,Math.PI*2);c.fill();
+  c.fillStyle='#ffc93c';c.beginPath();c.moveTo(cx-R*.9,cy+R*.1);c.lineTo(cx+R*.9,cy+R*.1);c.lineTo(cx+R*.6,cy+R*.34);c.lineTo(cx-R*.62,cy+R*.32);c.closePath();c.fill();
+  c.fillStyle='#8bc34a';c.beginPath();for(var x=-R;x<=R;x+=R*.18)c.lineTo(cx+x,cy+R*.04+Math.cos(x/R*6)*R*.07);c.lineTo(cx+R,cy+R*.16);c.lineTo(cx-R,cy+R*.16);c.closePath();c.fill();
+  c.fillStyle='#e9a24f';c.beginPath();c.moveTo(cx-R,cy);c.bezierCurveTo(cx-R,cy-R*1.15,cx+R,cy-R*1.15,cx+R,cy);c.closePath();c.fill();
+  c.fillStyle='#fff3d6';var sd=[[-.5,-.42],[.05,-.62],[.5,-.38],[-.2,-.2],[.3,-.16],[0,-.35]];
+  for(var i=0;i<sd.length;i++){c.beginPath();c.ellipse(cx+sd[i][0]*R,cy+sd[i][1]*R,R*.07,R*.035,-.4,0,Math.PI*2);c.fill();}c.restore();}
+function skewer(c,x,y,L){c.save();c.translate(x,y);c.rotate(-.12);c.strokeStyle='#d8a45c';c.lineWidth=L*.028;c.lineCap='round';c.beginPath();c.moveTo(-L*.55,L*.1);c.lineTo(L*.55,-L*.1);c.stroke();
+  for(var i=0;i<4;i++){var px=-L*.36+i*L*.24,py=L*.07-i*L*.045;c.fillStyle=i%3===1?'#7fbf4a':'#d9832f';c.beginPath();c.ellipse(px,py,L*.1,L*.085,-.2,0,Math.PI*2);c.fill();c.fillStyle='rgba(255,255,255,.25)';c.beginPath();c.ellipse(px-L*.03,py-L*.03,L*.035,L*.025,0,0,Math.PI*2);c.fill();}c.restore();}
+function chicken(c,cx,cy,r){c.save();c.fillStyle='#fff';c.beginPath();c.ellipse(cx,cy,r*1.08,r*.86,.3,0,Math.PI*2);c.fill();c.fillStyle='#d98b34';c.beginPath();c.ellipse(cx,cy,r,r*.78,.3,0,Math.PI*2);c.fill();c.fillStyle='#e8a85a';
+  for(var i=0;i<5;i++){var a=i*1.26;circle(c,cx+Math.cos(a)*r*.55,cy+Math.sin(a)*r*.45,r*.13);}c.fillStyle='#f3e3c6';c.beginPath();c.ellipse(cx+r*.85,cy+r*.55,r*.28,r*.15,.5,0,Math.PI*2);c.fill();c.restore();}
+function crescent(c,cx,cy,r,col){c.save();c.fillStyle=col;c.beginPath();c.arc(cx,cy,r,Math.PI*.28,Math.PI*1.72,false);c.arc(cx+r*.42,cy-r*.08,r*.88,Math.PI*1.68,Math.PI*.3,true);c.closePath();c.fill();c.restore();}
+function cloud(c,cx,cy,r){c.fillStyle='#fff';circle(c,cx-r*.7,cy+r*.1,r*.5);circle(c,cx-r*.2,cy-r*.28,r*.62);circle(c,cx+r*.45,cy-r*.12,r*.55);circle(c,cx+r*.8,cy+r*.15,r*.42);c.fillRect(cx-r*.7,cy+r*.05,r*1.5,r*.4);}
+function pillow(c,x,y,w,h,col){c.fillStyle=col;rr(c,x,y,w,h,h*.22);c.fill();c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=h*.05;rr(c,x+w*.08,y+h*.1,w*.84,h*.8,h*.16);c.stroke();}
+function paw(c,x,y,s,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y+s*.35,s*.62,s*.5,0,0,Math.PI*2);c.fill();var d=[[-.6,-.2],[-.24,-.55],[.24,-.55],[.6,-.2]];for(var i=0;i<4;i++)circle(c,x+d[i][0]*s,y+d[i][1]*s,s*.2);}
+
+/* 固定层：完整闭合外框 + 上下装饰带 + 中文标题；中间照片窗保持通透 */
+function drawFixed(c,f,plate){
+  var u=W/100,v=H/100,bw=3.1*u,s=f.style;
+  c.clearRect(0,0,W,H);
+  if(plate){c.fillStyle='#d9d9d9';c.fillRect(0,0,W,H);}
+  c.save();c.lineJoin='round';c.lineCap='round';c.textAlign='center';c.textBaseline='middle';
+  if(s==='friend'){
+    frameEdge(c,bw,'#6b6b6b');
+    c.fillStyle='#ffd9dd';c.fillRect(bw,bw,W-2*bw,20*v);c.fillRect(bw,87*v,W-2*bw,H-87*v-bw);
+    c.fillStyle='#fff';for(var x=0;x<=W;x+=12*u){circle(c,x,2*v,3.4*u);circle(c,x,96*v,3.4*u);}
+    c.strokeStyle='#fff';c.lineWidth=1.5*u;c.beginPath();c.moveTo(bw,20*v);c.quadraticCurveTo(W/2,25*v,W-bw,20*v);c.stroke();
+    c.fillStyle='#3a2b22';c.font='900 '+(4.5*u)+'px '+CN;c.fillText(f.title,W/2,92*v);
+    c.fillStyle='#9c7c7c';c.font='700 '+(2.3*u)+'px '+CN;c.fillText('拍照相框 · '+NOW,W/2,97*v);
+    c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=.5*u;rr(c,bw*1.5,bw*1.5,W-bw*3,H-bw*3,1*u);c.stroke();
+  }else if(s==='burger'){
+    c.fillStyle='#fff4d6';c.fillRect(0,0,W,18*v);c.fillRect(0,84*v,W,16*v);
+    scallop(c,9*u,'#ffd9dd',3.6*u);scallop(c,6*u,'#fff4d6',3.1*u);
+    c.font='900 '+(8*u)+'px '+CN;c.lineWidth=1.9*u;c.strokeStyle='#6b5a72';c.strokeText(f.title,W/2,8*v);c.fillStyle='#ded6e6';c.fillText(f.title,W/2,8*v);
+    waveLine(c,14*v,1.1*u,20*u,'#f5a623',1.2*u);
+    for(var i=0;i<5;i++){var yy=(24+i*13)*v;cheese(c,3.5*u,yy,2.6*u);cheese(c,W-6.1*u,yy,2.6*u);}
+    c.strokeStyle='#fff';c.lineWidth=1.3*u;rr(c,10*u,18*v,W-20*u,66*v,4*u);c.stroke();
+    c.fillStyle='#6b5a72';c.font='900 '+(5*u)+'px '+CN;c.fillText(f.foot,W/2,92*v);
+    spark(c,9*u,7*v,2.1*u,'#8ce04a');spark(c,W-9*u,7*v,2.1*u,'#8ce04a');
+  }else if(s==='choco'){
+    waveTop(c,15*v,'#f7b733',1.5*u,22*u);waveBottom(c,85*v,'#f7b733',1.5*u,22*u);frameEdge(c,bw,'#6b6b6b');
+    tent(c,10*u,2*v,12*u,7*v,1.7*u,'#1c1a22');tent(c,W-12*u,2*v,-9*u,6*v,1.5*u,'#d7332c');
+    spark(c,37*u,7*v,1.3*u,'#3fae6a');spark(c,63*u,10*v,1.1*u,'#3fae6a');choco(c,W-19*u,4*v,10*u,5*v);
+    c.fillStyle='#3a2b22';c.font='900 '+(4.3*u)+'px '+CN;c.fillText(f.title,W/2,92*v);
+    c.fillStyle='#8a5a18';c.font='700 '+(2.3*u)+'px '+CN;c.fillText('毒液巧克力 · '+NOW,W/2,97*v);
+    c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=.5*u;rr(c,bw*1.5,bw*1.5,W-bw*3,H-bw*3,1*u);c.stroke();
+  }else if(s==='hug'){
+    frameEdge(c,bw,'#6b6b6b');
+    c.fillStyle='#ffd9dd';c.fillRect(bw,bw,W-2*bw,18*v);c.fillRect(bw,87*v,W-2*bw,H-87*v-bw);
+    c.fillStyle='#fff';for(var x2=0;x2<=W;x2+=12*u){circle(c,x2,2*v,3.2*u);circle(c,x2,96*v,3.2*u);}
+    waveLine(c,15*v,1.6*u,17*u,'#f5a623',1.7*u);
+    var crumbs=[[24,20],[38,23],[52,19],[66,22],[78,20]];
+    for(var j=0;j<crumbs.length;j++){c.fillStyle=j%2?'#f5a623':'#e08b3c';circle(c,crumbs[j][0]*u,crumbs[j][1]*v,(j%3+1)*.6*u);}
+    c.fillStyle='#3a2b22';c.font='900 '+(4.5*u)+'px '+CN;c.fillText(f.title,W/2,92*v);
+    c.fillStyle='#9c7c7c';c.font='700 '+(2.3*u)+'px '+CN;c.fillText('拍照相框 · '+NOW,W/2,97*v);
+    c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=.5*u;rr(c,bw*1.5,bw*1.5,W-bw*3,H-bw*3,1*u);c.stroke();
+  }else{
+    c.fillStyle='#fbf6ff';c.fillRect(0,0,W,17*v);c.fillRect(0,84*v,W,16*v);
+    scallop(c,9*u,'#efe3fa',3.6*u);scallop(c,6*u,'#fbf6ff',3.1*u);
+    c.fillStyle='#2b2433';c.font='900 '+(7.6*u)+'px '+CN;c.fillText(f.title,W/2,8*v);
+    spark(c,10*u,8*v,1.6*u,'#ffd75e');spark(c,W-10*u,8*v,1.6*u,'#ffd75e');
+    for(var k=0;k<4;k++){var py=(25+k*15)*v;paw(c,4*u,py,1.5*u,'#3b3048');paw(c,W-4*u,py,1.5*u,'#3b3048');spark(c,4*u,py+7*v,1*u,'#ffd75e');spark(c,W-4*u,py+7*v,1*u,'#ffd75e');}
+    tent(c,3*u,3*v,10*u,11*v,2*u,'#1c1a22');tent(c,W-3*u,3*v,-10*u,11*v,2*u,'#1c1a22');
+    tent(c,3*u,H-3*v,10*u,-9*v,1.8*u,'#1c1a22');tent(c,W-3*u,H-3*v,-10*u,-9*v,1.8*u,'#1c1a22');
+    c.strokeStyle='#fff';c.lineWidth=1.3*u;rr(c,10*u,17*v,W-20*u,67*v,4*u);c.stroke();
+    c.fillStyle='#6b5a86';c.font='900 '+(4.8*u)+'px '+CN;c.fillText(f.foot,W/2,92*v);
+    pillow(c,W-20*u,88*v,14*u,7*v,'#c9a7e8');
+  }
   c.restore();
 }
-/* 可拖拽层：小熊与小相机 */
+/* 可拖拽层：各款毒液角色贴纸 */
 function drawChara(c,f){
-  c.clearRect(0,0,W,H);c.save();
-  f.bears.forEach(function(b){bear(c,b[0]*W,b[1]*H,b[2]*W,b[3],b[4]);});
-  cameraIcon(c,f.cam[0]*W,f.cam[1]*H,W/100,f.main);
-  [[.13,.76],[.87,.76],[.13,.46],[.87,.46]].forEach(function(p,i){c.fillStyle=i%2?'rgba(255,255,255,.85)':f.main;circle(c,p[0]*W,p[1]*H,1.5*W/100);});
+  c.clearRect(0,0,W,H);c.save();c.lineJoin='round';c.lineCap='round';
+  var u=W/100,v=H/100,s=f.style;
+  if(s==='friend'){
+    choco(c,W*.23,H*.705,W*.5,H*.075);
+    tent(c,W*.3,H*.76,-W*.04,H*.07,2.2*u,'#1c1a22');tent(c,W*.68,H*.76,W*.05,H*.06,2.2*u,'#1c1a22');
+    tent(c,W*.5,H*.77,W*.01,H*.09,1.8*u,'#1c1a22');tent(c,W*.36,H*.68,-W*.12,-H*.05,2*u,'#1c1a22');tent(c,W*.64,H*.68,W*.12,-H*.04,2*u,'#1c1a22');
+    venomHead(c,W*.4,H*.645,W*.125,'#1c1a22');venomHead(c,W*.78,H*.66,W*.05,'#1c1a22');
+    c.fillStyle='#fff';circle(c,W*.79,H*.735,W*.038);
+    c.strokeStyle='#d8d0d8';c.lineWidth=.9*u;
+    for(var i2=0;i2<5;i2++){var ax=W*.79-W*.03+i2*W*.015;c.beginPath();c.moveTo(ax,H*.755);c.quadraticCurveTo(ax-W*.008,H*.785,ax-W*.02,H*.77);c.stroke();}
+    c.fillStyle='#3a2b33';circle(c,W*.78,H*.73,.7*u);circle(c,W*.8,H*.73,.7*u);
+    spark(c,W*.24,H*.58,2.4*u,'#8ce04a');spark(c,W*.62,H*.56,2*u,'#8ce04a');spark(c,W*.86,H*.7,1.5*u,'#8ce04a');
+  }else if(s==='burger'){
+    burger(c,W*.09,H*.77,W*.075);burger(c,W*.91,H*.77,W*.075);
+    tent(c,W*.06,H*.8,W*.05,-H*.09,2.2*u,'#1c1a22');tent(c,W*.94,H*.8,-W*.05,-H*.09,2.2*u,'#1c1a22');
+    venomBody(c,W*.33,H*.68,W*.105,'#d7332c');venomBody(c,W*.67,H*.68,W*.105,'#f2f0ea',{mouth:'#8a2a2a'});
+    skewer(c,W*.5,H*.755,W*.25);spark(c,W*.1,H*.86,1.8*u,'#8ce04a');spark(c,W*.9,H*.86,1.8*u,'#8ce04a');
+  }else if(s==='choco'){
+    venomBody(c,W*.34,H*.66,W*.1,'#d7332c');venomBody(c,W*.66,H*.66,W*.1,'#1c1a22');
+    chicken(c,W*.47,H*.755,W*.06);choco(c,W*.55,H*.735,W*.1,H*.06);
+    tent(c,W*.82,H*.78,W*.06,H*.03,1.8*u,'#1c1a22');
+  }else if(s==='hug'){
+    tent(c,W*.2,H*.62,-W*.1,-H*.06,2.4*u,'#9aa1a8');tent(c,W*.8,H*.62,W*.1,-H*.06,2.4*u,'#9aa1a8');
+    tent(c,W*.17,H*.8,-W*.08,H*.06,2.2*u,'#9aa1a8');tent(c,W*.83,H*.8,W*.08,H*.06,2.2*u,'#9aa1a8');
+    venomHead(c,W*.5,H*.62,W*.14,'#9aa1a8');burger(c,W*.5,H*.79,W*.22);
+  }else{
+    crescent(c,W*.26,H*.63,W*.055,'#ffd75e');star5(c,W*.2,H*.7,1.5*u,'#ffd75e');star5(c,W*.31,H*.73,1*u,'#ffd75e');cloud(c,W*.76,H*.62,W*.05);
+    c.fillStyle='#6b5a86';c.font='900 '+(3.2*u)+'px '+CN;c.fillText('z',W*.6,H*.7);c.font='900 '+(4.4*u)+'px '+CN;c.fillText('Z',W*.65,H*.66);c.font='900 '+(5.6*u)+'px '+CN;c.fillText('Z',W*.71,H*.61);
+    c.fillStyle='#fff';c.beginPath();c.ellipse(W*.52,H*.77,W*.26,H*.1,0,0,Math.PI*2);c.fill();
+    c.fillStyle='#1c1a22';c.beginPath();c.ellipse(W*.52,H*.77,W*.24,H*.085,0,0,Math.PI*2);c.fill();
+    tent(c,W*.72,H*.76,W*.07,H*.03,2*u,'#1c1a22');venomHead(c,W*.36,H*.735,W*.105,'#1c1a22',{sleep:true});
+  }
   c.restore();
 }
 var fixed=$('fFixed').getContext('2d'),chara=$('fChara').getContext('2d'),selCtx=$('selCanvas').getContext('2d');
-function paintFrames(){var f=FRAMES[idx];drawFixed(fixed,f);drawChara(chara,f);drawFixed(selCtx,f);drawChara(selCtx,f);
+function paintFrames(){var f=FRAMES[idx];drawFixed(fixed,f,false);drawChara(chara,f);drawFixed(selCtx,f,true);drawChara(selCtx,f);
   Array.prototype.forEach.call($('selRow').children,function(b,i){b.classList.toggle('on',i===idx);});
   Array.prototype.forEach.call($('frameBar').children,function(b,i){b.classList.toggle('on',i===idx);});}
 FRAMES.forEach(function(f,i){
@@ -406,8 +528,8 @@ $('btnShare').onclick=async function(){
   }catch(e){}
   $('btnSave').click();toast('当前设备不支持分享，已改为保存');
 };
-var HOW='<ol><li>点「开始拍照」，选一款相框。</li><li>允许使用摄像头（默认前置）。</li><li>可用手指拖动、双指缩放或旋转相框里的小熊与小相机。</li><li>点红色快门合成照片，可保存或分享。</li><li>相机不可用时，可从相册选图。</li></ol>';
-var TERMS='<ol><li>摄影工坊为个人娱乐用的原创页面，与任何官方活动无关。</li><li>照片仅在本机处理，不会上传或保存到服务器。</li><li>小熊、相机等图案均为原创手绘，未使用第三方素材与商标。</li><li>仅支持手机竖屏，推荐 iOS 18+ Safari / Android 15+ Chrome。</li></ol>';
+var HOW='<ol><li>点「开始拍照」，选一款毒液主题相框。</li><li>允许使用摄像头（默认前置）。</li><li>可用手指拖动、双指缩放或旋转相框里的毒液贴纸。</li><li>点红色快门合成照片，可保存或分享。</li><li>相机不可用时，可从相册选图。</li></ol>';
+var TERMS='<ol><li>摄影工坊为个人娱乐用的原创页面，与任何官方活动无关。</li><li>照片仅在本机处理，不会上传或保存到服务器。</li><li>毒液风格角色、食物与装饰均为原创手绘，未使用第三方素材与商标。</li><li>仅支持手机竖屏，推荐 iOS 18+ Safari / Android 15+ Chrome。</li></ol>';
 function openModal(t,b){$('modalTitle').textContent=t;$('modalBody').innerHTML=b;$('modal').classList.remove('hidden');}
 $('btnHow').onclick=function(){openModal('玩法说明',HOW);};
 $('btnTerms').onclick=function(){openModal('使用条款',TERMS);};
