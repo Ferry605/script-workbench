@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff4dd">
+<title>ごゆるり まんぷくパーティー フォトフレーム</title>
+<style>
+  :root{--cream:#fff4dd;--brown:#8c5a2b;--red:#d7503f;--tan:#e9c79b}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--cream);color:var(--brown);font-family:"Hiragino Maru Gothic ProN","Yu Gothic",-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+  #app{max-width:520px;margin:0 auto;padding:18px 16px 34px;position:relative}
+  .ribbon{background:var(--red);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;text-align:center;letter-spacing:.02em;box-shadow:0 3px 0 #b93a2d}
+  h1{margin:16px 0 4px;font-size:23px;line-height:1.45;text-align:center;font-weight:800}
+  h1 small{display:block;font-size:14px;font-weight:600;margin-top:4px;color:#a9763f}
+  .lead{text-align:center;font-size:13px;line-height:1.8;margin:10px 0 18px;color:#9a6b3c}
+  .card{background:#fffaf0;border:2px solid #f0dcb8;border-radius:20px;padding:16px;margin:0 0 14px}
+  .btn{display:block;width:100%;border:0;border-radius:999px;padding:15px 18px;font-size:17px;font-weight:800;color:#fff;cursor:pointer;font-family:inherit;letter-spacing:.03em}
+  .btn.main{background:var(--red);box-shadow:0 5px 0 #b93a2d;margin-bottom:12px}
+  .btn.sub{background:#fff;color:var(--brown);border:2px solid #e5c99a;box-shadow:0 4px 0 #e5c99a}
+  .btn.small{width:auto;padding:10px 18px;font-size:14px}
+  .btn:active{transform:translateY(2px);box-shadow:none}
+  .note{font-size:11.5px;line-height:1.85;color:#9a7b55;margin-top:14px;text-align:center}
+  .badge{display:inline-block;background:#fff0d2;border-radius:999px;padding:3px 10px;font-size:11px;margin-bottom:8px}
+  /* 相机 */
+  #cam,#shot{text-align:center}
+  .stage{position:relative;width:100%;aspect-ratio:3/4;background:#f1e2c6;border-radius:18px;overflow:hidden;border:3px solid #e5c99a}
+  .stage video,.stage img.shotimg{width:100%;height:100%;object-fit:cover;display:block}
+  #video{transform:scaleX(-1)}
+  .stage canvas.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .row{display:flex;gap:10px;margin-top:14px}
+  .row .btn{margin:0;flex:1}
+  .bar{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;font-size:13px;font-weight:700}
+  .link{background:none;border:0;color:var(--red);font:inherit;font-weight:700;cursor:pointer;padding:6px}
+  #how{position:fixed;inset:0;background:rgba(70,45,20,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+  #how .box{background:#fffaf0;border-radius:22px;padding:22px;max-width:420px;width:100%;max-height:82vh;overflow:auto}
+  #how h2{margin:0 0 12px;font-size:19px}
+  #how ol{margin:0;padding-left:20px;font-size:13.5px;line-height:2}
+  .hidden{display:none!important}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#5b4636;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:10;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+  .toast.on{opacity:1}
+  input[type=file]{display:none}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 首屏 -->
+  <section id="top">
+    <div class="ribbon">リラックマといっしょに写真を撮ろう♪</div>
+    <h1>ごゆるり まんぷくパーティー<small>フォトフレーム</small></h1>
+    <div class="card">
+      <div class="badge">スマートフォン専用</div>
+      <p class="lead">カメラで撮った写真に、まんぷくパーティー限定のフレームを重ねて保存・シェアできます。<br>アプリのインストールや会員登録は不要です。</p>
+      <button class="btn main" id="btnStart">はじめる！</button>
+      <button class="btn sub" id="btnHow">使い方をみる</button>
+      <div class="note">
+        推奨：iOS 18 以上 Safari ／ Android 15 以上 Chrome<br>
+        このコンテンツはスマートフォン専用です。パソコンでは「写真を選ぶ」からお試しいただけます。<br>
+        <span style="color:#b98a54">※ 当ページは同款玩法の非公式レプリカです。公式キャラクター画像は使用していません。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 拍照 -->
+  <section id="cam" class="hidden">
+    <div class="bar"><button class="link" id="btnBack1">← もどる</button><span>カメラ</span><button class="link" id="btnFlip">切り替え</button></div>
+    <div class="stage">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas class="frame" id="frameCanvas"></canvas>
+    </div>
+    <div class="row">
+      <button class="btn sub small" id="btnPick">写真を選ぶ</button>
+      <button class="btn main" id="btnShoot">撮影する</button>
+    </div>
+    <div class="note" id="camNote">カメラへのアクセスを許可してください。</div>
+  </section>
+
+  <!-- 结果 -->
+  <section id="shot" class="hidden">
+    <div class="bar"><button class="link" id="btnBack2">← 撮り直す</button><span>できあがり</span><span></span></div>
+    <div class="stage"><img class="shotimg" id="result" alt="合成写真"></div>
+    <div class="row">
+      <button class="btn sub" id="btnSave">保存する</button>
+      <button class="btn main" id="btnShare">シェアする</button>
+    </div>
+    <div class="note">画像はこの端末の中だけで作られます。サーバーには送信されません。</div>
+  </section>
+
+  <input type="file" id="file" accept="image/*" capture="environment">
+
+  <!-- 玩法说明 -->
+  <div id="how" class="hidden">
+    <div class="box">
+      <h2>使い方</h2>
+      <ol>
+        <li>「はじめる！」をタップし、カメラの使用を許可します。</li>
+        <li>フレームを重ねたプレビューを見ながら、位置を合わせます。</li>
+        <li>「撮影する」で写真を合成します。前後のカメラは「切り替え」で変更できます。</li>
+        <li>「保存する」で端末に保存、「シェアする」で友だちに送れます。</li>
+        <li>カメラが使えない場合は「写真を選ぶ」から既存の写真を使えます。</li>
+      </ol>
+      <p class="note" style="text-align:left">推奨環境：iOS 18 以上 Safari ／ Android 15 以上 Chrome。その他のブラウザでは表示や保存動作が一部異なる場合があります。</p>
+      <button class="btn main" id="btnCloseHow" style="margin-top:14px">とじる</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function show(id){['top','cam','shot'].forEach(function(k){$(k).classList.toggle('hidden',k!==id);});}
+  var toastTimer;
+  function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(function(){e.classList.remove('on');},2200);}
+  function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+  function circle(c,x,y,r){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}
+
+  /* 自绘相框：小熊、串炸、彩旗、标题带 —— 不使用官方素材 */
+  function drawFrame(c,w,h){
+    var u=w/100; c.clearRect(0,0,w,h); c.save();
+    // 外框
+    c.strokeStyle='rgba(255,247,228,.95)'; c.lineWidth=2.4*u; rr(c,2.5*u,2.5*u,95*u,95*u,5*u); c.stroke();
+    c.strokeStyle='rgba(200,150,90,.7)'; c.lineWidth=.35*u; rr(c,4.4*u,4.4*u,91.2*u,91.2*u,4*u); c.stroke();
+    // 顶部标题带
+    c.fillStyle='rgba(255,247,228,.94)'; rr(c,9*u,6*u,82*u,13*u,3.4*u); c.fill();
+    c.fillStyle='#8c5a2b'; c.textAlign='center'; c.textBaseline='middle';
+    c.font='800 '+(4.5*u)+'px "Hiragino Maru Gothic ProN",sans-serif';
+    c.fillText('ごゆるり まんぷくパーティー',w/2,12.5*u);
+    // 底部条
+    c.fillStyle='rgba(255,247,228,.94)'; rr(c,9*u,83*u,82*u,11*u,3.4*u); c.fill();
+    c.fillStyle='#a9763f'; c.font='700 '+(3.4*u)+'px "Hiragino Maru Gothic ProN",sans-serif';
+    c.fillText('フォトフレーム ♪  '+new Date().toLocaleDateString('ja-JP'),w/2,88.5*u);
+    // 彩旗
+    var cols=['#e7826f','#f2c46b','#9fc7a5','#a8b8dd','#e7a9c4'];
+    for(var i=0;i<9;i++){
+      c.fillStyle=cols[i%cols.length];
+      var x=(12+i*9.5)*u, y=21*u, s=2.1*u;
+      c.beginPath();c.moveTo(x,y);c.lineTo(x+s,y);c.lineTo(x+s/2,y+s*1.5);c.closePath();c.fill();
+    }
+    // 左上小熊
+    bear(c,15*u,30*u,5.2*u);
+    // 右上串炸
+    kushi(c,77*u,25*u,u);
+    // 左下 / 右下 小圆点
+    [[13,76],[87,76],[13,46],[87,46]].forEach(function(p,i){
+      c.fillStyle=i%2?'rgba(255,247,228,.85)':'rgba(231,130,111,.8)';
+      circle(c,p[0]*u,p[1]*u,1.5*u);
+    });
+    c.restore();
+  }
+  function bear(c,cx,cy,r){
+    c.fillStyle='#e9c79b'; circle(c,cx-r*.72,cy-r*.72,r*.38); circle(c,cx+r*.72,cy-r*.72,r*.38);
+    c.fillStyle='#c99a6b'; circle(c,cx-r*.72,cy-r*.72,r*.19); circle(c,cx+r*.72,cy-r*.72,r*.19);
+    c.fillStyle='#f5e0bd'; circle(c,cx,cy,r);
+    c.fillStyle='#5b4636'; circle(c,cx-r*.36,cy-r*.1,r*.1); circle(c,cx+r*.36,cy-r*.1,r*.1); circle(c,cx,cy+r*.2,r*.13);
+    c.strokeStyle='#5b4636'; c.lineWidth=r*.06; c.beginPath();c.arc(cx,cy+r*.2,r*.42,.15*Math.PI,.85*Math.PI);c.stroke();
+  }
+  function kushi(c,x,y,u){
+    c.strokeStyle='#b98a54'; c.lineWidth=.45*u;
+    for(var i=0;i<3;i++){
+      var sx=x+i*2.1*u;
+      c.beginPath();c.moveTo(sx,y);c.lineTo(sx,y+7*u);c.stroke();
+      c.fillStyle=['#e0a24e','#d97b56','#e8c46a'][i];
+      circle(c,sx,y+2.2*u,1.25*u); circle(c,sx,y+5*u,1.25*u);
+    }
+  }
+
+  var stream=null,facing='user',lastUrl='';
+  function stopCam(){if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}}
+  function paintFrame(){
+    var v=$('video'),fc=$('frameCanvas');
+    if(!v.videoWidth){fc.width=900;fc.height=1200;}else{
+      var ratio=v.videoHeight/v.videoWidth;
+      fc.width=Math.round(v.videoWidth);fc.height=Math.round(v.videoWidth*Math.max(1.15,Math.min(1.6,ratio)));
+    }
+    drawFrame(fc.getContext('2d'),fc.width,fc.height);
+  }
+  async function startCam(){
+    stopCam();
+    $('camNote').textContent='カメラを起動しています…';
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+      $('camNote').textContent='このブラウザではカメラを使えません。「写真を選ぶ」をご利用ください。';return;
+    }
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});
+      var v=$('video');v.srcObject=stream;await v.play();
+      paintFrame();$('camNote').textContent='フレームを合わせて「撮影する」を押してください。';
+    }catch(e){
+      $('camNote').textContent='カメラを開けませんでした。「写真を選ぶ」から写真を選んでください。';
+    }
+  }
+  function compose(source,isMirror){
+    var fc=$('frameCanvas'),out=document.createElement('canvas');
+    var w=900,h=Math.round(900*(fc.height/fc.width||4/3));
+    out.width=w;out.height=h;var c=out.getContext('2d');
+    var iw=source.videoWidth||source.naturalWidth,ih=source.videoHeight||source.naturalHeight;
+    var scale=Math.max(w/iw,h/ih),dw=iw*scale,dh=ih*scale;
+    c.save();
+    if(isMirror){c.translate(w,0);c.scale(-1,1);}
+    c.drawImage(source,(w-dw)/2,(h-dh)/2,dw,dh);
+    c.restore();
+    // 按输出尺寸重绘相框
+    var tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;
+    drawFrame(tmp.getContext('2d'),w,h);
+    c.drawImage(tmp,0,0);
+    lastUrl=out.toDataURL('image/png');
+    $('result').src=lastUrl;show('shot');
+  }
+
+  $('btnStart').onclick=function(){show('cam');startCam();};
+  $('btnHow').onclick=function(){$('how').classList.remove('hidden');};
+  $('btnCloseHow').onclick=function(){$('how').classList.add('hidden');};
+  $('how').onclick=function(e){if(e.target===this)this.classList.add('hidden');};
+  $('btnBack1').onclick=function(){stopCam();show('top');};
+  $('btnBack2').onclick=function(){show('cam');startCam();};
+  $('btnFlip').onclick=function(){facing=facing==='user'?'environment':'user';startCam();};
+  $('btnShoot').onclick=function(){
+    var v=$('video');
+    if(!v.videoWidth){toast('カメラがまだ準備できていません');return;}
+    compose(v,facing==='user');
+  };
+  $('btnPick').onclick=function(){$('file').click();};
+  $('file').onchange=function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    var img=new Image();img.onload=function(){
+      var fc=$('frameCanvas');fc.width=900;fc.height=Math.round(900*(img.naturalHeight/img.naturalWidth));
+      drawFrame(fc.getContext('2d'),fc.width,fc.height);
+      compose(img,false);URL.revokeObjectURL(img.src);
+    };img.src=URL.createObjectURL(f);
+  };
+  $('btnSave').onclick=function(){
+    if(!lastUrl)return;
+    var a=document.createElement('a');a.href=lastUrl;a.download='manpuku-photo-'+Date.now()+'.png';a.click();
+    toast('保存しました');
+  };
+  $('btnShare').onclick=async function(){
+    if(!lastUrl)return;
+    try{
+      var blob=await (await fetch(lastUrl)).blob();
+      var file=new File([blob],'manpuku-photo.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+        await navigator.share({files:[file],title:'まんぷくパーティー フォトフレーム',text:'写真を撮ったよ♪'});return;
+      }
+      if(navigator.share){await navigator.share({title:'まんぷくパーティー フォトフレーム',url:location.href});return;}
+    }catch(e){}
+    $('btnSave').click();toast('共有に対応していないため保存しました');
+  };
+  window.addEventListener('resize',function(){if(!$('cam').classList.contains('hidden'))paintFrame();});
+})();
+</script>
+</body>
+</html>
