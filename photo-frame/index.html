@@ -3,41 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff4dd">
+<meta name="theme-color" content="#ffdad9">
 <title>ごゆるり まんぷくパーティー フォトフレーム</title>
 <style>
-  :root{--cream:#fff4dd;--brown:#8c5a2b;--red:#d7503f;--tan:#e9c79b}
+  :root{--pink:#ffdad9;--red:#e73828;--ink:#413535;--cream:#fff8ec}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;background:var(--cream);color:var(--brown);font-family:"Hiragino Maru Gothic ProN","Yu Gothic",-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-  #app{max-width:520px;margin:0 auto;padding:18px 16px 34px;position:relative}
-  .ribbon{background:var(--red);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;text-align:center;letter-spacing:.02em;box-shadow:0 3px 0 #b93a2d}
-  h1{margin:16px 0 4px;font-size:23px;line-height:1.45;text-align:center;font-weight:800}
-  h1 small{display:block;font-size:14px;font-weight:600;margin-top:4px;color:#a9763f}
-  .lead{text-align:center;font-size:13px;line-height:1.8;margin:10px 0 18px;color:#9a6b3c}
-  .card{background:#fffaf0;border:2px solid #f0dcb8;border-radius:20px;padding:16px;margin:0 0 14px}
-  .btn{display:block;width:100%;border:0;border-radius:999px;padding:15px 18px;font-size:17px;font-weight:800;color:#fff;cursor:pointer;font-family:inherit;letter-spacing:.03em}
-  .btn.main{background:var(--red);box-shadow:0 5px 0 #b93a2d;margin-bottom:12px}
-  .btn.sub{background:#fff;color:var(--brown);border:2px solid #e5c99a;box-shadow:0 4px 0 #e5c99a}
-  .btn.small{width:auto;padding:10px 18px;font-size:14px}
-  .btn:active{transform:translateY(2px);box-shadow:none}
-  .note{font-size:11.5px;line-height:1.85;color:#9a7b55;margin-top:14px;text-align:center}
-  .badge{display:inline-block;background:#fff0d2;border-radius:999px;padding:3px 10px;font-size:11px;margin-bottom:8px}
+  body{margin:0;background:var(--pink);color:var(--ink);font-family:"M PLUS 1","Hiragino Maru Gothic ProN","Yu Gothic",-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+  #app{max-width:393px;margin:0 auto;padding:0 0 34px;position:relative;overflow:hidden}
+  .visual{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden}
+  .visual svg.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .corner{position:absolute;background:#fff;pointer-events:none}
+  .c1{top:3.2%;right:-8%;width:22%;height:9%;border-radius:999px;transform:rotate(-18deg)}
+  .c2{top:19%;right:-4%;width:9%;height:5%;border-radius:999px}
+  .c3{bottom:16%;left:-6%;width:8%;height:5%;border-radius:999px}
+  .c4{bottom:3%;left:2%;width:17%;height:9%;border-radius:999px;transform:rotate(12deg)}
+  /* 原版手绘感按钮 */
+  .actions{padding:2px 22px 0;text-align:center}
+  .btn{display:block;width:100%;border:0;background:none;cursor:pointer;font-family:inherit;font-weight:900;position:relative;color:#fff;letter-spacing:.05em}
+  .btn .shape{position:absolute;inset:0;width:100%;height:100%}
+  .btn .inner{position:absolute;inset:5px 9px;border:1.6px solid rgba(255,255,255,.85);border-radius:40% 46% 44% 48%/58% 52% 48% 56%}
+  .btn .txt{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:100%;font-size:17px;text-shadow:0 1px 0 rgba(150,20,10,.25)}
+  .btn .arw{width:16px;height:16px;flex:none}
+  .btn.primary{height:56px;margin-bottom:13px}
+  .btn.secondary{height:56px;color:var(--red)}
+  .btn.secondary .inner{border-color:var(--red)}
+  .btn:active{transform:translateY(2px)}
+  .terms{display:inline-block;margin-top:14px;font-size:12px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .note{font-size:11px;line-height:1.9;color:#7d6363;text-align:center;padding:16px 24px 0}
+  .note b{font-weight:700}
+  .foot{font-size:10px;color:#a98c8c;text-align:center;margin-top:12px}
   /* 相机 */
-  #cam,#shot{text-align:center}
-  .stage{position:relative;width:100%;aspect-ratio:3/4;background:#f1e2c6;border-radius:18px;overflow:hidden;border:3px solid #e5c99a}
+  #cam,#shot{padding:16px 18px 0;text-align:center}
+  .stage{position:relative;width:100%;aspect-ratio:3/4;background:#fff1ef;border-radius:16px;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 16px rgba(160,90,80,.18)}
   .stage video,.stage img.shotimg{width:100%;height:100%;object-fit:cover;display:block}
   #video{transform:scaleX(-1)}
   .stage canvas.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .row{display:flex;gap:10px;margin-top:14px}
-  .row .btn{margin:0;flex:1}
-  .bar{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;font-size:13px;font-weight:700}
-  .link{background:none;border:0;color:var(--red);font:inherit;font-weight:700;cursor:pointer;padding:6px}
-  #how{position:fixed;inset:0;background:rgba(70,45,20,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
-  #how .box{background:#fffaf0;border-radius:22px;padding:22px;max-width:420px;width:100%;max-height:82vh;overflow:auto}
-  #how h2{margin:0 0 12px;font-size:19px}
+  .row{display:flex;gap:10px;margin-top:16px}
+  .bar{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;font-size:13px;font-weight:800}
+  .link{background:none;border:0;color:var(--red);font:inherit;font-weight:800;cursor:pointer;padding:6px}
+  .pill{border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:900;font-size:14px;color:#fff;background:var(--red);cursor:pointer;flex:1}
+  .pill.ghost{background:#fff;color:var(--red);border:2px solid var(--red)}
+  #how{position:fixed;inset:0;background:rgba(65,53,53,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+  #how .box{background:#fffaf3;border-radius:22px;padding:22px;max-width:400px;width:100%;max-height:82vh;overflow:auto}
+  #how h2{margin:0 0 12px;font-size:19px;color:var(--red)}
   #how ol{margin:0;padding-left:20px;font-size:13.5px;line-height:2}
   .hidden{display:none!important}
-  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#5b4636;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:10;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:10;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
   .toast.on{opacity:1}
   input[type=file]{display:none}
 </style>
@@ -45,21 +56,89 @@
 <body>
 <div id="app">
 
-  <!-- 首屏 -->
+  <!-- 首屏：按原版构图复刻（角色为自绘原创形象，未使用官方素材） -->
   <section id="top">
-    <div class="ribbon">リラックマといっしょに写真を撮ろう♪</div>
-    <h1>ごゆるり まんぷくパーティー<small>フォトフレーム</small></h1>
-    <div class="card">
-      <div class="badge">スマートフォン専用</div>
-      <p class="lead">カメラで撮った写真に、まんぷくパーティー限定のフレームを重ねて保存・シェアできます。<br>アプリのインストールや会員登録は不要です。</p>
-      <button class="btn main" id="btnStart">はじめる！</button>
-      <button class="btn sub" id="btnHow">使い方をみる</button>
-      <div class="note">
-        推奨：iOS 18 以上 Safari ／ Android 15 以上 Chrome<br>
-        このコンテンツはスマートフォン専用です。パソコンでは「写真を選ぶ」からお試しいただけます。<br>
-        <span style="color:#b98a54">※ 当ページは同款玩法の非公式レプリカです。公式キャラクター画像は使用していません。</span>
-      </div>
+    <div class="visual">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <svg class="art" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-label="まんぷくパーティー">
+        <defs>
+          <linearGradient id="kushi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b34a"/><stop offset="1" stop-color="#d9832b"/></linearGradient>
+        </defs>
+        <!-- 联名行（原创文字，排版照原版） -->
+        <text x="36" y="62" font-size="30" font-weight="900" fill="#3a2b22" font-family="serif">まんぷく工房</text>
+        <rect x="196" y="48" width="17" height="17" rx="2" fill="#d8442f"/>
+        <text x="222" y="65" font-size="27" font-weight="800" fill="#3a2b22">×</text>
+        <text x="252" y="63" font-size="31" font-weight="800" fill="#3a2b22" font-family="sans-serif">くまのなかまたち</text>
+        <text x="36" y="80" font-size="10" letter-spacing="1.5" fill="#7a6252">MANPUKU PHOTO FRAME</text>
+        <!-- 炸串 -->
+        <g>
+          <ellipse cx="216" cy="330" rx="168" ry="66" fill="url(#kushi)" stroke="#b96822" stroke-width="5"/>
+          <g fill="#e8a441" opacity=".85"><circle cx="110" cy="305" r="9"/><circle cx="160" cy="345" r="7"/><circle cx="230" cy="300" r="8"/><circle cx="290" cy="345" r="9"/><circle cx="120" cy="350" r="6"/><circle cx="255" cy="360" r="6"/></g>
+          <path d="M186 388c-14 22-6 44 8 58 12 12 10 28-2 36" fill="none" stroke="#8a4a20" stroke-width="20" stroke-linecap="round"/>
+          <rect x="376" y="326" width="200" height="9" rx="4" fill="#8a4a20"/>
+        </g>
+        <!-- 大熊（原创：圆耳 + 围巾） -->
+        <g>
+          <ellipse cx="105" cy="243" rx="72" ry="48" fill="#c58a3c"/>
+          <circle cx="88" cy="168" r="27" fill="#c58a3c"/><circle cx="88" cy="168" r="13" fill="#f0c869"/>
+          <circle cx="230" cy="168" r="27" fill="#c58a3c"/><circle cx="230" cy="168" r="13" fill="#f0c869"/>
+          <circle cx="159" cy="205" r="82" fill="#d99f4b"/>
+          <ellipse cx="159" cy="228" rx="47" ry="35" fill="#fbe9c9"/>
+          <circle cx="126" cy="196" r="8" fill="#4a382b"/><circle cx="192" cy="196" r="8" fill="#4a382b"/>
+          <ellipse cx="159" cy="219" rx="10" ry="7" fill="#4a382b"/>
+          <path d="M159 226v10m0 0q-12 10-22 0m22 0q12 10 22 0" fill="none" stroke="#4a382b" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M103 255q56 22 112 0" fill="none" stroke="#e73828" stroke-width="12" stroke-linecap="round"/>
+        </g>
+        <!-- 两只小熊 + 小鸡 -->
+        <g>
+          <circle cx="352" cy="246" r="20" fill="#8b5e3c"/><circle cx="400" cy="246" r="20" fill="#8b5e3c"/>
+          <circle cx="376" cy="270" r="43" fill="#a9744a"/>
+          <ellipse cx="376" cy="283" rx="23" ry="17" fill="#f4ddba"/>
+          <circle cx="362" cy="262" r="5" fill="#43312a"/><circle cx="390" cy="262" r="5" fill="#43312a"/>
+          <circle cx="376" cy="277" r="5" fill="#43312a"/>
+          <ellipse cx="376" cy="316" rx="20" ry="17" fill="#a9744a"/>
+          <circle cx="462" cy="239" r="18" fill="#f7eee0"/><circle cx="496" cy="239" r="18" fill="#f7eee0"/>
+          <circle cx="479" cy="264" r="41" fill="#fff8ec"/>
+          <circle cx="466" cy="258" r="5" fill="#43312a"/><circle cx="492" cy="258" r="5" fill="#43312a"/>
+          <circle cx="479" cy="273" r="5" fill="#d9635a"/>
+          <ellipse cx="479" cy="311" rx="19" ry="16" fill="#fff8ec"/>
+          <circle cx="452" cy="196" r="24" fill="#f6d34e"/>
+          <circle cx="446" cy="190" r="3.5" fill="#43312a"/><circle cx="458" cy="190" r="3.5" fill="#43312a"/>
+          <path d="M444 200q8 8 16 0" fill="none" stroke="#43312a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M452 172l8-10 8 10z" fill="#e98b34"/>
+          <circle cx="466" cy="160" r="12" fill="#c47a34"/>
+        </g>
+        <!-- 标题组 -->
+        <g>
+          <path d="M118 372q182-30 364 0l-10 40q-172-24-344 0z" fill="#e73828"/>
+          <text x="300" y="400" text-anchor="middle" font-size="23" font-weight="900" fill="#fff">みんなで ごゆるり</text>
+          <text x="300" y="465" text-anchor="middle" font-size="52" font-weight="900" fill="#fff" stroke="#e73828" stroke-width="12" paint-order="stroke" style="letter-spacing:-2px">まんぷくパーティー</text>
+          <rect x="166" y="482" width="268" height="58" rx="29" fill="#e73828"/>
+          <rect x="173" y="489" width="254" height="44" rx="22" fill="none" stroke="#fff" stroke-width="2.5"/>
+          <text x="300" y="520" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">フォトフレーム</text>
+        </g>
+        <text x="512" y="392" font-size="19" font-weight="800" fill="#d84a3a" transform="rotate(8 512 392)">あげたて</text>
+        <text x="500" y="416" font-size="19" font-weight="800" fill="#d84a3a" transform="rotate(8 500 416)">サクサク</text>
+        <text x="500" y="580" text-anchor="end" font-size="12" fill="#9c7c7c">非公式レプリカ</text>
+      </svg>
     </div>
+    <div class="actions">
+      <button class="btn primary" id="btnStart">
+        <svg class="shape" viewBox="0 0 281 51" preserveAspectRatio="none"><path fill="#e73828" d="M8 9q34-9 66-6t64 3 62-4 66 5q7 1 7 10v22q0 9-8 10-32 5-65 3t-64-2-63 4-65-3Q0 50 0 42V18q0-8 8-9z"/></svg>
+        <span class="inner"></span><span class="txt">はじめる！<svg class="arw" viewBox="0 0 20 20"><path d="M3 10h12m-5-5 5 5-5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button class="btn secondary" id="btnHow">
+        <svg class="shape" viewBox="0 0 281 51" preserveAspectRatio="none"><path fill="#fff" stroke="#e73828" stroke-width="2" d="M8 9q34-9 66-6t64 3 62-4 66 5q7 1 7 10v22q0 9-8 10-32 5-65 3t-64-2-63 4-65-3Q0 50 0 42V18q0-8 8-9z"/></svg>
+        <span class="txt">使い方をみる<svg class="arw" viewBox="0 0 20 20"><path d="M3 10h12m-5-5 5 5-5 5" fill="none" stroke="#e73828" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <span class="terms" id="btnTerms">利用規約</span>
+    </div>
+    <div class="note">
+      <b>このコンテンツはスマートフォン専用です。</b><br>
+      推奨：iOS 18 以上 Safari ／ Android 15 以上 Chrome<br>
+      パソコンでは「写真を選ぶ」からお試しいただけます。アプリのインストール・会員登録は不要です。
+    </div>
+    <div class="foot">当ページはレイアウトを再現した非公式レプリカです。公式のキャラクター画像・ロゴは使用していません。</div>
   </section>
 
   <!-- 拍照 -->
@@ -70,8 +149,8 @@
       <canvas class="frame" id="frameCanvas"></canvas>
     </div>
     <div class="row">
-      <button class="btn sub small" id="btnPick">写真を選ぶ</button>
-      <button class="btn main" id="btnShoot">撮影する</button>
+      <button class="pill ghost" id="btnPick">写真を選ぶ</button>
+      <button class="pill" id="btnShoot">撮影する</button>
     </div>
     <div class="note" id="camNote">カメラへのアクセスを許可してください。</div>
   </section>
@@ -81,27 +160,26 @@
     <div class="bar"><button class="link" id="btnBack2">← 撮り直す</button><span>できあがり</span><span></span></div>
     <div class="stage"><img class="shotimg" id="result" alt="合成写真"></div>
     <div class="row">
-      <button class="btn sub" id="btnSave">保存する</button>
-      <button class="btn main" id="btnShare">シェアする</button>
+      <button class="pill ghost" id="btnSave">保存する</button>
+      <button class="pill" id="btnShare">シェアする</button>
     </div>
     <div class="note">画像はこの端末の中だけで作られます。サーバーには送信されません。</div>
   </section>
 
   <input type="file" id="file" accept="image/*" capture="environment">
 
-  <!-- 玩法说明 -->
   <div id="how" class="hidden">
     <div class="box">
-      <h2>使い方</h2>
-      <ol>
+      <h2 id="howTitle">使い方</h2>
+      <div id="howBody"><ol>
         <li>「はじめる！」をタップし、カメラの使用を許可します。</li>
-        <li>フレームを重ねたプレビューを見ながら、位置を合わせます。</li>
-        <li>「撮影する」で写真を合成します。前後のカメラは「切り替え」で変更できます。</li>
+        <li>フレームを重ねたプレビューを見ながら位置を合わせます。</li>
+        <li>「撮影する」で写真を合成します。「切り替え」で前後のカメラを変更できます。</li>
         <li>「保存する」で端末に保存、「シェアする」で友だちに送れます。</li>
         <li>カメラが使えない場合は「写真を選ぶ」から既存の写真を使えます。</li>
-      </ol>
-      <p class="note" style="text-align:left">推奨環境：iOS 18 以上 Safari ／ Android 15 以上 Chrome。その他のブラウザでは表示や保存動作が一部異なる場合があります。</p>
-      <button class="btn main" id="btnCloseHow" style="margin-top:14px">とじる</button>
+      </ol></div>
+      <p class="note" style="text-align:left;padding:10px 0 0">推奨環境：iOS 18 以上 Safari ／ Android 15 以上 Chrome。写真は端末内で処理され、外部へ送信されません。当ページは非公式レプリカです。</p>
+      <button class="pill" id="btnCloseHow" style="margin-top:16px;width:100%">とじる</button>
     </div>
   </div>
 </div>
@@ -115,55 +193,56 @@
   function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(function(){e.classList.remove('on');},2200);}
   function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
   function circle(c,x,y,r){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}
-
-  /* 自绘相框：小熊、串炸、彩旗、标题带 —— 不使用官方素材 */
-  function drawFrame(c,w,h){
-    var u=w/100; c.clearRect(0,0,w,h); c.save();
-    // 外框
-    c.strokeStyle='rgba(255,247,228,.95)'; c.lineWidth=2.4*u; rr(c,2.5*u,2.5*u,95*u,95*u,5*u); c.stroke();
-    c.strokeStyle='rgba(200,150,90,.7)'; c.lineWidth=.35*u; rr(c,4.4*u,4.4*u,91.2*u,91.2*u,4*u); c.stroke();
-    // 顶部标题带
-    c.fillStyle='rgba(255,247,228,.94)'; rr(c,9*u,6*u,82*u,13*u,3.4*u); c.fill();
-    c.fillStyle='#8c5a2b'; c.textAlign='center'; c.textBaseline='middle';
-    c.font='800 '+(4.5*u)+'px "Hiragino Maru Gothic ProN",sans-serif';
-    c.fillText('ごゆるり まんぷくパーティー',w/2,12.5*u);
-    // 底部条
-    c.fillStyle='rgba(255,247,228,.94)'; rr(c,9*u,83*u,82*u,11*u,3.4*u); c.fill();
-    c.fillStyle='#a9763f'; c.font='700 '+(3.4*u)+'px "Hiragino Maru Gothic ProN",sans-serif';
-    c.fillText('フォトフレーム ♪  '+new Date().toLocaleDateString('ja-JP'),w/2,88.5*u);
-    // 彩旗
-    var cols=['#e7826f','#f2c46b','#9fc7a5','#a8b8dd','#e7a9c4'];
-    for(var i=0;i<9;i++){
-      c.fillStyle=cols[i%cols.length];
-      var x=(12+i*9.5)*u, y=21*u, s=2.1*u;
-      c.beginPath();c.moveTo(x,y);c.lineTo(x+s,y);c.lineTo(x+s/2,y+s*1.5);c.closePath();c.fill();
-    }
-    // 左上小熊
-    bear(c,15*u,30*u,5.2*u);
-    // 右上串炸
-    kushi(c,77*u,25*u,u);
-    // 左下 / 右下 小圆点
-    [[13,76],[87,76],[13,46],[87,46]].forEach(function(p,i){
-      c.fillStyle=i%2?'rgba(255,247,228,.85)':'rgba(231,130,111,.8)';
-      circle(c,p[0]*u,p[1]*u,1.5*u);
-    });
-    c.restore();
-  }
-  function bear(c,cx,cy,r){
-    c.fillStyle='#e9c79b'; circle(c,cx-r*.72,cy-r*.72,r*.38); circle(c,cx+r*.72,cy-r*.72,r*.38);
-    c.fillStyle='#c99a6b'; circle(c,cx-r*.72,cy-r*.72,r*.19); circle(c,cx+r*.72,cy-r*.72,r*.19);
-    c.fillStyle='#f5e0bd'; circle(c,cx,cy,r);
-    c.fillStyle='#5b4636'; circle(c,cx-r*.36,cy-r*.1,r*.1); circle(c,cx+r*.36,cy-r*.1,r*.1); circle(c,cx,cy+r*.2,r*.13);
-    c.strokeStyle='#5b4636'; c.lineWidth=r*.06; c.beginPath();c.arc(cx,cy+r*.2,r*.42,.15*Math.PI,.85*Math.PI);c.stroke();
+  function bear(c,cx,cy,r,coat,muzzle){
+    c.fillStyle=coat; circle(c,cx-r*.72,cy-r*.74,r*.36); circle(c,cx+r*.72,cy-r*.74,r*.36);
+    c.fillStyle='#f0c869'; circle(c,cx-r*.72,cy-r*.74,r*.17); circle(c,cx+r*.72,cy-r*.74,r*.17);
+    c.fillStyle=coat; circle(c,cx,cy,r);
+    c.fillStyle=muzzle; c.beginPath();c.ellipse(cx,cy+r*.2,r*.55,r*.42,0,0,Math.PI*2);c.fill();
+    c.fillStyle='#43312a'; circle(c,cx-r*.35,cy-r*.12,r*.09); circle(c,cx+r*.35,cy-r*.12,r*.09); circle(c,cx,cy+r*.06,r*.11);
+    c.strokeStyle='#43312a'; c.lineWidth=r*.055; c.beginPath();c.arc(cx,cy+r*.08,r*.36,.15*Math.PI,.85*Math.PI);c.stroke();
   }
   function kushi(c,x,y,u){
-    c.strokeStyle='#b98a54'; c.lineWidth=.45*u;
+    c.strokeStyle='#a9682c'; c.lineWidth=.45*u;
     for(var i=0;i<3;i++){
-      var sx=x+i*2.1*u;
+      var sx=x+i*2.2*u;
       c.beginPath();c.moveTo(sx,y);c.lineTo(sx,y+7*u);c.stroke();
-      c.fillStyle=['#e0a24e','#d97b56','#e8c46a'][i];
+      c.fillStyle=['#f2b34c','#dd8450','#e8c46a'][i];
       circle(c,sx,y+2.2*u,1.25*u); circle(c,sx,y+5*u,1.25*u);
     }
+  }
+
+  /* 相框：原版配色（粉 / 红 / 奶油），角色为自绘 */
+  function drawFrame(c,w,h){
+    var u=w/100; c.clearRect(0,0,w,h); c.save();
+    c.strokeStyle='rgba(255,255,255,.96)'; c.lineWidth=2.6*u; rr(c,2.4*u,2.4*u,95.2*u,95.2*u,5*u); c.stroke();
+    c.strokeStyle='rgba(231,56,40,.55)'; c.lineWidth=.35*u; rr(c,4.4*u,4.4*u,91.2*u,91.2*u,4*u); c.stroke();
+    // 顶部红弧
+    c.fillStyle='#e73828'; c.beginPath();
+    c.moveTo(9*u,7*u); c.quadraticCurveTo(50*u,3*u,91*u,7*u); c.lineTo(91*u,19*u);
+    c.quadraticCurveTo(50*u,15*u,9*u,19*u); c.closePath(); c.fill();
+    c.fillStyle='#fff'; c.textAlign='center'; c.textBaseline='middle';
+    c.font='900 '+(4.2*u)+'px "M PLUS 1","Hiragino Maru Gothic ProN",sans-serif';
+    c.fillText('みんなで ごゆるり まんぷくパーティー',w/2,12*u);
+    // 彩旗
+    var cols=['#e73828','#f2b34c','#9fc7a5','#a8b8dd','#e7a9c4'];
+    c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=.2*u;
+    c.beginPath();c.moveTo(8*u,22*u);c.quadraticCurveTo(50*u,26*u,92*u,22*u);c.stroke();
+    for(var i=0;i<9;i++){
+      c.fillStyle=cols[i%cols.length];
+      var x=(13+i*9.3)*u,y=23.5*u,s=2*u;
+      c.beginPath();c.moveTo(x,y);c.lineTo(x+s,y);c.lineTo(x+s/2,y+s*1.5);c.closePath();c.fill();
+    }
+    bear(c,15*u,34*u,5.2*u,'#d99f4b','#fbe9c9');
+    bear(c,85*u,34*u,4.4*u,'#fff8ec','#fff');
+    kushi(c,76*u,25*u,u);
+    // 底部红框白字
+    c.fillStyle='#e73828'; rr(c,20*u,82*u,60*u,11*u,5.5*u); c.fill();
+    c.strokeStyle='rgba(255,255,255,.9)'; c.lineWidth=.4*u; rr(c,21.4*u,83.4*u,57.2*u,8.2*u,4.2*u); c.stroke();
+    c.fillStyle='#fff'; c.font='900 '+(4.6*u)+'px "M PLUS 1","Hiragino Maru Gothic ProN",sans-serif';
+    c.fillText('フォトフレーム',w/2,87.5*u);
+    c.fillStyle='rgba(255,255,255,.9)'; c.font='700 '+(2.6*u)+'px sans-serif';
+    c.fillText('あげたて サクサク ♪  '+new Date().toLocaleDateString('ja-JP'),w/2,96*u);
+    c.restore();
   }
 
   var stream=null,facing='user',lastUrl='';
@@ -200,7 +279,6 @@
     if(isMirror){c.translate(w,0);c.scale(-1,1);}
     c.drawImage(source,(w-dw)/2,(h-dh)/2,dw,dh);
     c.restore();
-    // 按输出尺寸重绘相框
     var tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;
     drawFrame(tmp.getContext('2d'),w,h);
     c.drawImage(tmp,0,0);
@@ -209,7 +287,8 @@
   }
 
   $('btnStart').onclick=function(){show('cam');startCam();};
-  $('btnHow').onclick=function(){$('how').classList.remove('hidden');};
+  $('btnHow').onclick=function(){$('howTitle').textContent='使い方';$('howBody').innerHTML='<ol><li>「はじめる！」をタップし、カメラの使用を許可します。</li><li>フレームを重ねたプレビューを見ながら位置を合わせます。</li><li>「撮影する」で写真を合成します。「切り替え」で前後のカメラを変更できます。</li><li>「保存する」で端末に保存、「シェアする」で友だちに送れます。</li><li>カメラが使えない場合は「写真を選ぶ」から既存の写真を使えます。</li></ol>';$('how').classList.remove('hidden');};
+  $('btnTerms').onclick=function(){$('howTitle').textContent='利用規約';$('howBody').innerHTML='<ol><li>当ページは個人的な楽しみのための非公式レプリカです。公式のキャンペーンとは関係ありません。</li><li>撮影した画像はお使いの端末内で処理され、サーバーへ送信・保存されません。</li><li>公式キャラクター画像・ロゴ・商標は使用していません。</li><li>推奨環境以外では、表示や保存動作が一部異なる場合があります。</li></ol>';$('how').classList.remove('hidden');};
   $('btnCloseHow').onclick=function(){$('how').classList.add('hidden');};
   $('how').onclick=function(e){if(e.target===this)this.classList.add('hidden');};
   $('btnBack1').onclick=function(){stopCam();show('top');};
