@@ -48,11 +48,15 @@ body{background:var(--pink);color:var(--ink);font-family:"Noto Sans SC","PingFan
 .brandLogo{width:calc(180 * var(--u));height:auto;display:block;object-fit:contain;flex:none}
 .selHint{font-size:calc(12 * var(--u));letter-spacing:.1em;color:var(--red);margin:calc(-2 * var(--u)) 0 0;font-weight:900}
 .selPreview{width:calc(205 * var(--u));height:calc(316 * var(--u));background:#fff;box-shadow:calc(4 * var(--u)) calc(4 * var(--u)) 0 #0000001a;display:block}
-.selRow{display:flex;gap:calc(10 * var(--u));align-items:center;justify-content:center}
-.selItem{width:calc(48 * var(--u));height:calc(48 * var(--u));min-width:44px;min-height:44px;border-radius:calc(10 * var(--u));border:calc(3 * var(--u)) solid #fff;box-shadow:0 0 0 calc(1 * var(--u)) #d9b8b8;cursor:pointer;font:inherit;font-size:calc(15 * var(--u));font-weight:900;color:#fff}
-.selItem.on{box-shadow:0 0 0 calc(3 * var(--u)) var(--red)}
-/* 相机页：官方预览 329x586、outline 10、padding 24、gap 30 */
-.photoContent{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:calc(30 * var(--u));padding:calc(24 * var(--u)) calc(24 * var(--u)) 0}
+.selRow{display:flex;gap:calc(8 * var(--u));align-items:center;justify-content:center}
+/* 画框外的五个小格子：缩略图预览，取代原来压在画面上的圆形换框键 */
+.cellRow{display:flex;gap:calc(8 * var(--u));align-items:center;justify-content:center}
+.cell{width:calc(36 * var(--u));height:calc(56 * var(--u));min-width:34px;min-height:48px;border-radius:calc(6 * var(--u));border:calc(2 * var(--u)) solid #fff;box-shadow:0 0 0 calc(1 * var(--u)) #d9b8b8;cursor:pointer;padding:0;overflow:hidden;background:#d8d8d8;flex:none}
+.cell.on{box-shadow:0 0 0 calc(2.5 * var(--u)) var(--red)}
+.cell canvas{width:100%;height:100%;display:block}
+.frameTray{width:100%;height:calc(56 * var(--u));flex-shrink:0}
+/* 相机页：预览 + 画框外格子条 + 快门 */
+.photoContent{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:calc(14 * var(--u));padding:calc(14 * var(--u)) calc(24 * var(--u)) 0}
 .preview{position:relative;width:calc(329 * var(--u));height:calc(507 * var(--u));background:#d9d9d9;outline:calc(10 * var(--u)) solid var(--line);flex-shrink:0;margin-top:auto;overflow:hidden}
 .preview video,.preview canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #video{object-fit:cover;transform:scaleX(-1)}
@@ -69,12 +73,9 @@ body{background:var(--pink);color:var(--ink);font-family:"Noto Sans SC","PingFan
 .photoControls{position:relative;flex:1;width:100%}
 .shutter{position:absolute;bottom:0;left:calc(143 * var(--u));width:calc(60 * var(--u));height:calc(60 * var(--u));min-width:48px;min-height:48px;border:0;border-radius:50%;background:var(--red);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 calc(3 * var(--u)) #fff inset}
 .shutter:active{transform:scale(.94)}
-.mini{position:absolute;bottom:0;width:calc(46 * var(--u));height:calc(46 * var(--u));min-width:44px;min-height:44px;border:0;background:none;cursor:pointer;font:inherit;font-size:calc(11 * var(--u));font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:center}
-#btnBack1{left:calc(5 * var(--u))}#btnFlip{right:calc(6 * var(--u))}
+.mini{position:absolute;bottom:0;width:calc(58 * var(--u));height:calc(46 * var(--u));min-width:48px;min-height:44px;border:0;background:none;cursor:pointer;font:inherit;font-size:calc(11 * var(--u));font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:center;white-space:nowrap}
+#btnBack1{left:calc(2 * var(--u))}#btnFlip{right:calc(2 * var(--u))}
 .spacer{width:100%;height:calc(10 * var(--u))}
-.frameBar{position:absolute;left:0;right:0;top:calc(6 * var(--u));display:flex;gap:calc(6 * var(--u));justify-content:center;z-index:4}
-.frameDot{width:calc(26 * var(--u));height:calc(26 * var(--u));min-width:26px;min-height:26px;border-radius:50%;border:calc(2 * var(--u)) solid #fff;cursor:pointer;padding:0}
-.frameDot.on{box-shadow:0 0 0 calc(2 * var(--u)) var(--red)}
 /* 结果页：官方成品 205.56x357.83 */
 #resultScreen .board{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(10 * var(--u))}
 #resultImg{width:calc(205.56 * var(--u));height:calc(316.4 * var(--u));object-fit:contain;display:block}
@@ -122,7 +123,7 @@ input[type=file]{display:none}
     <img class="brandLogo" src="./brand.png" alt="Photography Studio">
     <p class="selHint">选一张相框</p>
     <canvas class="selPreview" id="selCanvas" width="720" height="1109"></canvas>
-    <div class="selRow" id="selRow"></div>
+    <div class="cellRow" id="selRow"></div>
     <button class="btn" id="btnGoCam"><svg class="shape" viewBox="0 0 281 51" preserveAspectRatio="none"><path fill="#e73828" d="M8 9q34-9 66-6t64 3 62-4 66 5q7 1 7 10v22q0 9-8 10-32 5-65 3t-64-2-63 4-65-3Q0 50 0 42V18q0-8 8-9z"/></svg><span class="inner"></span><span class="txt">用这个拍照<svg class="arw" viewBox="0 0 20 20"><path d="M3 10h12m-5-5 5 5-5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
     <button class="terms" id="btnSelBack">← 返回首页</button>
   </div>
@@ -137,9 +138,9 @@ input[type=file]{display:none}
         <canvas id="fFixed" width="720" height="1109"></canvas>
         <canvas id="fChara" width="720" height="1109"></canvas>
         <div class="flash" id="flash"></div>
-        <div class="frameBar" id="frameBar"></div>
         <div class="camError hidden" id="camError"><p id="camErrorText">无法使用相机，请允许摄像头权限后重试，或从相册选一张照片。</p><button class="retry" id="btnRetry">重试</button><button class="retry" id="btnPick" style="background:#fff;color:#e73828">从相册选图</button></div>
       </div>
+      <div class="cellRow frameTray" id="frameTray"></div>
       <div class="photoActions">
         <div class="photoControls">
           <button class="mini" id="btnBack1">← 返回</button>
@@ -171,7 +172,7 @@ input[type=file]{display:none}
 
 <input type="file" id="file" accept="image/*">
 
-<div id="modal" class="hidden"><div class="modalBox"><h2 id="modalTitle">玩法说明</h2><div id="modalBody"></div><p class="note">推荐环境：iOS 18 及以上 Safari ／ Android 15 及以上 Chrome。首页与五款相框图片由你提供并按原样套用（已完整去除原图水印），毒液为原图分离出的可移动图层；照片仅在本机处理。</p><button class="pillBtn" id="btnCloseModal" style="width:100%;margin-top:calc(14 * var(--u))">关闭</button></div></div>
+<div id="modal" class="hidden"><div class="modalBox"><h2 id="modalTitle">玩法说明</h2><div id="modalBody"></div><p class="note">推荐环境：iOS 18 及以上 Safari ／ Android 15 及以上 Chrome。首页与五款相框图片由你提供，相框品牌位已换成你给的相机 logo、顶部英文改为 VENOM × PHOTOGRAPHY；毒液为原图分离出的可移动图层，照片仅在本机处理。</p><button class="pillBtn" id="btnCloseModal" style="width:100%;margin-top:calc(14 * var(--u))">关闭</button></div></div>
 <div id="toast"></div>
 <div id="loading" class="hidden"><div class="spin"></div></div>
 <div id="rotate" class="hidden"><div class="rotIcon"></div><p class="rotText">请竖屏使用<br>本相框仅支持竖屏拍摄</p></div>
@@ -220,13 +221,28 @@ function paintFrames(){
   chara.clearRect(0,0,W,H);chara.drawImage(st,0,0,W,H);
   selCtx.clearRect(0,0,W,H);selCtx.fillStyle='#d8d8d8';selCtx.fillRect(0,0,W,H);
   selCtx.drawImage(fr,0,0,W,H);selCtx.drawImage(st,0,0,W,H);
-  Array.prototype.forEach.call($('selRow').children,function(b,i){b.classList.toggle('on',i===idx);});
-  Array.prototype.forEach.call($('frameBar').children,function(b,i){b.classList.toggle('on',i===idx);});
+  Array.prototype.forEach.call(document.querySelectorAll('.cell'),function(b){
+    b.classList.toggle('on',+b.dataset.idx===idx);
+  });
+}
+/* 五个小格子：画框外的相框缩略图（frame + 毒液层合成），点击直接换框 */
+function drawCells(){
+  Array.prototype.forEach.call(document.querySelectorAll('.cell'),function(b){
+    var f=FRAMES[+b.dataset.idx],cv=b.querySelector('canvas'),c=cv.getContext('2d');
+    c.clearRect(0,0,cv.width,cv.height);c.fillStyle='#d8d8d8';c.fillRect(0,0,cv.width,cv.height);
+    if(IMG[f.frame])c.drawImage(IMG[f.frame],0,0,cv.width,cv.height);
+    if(IMG[f.sticker])c.drawImage(IMG[f.sticker],0,0,cv.width,cv.height);
+  });
 }
 FRAMES.forEach(function(f,i){
   var go=function(){idx=i;TG={x:0,y:0,s:1,r:0};kick();paintFrames();};
-  var b=document.createElement('button');b.className='selItem';b.style.background=f.main;b.textContent=f.n;b.title=f.name;b.onclick=go;$('selRow').appendChild(b);
-  var d=document.createElement('button');d.className='frameDot';d.style.background=f.main;d.title=f.name;d.onclick=function(){go();toast('已切换到 '+f.name);};$('frameBar').appendChild(d);
+  ['selRow','frameTray'].forEach(function(host){
+    var b=document.createElement('button');b.className='cell';b.dataset.idx=i;
+    b.title=f.name;b.setAttribute('aria-label','切换到 '+f.name);
+    var cv=document.createElement('canvas');cv.width=120;cv.height=185;
+    b.appendChild(cv);b.onclick=function(){go();if(host==='frameTray')toast('已切换到 '+f.name);};
+    $(host).appendChild(b);
+  });
 });
 /* 原图按原样载入：不重绘、不生成任何图片 */
 (function preload(){
@@ -234,7 +250,7 @@ FRAMES.forEach(function(f,i){
   $('loading').classList.remove('hidden');
   Promise.all(urls.map(function(u){return new Promise(function(res,rej){
     var im=new Image();im.onload=function(){IMG[u]=im;res(im);};im.onerror=function(){rej(new Error(u));};im.src=u;
-  });})).then(function(){$('loading').classList.add('hidden');ready=true;paintFrames();})
+  });})).then(function(){$('loading').classList.add('hidden');ready=true;drawCells();paintFrames();})
    .catch(function(){$('loading').classList.add('hidden');toast('相框图片未加载成功，请刷新重试');});
 })();
 
@@ -336,8 +352,8 @@ $('btnShare').onclick=async function(){
   }catch(e){}
   $('btnSave').click();toast('当前设备不支持分享，已改为保存');
 };
-var HOW='<ol><li>点「拍照相框」从你提供的 5 张原图里选一款，或点「开始拍照」直接用当前相框拍摄。</li><li>允许使用摄像头（默认前置）。</li><li>毒液是从原图里单独分离出来的：单指拖动换位置，双指缩放 / 旋转，拍照前自己摆到合适的地方。</li><li>点红色快门合成照片，可保存或分享。</li><li>相机不可用时，可从相册选图。</li></ol>';
-var TERMS='<ol><li>首页与五款相框图片均由你提供并按原样套用，未重绘或生成任何新图案；图片上的原有水印已去除干净，底边不留修补痕迹。</li><li>毒液贴纸是从你原图里分离出的独立图层，可单独移动、缩放、旋转。</li><li>照片与相框仅在本机合成，不会上传或保存到服务器。</li><li>本页为个人娱乐用途，与任何官方活动无关；仅支持手机竖屏，推荐 iOS 18+ Safari / Android 15+ Chrome。</li></ol>';
+var HOW='<ol><li>点「拍照相框」选一款相框，或点「开始拍照」直接拍摄；拍照时画框外的五个小格子也能随时换框。</li><li>允许使用摄像头（默认前置）。</li><li>毒液是从原图里单独分离出来的：单指拖动换位置，双指缩放 / 旋转，拍照前自己摆到合适的地方。</li><li>点红色快门合成照片，可保存或分享。</li><li>相机不可用时，可从相册选图。</li></ol>';
+var TERMS='<ol><li>首页与五款相框图片均由你提供；相框上的旧品牌与日语商标已统一换成你提供的 Photography Studio 相机 logo，顶部英文改为「VENOM × PHOTOGRAPHY」（毒液 × 摄影）。</li><li>图片原有水印已去除干净，底边不留修补痕迹；品牌位采用不透明白牌覆盖，无残影、无色块。</li><li>毒液贴纸是从你原图里分离出的独立图层，可单独移动、缩放、旋转。</li><li>照片与相框仅在本机合成，不会上传或保存到服务器。</li><li>本页为个人娱乐用途，与任何官方活动无关；仅支持手机竖屏，推荐 iOS 18+ Safari / Android 15+ Chrome。</li></ol>';
 function openModal(t,b){$('modalTitle').textContent=t;$('modalBody').innerHTML=b;$('modal').classList.remove('hidden');}
 $('hotHow').onclick=function(){openModal('玩法说明',HOW);};
 $('hotTerms').onclick=function(){openModal('使用条款',TERMS);};

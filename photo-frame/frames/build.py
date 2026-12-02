@@ -1,11 +1,16 @@
-"""把用户提供的 5 张原图拆成两层（不重绘任何内容，全部是原图像素）：
-  frame-N.webp   = 原图，仅把中间照片窗挖成透明（毒液随窗一起移出）
+"""把用户提供的 5 张原图拆成两层：
+  frame-N.webp   = 原图 + 品牌牌，仅把中间照片窗挖成透明（毒液随窗一起移出）
   sticker-N.webp = 从原图分离出的毒液/食物前景，透明背景，可拖动换位置
   ../home.webp   = 用户提供的首页参考图（右下角水印用同色背景覆盖）
 
 去水印采用「整条底边裁掉再等比回缩」：水印全部落在最底部 5% 的装饰边内，
-裁掉后不留任何 inpaint 残影、色块或条纹；除这一条底边外，其余像素全部是原图。
-首页图水印所在处本身是纯粉色，直接用上方同色像素覆盖，尺寸不变以免热区错位。
+裁掉后不留任何 inpaint 残影、色块或条纹。
+品牌替换采用「不透明白牌覆盖」而非逐像素修补：brand-N.png 是预先渲染好的
+透明叠加层，内含用户提供的 Photography Studio logo（相机图形 + 文字，
+全部取自 logo 原图像素）与顶部新英文 VENOM × PHOTOGRAPHY。
+白牌 100% 不透明，100% 盖住串家物語 / フォトフレーム / Rilakkuma /
+VENOM FRIEND / VENOM CHOCOLATE / ©2026 San-X 等旧商标，零残影、零色块。
+首页图水印所在处本身是纯粉色，用上方同色像素覆盖，尺寸不变以免热区错位。
 原始 jpg 原封不动保留在 frames/ 目录。
 """
 import os
@@ -26,6 +31,17 @@ def strip_bottom(bgr, cut):
     """裁掉含水印的底边，再等比回缩到原尺寸：无修补像素、无残影。"""
     h = bgr.shape[0]
     return cv2.resize(bgr[:max(1, int(cut * h)), :], (W, H), interpolation=cv2.INTER_AREA)
+
+
+def apply_brand(bgr, idx):
+    """贴上预渲染的品牌叠加层：白牌 + 用户 logo / VENOM × PHOTOGRAPHY。"""
+    p = os.path.join(ROOT, 'brand-%d.png' % idx)
+    if not os.path.exists(p):
+        raise RuntimeError('缺少品牌叠加层：' + p)
+    ov = np.array(Image.open(p).convert('RGBA'))
+    rgb = ov[:, :, :3][:, :, ::-1].astype(np.float32)
+    a = (ov[:, :, 3].astype(np.float32) / 255.0)[:, :, None]
+    return (bgr.astype(np.float32) * (1 - a) + rgb * a).astype(np.uint8)
 
 
 def clean_home_corner(bgr):
@@ -74,30 +90,107 @@ def window_mask(cfg):
     return np.array(m.resize((W, H), Image.LANCZOS)).astype(np.uint8)
 
 
-def cut_sticker(bgr, rgb, cfg, win):
-    """GrabCut 分离毒液前景；灰底、渐变、阴影判为背景。"""
+def _extract_sticker_crop(crop, tol):
+    """从贴纸矩形里分离前景：边框洪水填充 + 边缘抗锯齿 + 背景色去污染。
+
+    相比 GrabCut， this 不会把粉色/黄色背景留成一整块，也不会把贴纸边缘
+    啃出白边。细长的相框内边线条作为独立连通块剔除；主体上的触须、牙齿、
+    飘带都与主体相连，因此不会被误删。
+    """
+    h, w = crop.shape[:2]
+    sm = cv2.GaussianBlur(crop, (3, 3), .6)
+    gray = cv2.cvtColor(sm, cv2.COLOR_BGR2GRAY)
+    edges = cv2.Canny(gray, 35, 110)
+    barrier = cv2.dilate(edges, np.ones((3, 3), np.uint8)) > 0
+    im = sm.copy()
+    im[barrier] = 0
+
+    mask = np.zeros((h + 2, w + 2), np.uint8)
+    flags = 4 | cv2.FLOODFILL_MASK_ONLY | cv2.FLOODFILL_FIXED_RANGE | (255 << 8)
+    seeds = [(x, y) for x in range(0, w, max(4, w // 12)) for y in (0, h - 1)] + \
+            [(x, y) for y in range(0, h, max(4, h // 12)) for x in (0, w - 1)]
+    for s in seeds:
+        if mask[s[1] + 1, s[0] + 1] or im[s[1], s[0]].max() == 0:
+            continue
+        cv2.floodFill(im, mask, s, 0, (tol,) * 3, (tol,) * 3, flags)
+    bg = mask[1:-1, 1:-1].astype(bool)
+
+    # 只有与矩形边界连通的背景才算背景，避免把云朵/眼睛等内部白色区域挖空
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(bg.astype(np.uint8), 4)
+    border_labels = set(lab[0, :]) | set(lab[-1, :]) | set(lab[:, 0]) | set(lab[:, -1])
+    border_labels.discard(0)
+    bg = np.isin(lab, list(border_labels))
+    bg[0, :] = True; bg[-1, :] = True; bg[:, 0] = True; bg[:, -1] = True
+    fg = ~bg
+
+    # 去掉远处散点与相框内边留下的细长竖/横线
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(fg.astype(np.uint8), 8)
+    if n > 1:
+        areas = stats[1:, cv2.CC_STAT_AREA]
+        main = 1 + int(np.argmax(areas))
+        mx, my, mw, mh = stats[main, :4]
+        keep = np.zeros_like(fg)
+        for i in range(1, n):
+            x, y, ww, hh, area = stats[i]
+            near = not (x + ww < mx - 25 or x > mx + mw + 25 or
+                        y + hh < my - 25 or y > my + mh + 25)
+            frame_line = ((ww <= 32 and hh > h * .55) or
+                          (hh <= 32 and ww > w * .55))
+            if i == main or (near and area >= 8 and not frame_line):
+                keep |= (lab == i)
+        fg = keep
+
+    # 边缘 2px 过渡带：用邻近前景色反推 alpha，并把混入的背景色从边缘剥离
+    core = cv2.erode(fg.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+    if core.sum() < 100:
+        core = fg
+    f = crop.astype(np.float32)
+    cm = core.astype(np.float32)
+    den = cv2.GaussianBlur(cm, (0, 0), 2)
+    fg_color = cv2.GaussianBlur(f * cm[:, :, None], (0, 0), 2) / np.maximum(den, 1e-4)[:, :, None]
+
+    border = np.zeros((h, w), bool)
+    border[0, :] = border[-1, :] = True
+    border[:, 0] = border[:, -1] = True
+    paper = np.median(f[border], axis=0).astype(np.float32)
+
+    alpha = np.zeros((h, w), np.float32)
+    alpha[core] = 1.0
+    band = (~core) & fg
+    if band.any():
+        c = f[band]; fc = fg_color[band]
+        d = fc - paper
+        dd = (d * d).sum(1) + 1e-4
+        a = np.clip(((c - paper) * d).sum(1) / dd, .04, 1.0)
+        flat = dd < 1600
+        if flat.any():
+            lum = c.max(1)
+            a[flat] = np.clip((paper.max() - lum[flat]) / 35.0, .04, 1.0)
+        alpha[band] = a
+        f[band] = np.clip(paper + (c - paper) / a[:, None], 0, 255)
+    f[bg] = fg_color[bg]
+    return (alpha * 255).round().clip(0, 255).astype(np.uint8), f.astype(np.uint8)
+
+
+def cut_sticker(bgr, rgb, cfg, win, idx):
+    """返回整张画布的透明通道与去底污染后的 RGB。"""
     x0, y0, x1, y1 = cfg['cut']
-    rx, ry, rw, rh = int(x0 * W), int(y0 * H), int((x1 - x0) * W), int((y1 - y0) * H)
+    rx, ry = int(x0 * W), int(y0 * H)
+    rw, rh = int((x1 - x0) * W), int((y1 - y0) * H)
+    crop = bgr[ry:ry + rh, rx:rx + rw]
+    a_crop, rgb_crop = _extract_sticker_crop(crop, 22 if idx == 1 else 18)
+    # 款式 2 的粉色内框白边与贴纸白描边在左下角连成一体，单独切掉两侧细条
+    if idx == 2:
+        a_crop[:, :16] = 0
+        a_crop[:, -16:] = 0
+    a_crop = (a_crop.astype(np.float32) *
+              (win[ry:ry + rh, rx:rx + rw].astype(np.float32) / 255.0)).astype(np.uint8)
 
-    mask = np.full((H, W), cv2.GC_BGD, np.uint8)
-    mask[ry:ry + rh, rx:rx + rw] = cv2.GC_PR_FGD
-    mask[win < 128] = cv2.GC_BGD
-    mask[ry:ry + 10, rx:rx + rw] = cv2.GC_PR_BGD
-    bgd = np.zeros((1, 65), np.float64)
-    fgd = np.zeros((1, 65), np.float64)
-    cv2.grabCut(bgr, mask, None, bgd, fgd, 7, cv2.GC_INIT_WITH_MASK)
-    fg = ((mask == cv2.GC_FGD) | (mask == cv2.GC_PR_FGD)).astype(np.uint8)
-
-    cnt, lab, stats, _ = cv2.connectedComponentsWithStats(fg, 8)
-    keep = np.zeros_like(fg)
-    for i in range(1, cnt):
-        if stats[i, cv2.CC_STAT_AREA] >= 260:
-            keep |= (lab == i).astype(np.uint8)
-    keep = cv2.morphologyEx(keep, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
-    keep = cv2.morphologyEx(keep, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
-
-    a = cv2.GaussianBlur(keep * 255.0, (0, 0), .65)
-    return np.clip(a * (win / 255.0), 0, 255).astype(np.uint8)
+    a = np.zeros((H, W), np.uint8)
+    out_rgb = rgb.copy()
+    a[ry:ry + rh, rx:rx + rw] = a_crop
+    out_rgb[ry:ry + rh, rx:rx + rw] = rgb_crop[:, :, ::-1]
+    return a, out_rgb
 
 
 def split(idx, cfg):
@@ -105,8 +198,9 @@ def split(idx, cfg):
     bgr0 = cv2.imread(src, cv2.IMREAD_COLOR)
     if bgr0 is None:
         raise RuntimeError('读不到 ' + src)
-    # 裁掉含 AI 水印的底边并等比回缩，其余像素全部来自原图
+    # 裁掉含 AI 水印的底边并等比回缩，再贴品牌牌覆盖旧商标
     bgr = strip_bottom(bgr0, CUT[idx])
+    bgr = apply_brand(bgr, idx)
     rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
     win = window_mask(cfg)
 
@@ -114,8 +208,8 @@ def split(idx, cfg):
     Image.fromarray(frame, 'RGBA').save(
         os.path.join(ROOT, 'frame-%d.webp' % idx), 'WEBP', quality=88, method=6)
 
-    a = cut_sticker(bgr, rgb, cfg, win)
-    sticker = np.dstack([rgb, a]).astype(np.uint8)
+    a, sticker_rgb = cut_sticker(bgr, rgb, cfg, win, idx)
+    sticker = np.dstack([sticker_rgb, a]).astype(np.uint8)
     Image.fromarray(sticker, 'RGBA').save(
         os.path.join(ROOT, 'sticker-%d.webp' % idx), 'WEBP', quality=90, method=6)
 
