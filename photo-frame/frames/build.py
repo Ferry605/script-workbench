@@ -90,7 +90,7 @@ def window_mask(cfg):
     return np.array(m.resize((W, H), Image.LANCZOS)).astype(np.uint8)
 
 
-def _extract_sticker_crop(crop, tol):
+def _extract_sticker_crop(crop, tol, seal_bottom=True):
     """从贴纸矩形里分离前景：边框洪水填充 + 边缘抗锯齿 + 背景色去污染。
 
     相比 GrabCut， this 不会把粉色/黄色背景留成一整块，也不会把贴纸边缘
@@ -107,8 +107,10 @@ def _extract_sticker_crop(crop, tol):
 
     mask = np.zeros((h + 2, w + 2), np.uint8)
     flags = 4 | cv2.FLOODFILL_MASK_ONLY | cv2.FLOODFILL_FIXED_RANGE | (255 << 8)
-    seeds = [(x, y) for x in range(0, w, max(4, w // 12)) for y in (0, h - 1)] + \
-            [(x, y) for y in range(0, h, max(4, h // 12)) for x in (0, w - 1)]
+    seeds = [(x, 0) for x in range(0, w, max(4, w // 12))]
+    if seal_bottom:
+        seeds += [(x, h - 1) for x in range(0, w, max(4, w // 12))]
+    seeds += [(x, y) for y in range(0, h, max(4, h // 12)) for x in (0, w - 1)]
     for s in seeds:
         if mask[s[1] + 1, s[0] + 1] or im[s[1], s[0]].max() == 0:
             continue
@@ -120,7 +122,13 @@ def _extract_sticker_crop(crop, tol):
     border_labels = set(lab[0, :]) | set(lab[-1, :]) | set(lab[:, 0]) | set(lab[:, -1])
     border_labels.discard(0)
     bg = np.isin(lab, list(border_labels))
-    bg[0, :] = True; bg[-1, :] = True; bg[:, 0] = True; bg[:, -1] = True
+    bg[0, :] = True; bg[:, 0] = True; bg[:, -1] = True
+    if seal_bottom:
+        bg[-1, :] = True
+    # 毒液本体、彩色描边和深色细节一律保护：不允许被当作背景挖掉
+    hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
+    protect = (hsv[:, :, 1] > 45) & (hsv[:, :, 2] < 225)
+    bg[protect] = False
     fg = ~bg
 
     # 去掉远处散点与相框内边留下的细长竖/横线
@@ -169,6 +177,9 @@ def _extract_sticker_crop(crop, tol):
         alpha[band] = a
         f[band] = np.clip(paper + (c - paper) / a[:, None], 0, 255)
     f[bg] = fg_color[bg]
+    # 彩色/深色毒液像素保留原图 RGB，并强制不透明，避免边缘去污染改变本体颜色
+    f[protect] = crop[protect].astype(np.float32)
+    alpha[protect] = 1.0
     return (alpha * 255).round().clip(0, 255).astype(np.uint8), f.astype(np.uint8)
 
 
@@ -178,11 +189,14 @@ def cut_sticker(bgr, rgb, cfg, win, idx):
     rx, ry = int(x0 * W), int(y0 * H)
     rw, rh = int((x1 - x0) * W), int((y1 - y0) * H)
     crop = bgr[ry:ry + rh, rx:rx + rw]
-    a_crop, rgb_crop = _extract_sticker_crop(crop, 22 if idx == 1 else 18)
-    # 款式 2 的粉色内框白边与贴纸白描边在左下角连成一体，单独切掉两侧细条
+    a_crop, rgb_crop = _extract_sticker_crop(crop, 22 if idx == 1 else 18, seal_bottom=(idx != 2))
+    # 款式 2 的粉色内框白边与贴纸白描边在左下角连成一体：
+    # 只切掉两侧近白色细条，彩色触须和本体完全保留
     if idx == 2:
-        a_crop[:, :16] = 0
-        a_crop[:, -16:] = 0
+        hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
+        pale = (hsv[:, :, 1] < 40) & (hsv[:, :, 2] > 180)
+        a_crop[:, :16][pale[:, :16]] = 0
+        a_crop[:, -16:][pale[:, -16:]] = 0
     a_crop = (a_crop.astype(np.float32) *
               (win[ry:ry + rh, rx:rx + rw].astype(np.float32) / 255.0)).astype(np.uint8)
 
@@ -211,7 +225,7 @@ def split(idx, cfg):
     a, sticker_rgb = cut_sticker(bgr, rgb, cfg, win, idx)
     sticker = np.dstack([sticker_rgb, a]).astype(np.uint8)
     Image.fromarray(sticker, 'RGBA').save(
-        os.path.join(ROOT, 'sticker-%d.webp' % idx), 'WEBP', quality=90, method=6)
+        os.path.join(ROOT, 'sticker-%d.webp' % idx), 'WEBP', lossless=True, method=6)
 
     comp = Image.fromarray(np.full((H, W, 3), 216, np.uint8), 'RGB').convert('RGBA')
     comp.alpha_composite(Image.fromarray(frame, 'RGBA'))
