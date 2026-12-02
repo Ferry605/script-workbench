@@ -206,11 +206,11 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
 
 /* 五款相框 = 你提供的 5 张原图（原样使用）；毒液 = 从原图分离出的独立层，可拖动换位置 */
 var FRAMES=[
- {n:'1',name:'款式 1',    main:'#1c1a22',frame:'./frames/frame-1.webp',sticker:'./frames/sticker-1.webp'},
- {n:'2',name:'款式 2', main:'#d7332c',frame:'./frames/frame-2.webp',sticker:'./frames/sticker-2.webp'},
- {n:'3',name:'款式 3',  main:'#d7332c',frame:'./frames/frame-3.webp',sticker:'./frames/sticker-3.webp'},
- {n:'4',name:'款式 4',    main:'#9aa1a8',frame:'./frames/frame-4.webp',sticker:'./frames/sticker-4.webp'},
- {n:'5',name:'款式 5', main:'#2b2433',frame:'./frames/frame-5.webp',sticker:'./frames/sticker-5.webp'}
+ {n:'1',name:'款式 1',    main:'#1c1a22',frame:'./frames/frame-1.webp',sticker:'./frames/sticker-1.webp?v=color-safe-20261202'},
+ {n:'2',name:'款式 2', main:'#d7332c',frame:'./frames/frame-2.webp',sticker:'./frames/sticker-2.webp?v=color-safe-20261202'},
+ {n:'3',name:'款式 3',  main:'#d7332c',frame:'./frames/frame-3.webp',sticker:'./frames/sticker-3.webp?v=color-safe-20261202'},
+ {n:'4',name:'款式 4',    main:'#9aa1a8',frame:'./frames/frame-4.webp',sticker:'./frames/sticker-4.webp?v=color-safe-20261202'},
+ {n:'5',name:'款式 5', main:'#2b2433',frame:'./frames/frame-5.webp',sticker:'./frames/sticker-5.webp?v=color-safe-20261202'}
 ];
 var idx=0,IMG={},ready=false;
 var fixed=$('fFixed').getContext('2d'),chara=$('fChara').getContext('2d'),selCtx=$('selCanvas').getContext('2d');
